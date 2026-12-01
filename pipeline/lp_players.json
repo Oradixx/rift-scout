@@ -1,6 +1,6 @@
 {
 "source": "https://lol.fandom.com",
-"fetched": "2026-11-18",
+"fetched": "2026-12-01",
 "players": [
 {
 "name": "0131",
@@ -55,12 +55,12 @@
 {
 "name": "13",
 "page": "13",
-"team": "Movistar KOI Fénix",
+"team": null,
 "role": "Bot",
 "country": "France",
 "residency": "EMEA",
 "birth": "2006-08-13",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "1334mat",
@@ -170,16 +170,6 @@
 "country": "Mexico",
 "residency": "North America",
 "birth": null,
-"contract": null
-},
-{
-"name": "2J2",
-"page": "2J2",
-"team": null,
-"role": "Support",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2002-09-16",
 "contract": null
 },
 {
@@ -313,16 +303,6 @@
 "contract": null
 },
 {
-"name": "5t5",
-"page": "5t5",
-"team": "LNG Esports",
-"role": "Jungle",
-"country": "China",
-"residency": "China",
-"birth": null,
-"contract": "2026-11-17"
-},
-{
 "name": "666",
 "page": "666 (Kiều Minh Huy)",
 "team": "9Gaming",
@@ -405,7 +385,7 @@
 {
 "name": "Aagie",
 "page": "Aagie",
-"team": "Movistar KOI",
+"team": null,
 "role": "Analyst",
 "country": "Spain",
 "residency": "EMEA",
@@ -430,16 +410,6 @@
 "country": "China",
 "residency": "China",
 "birth": "1990-03-05",
-"contract": null
-},
-{
-"name": "AAWEE",
-"page": "AAWEE",
-"team": "IGZ Esports",
-"role": "Mid",
-"country": "Finland",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -490,16 +460,6 @@
 "country": "Canada",
 "residency": "North America",
 "birth": "1998-11-16",
-"contract": null
-},
-{
-"name": "Able",
-"page": "Able",
-"team": null,
-"role": "Bot",
-"country": "China",
-"residency": "China",
-"birth": "2000-02-24",
 "contract": null
 },
 {
@@ -705,12 +665,12 @@
 {
 "name": "Ackerman",
 "page": "Ackerman (Gabriel Aparicio)",
-"team": "LØS",
+"team": null,
 "role": "Support",
 "country": "Argentina",
 "residency": "Brazil",
 "birth": "2002-11-29",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Acorderr",
@@ -1125,7 +1085,7 @@
 {
 "name": "Aether",
 "page": "Aether (Hwang Hwi-sang)",
-"team": "T1 Esports Academy Rookies",
+"team": "T1 Esports Academy",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -1283,16 +1243,6 @@
 "contract": null
 },
 {
-"name": "Ahj",
-"page": "Ahj",
-"team": "Gravity (2024 North American Team)",
-"role": "Mid",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Ahn",
 "page": "Ahn",
 "team": null,
@@ -1365,7 +1315,7 @@
 {
 "name": "Air",
 "page": "Air (Shenghao He)",
-"team": "DMG Esports Sweden",
+"team": "Rich Gang Sweden",
 "role": "Mid",
 "country": "China",
 "residency": "EMEA",
@@ -1453,19 +1403,9 @@
 "contract": null
 },
 {
-"name": "Ajin",
-"page": "Ajin",
-"team": null,
-"role": "Mid",
-"country": "Brazil",
-"residency": "Brazil",
-"birth": "2000-05-08",
-"contract": null
-},
-{
 "name": "AJOSU",
 "page": "AJOSU",
-"team": "Gravity (2024 North American Team)",
+"team": "Oklahoma Christian University",
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
@@ -1555,7 +1495,7 @@
 {
 "name": "Akashi",
 "page": "Akashi (Nguyễn Trần Anh Khoa)",
-"team": "CTB Esports",
+"team": null,
 "role": "Bot",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -1653,6 +1593,16 @@
 "contract": null
 },
 {
+"name": "Akrantor",
+"page": "Akrantor",
+"team": "Inari Esports (British Team)",
+"role": "Top",
+"country": "Spain",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "Akre",
 "page": "Akre",
 "team": "Spongecord prime",
@@ -1735,7 +1685,7 @@
 {
 "name": "Alaric",
 "page": "Alaric",
-"team": "Karmine Corp Blue Stars",
+"team": null,
 "role": "Support",
 "country": "Sweden",
 "residency": "EMEA",
@@ -1763,6 +1713,16 @@
 "contract": null
 },
 {
+"name": "AlbinoSpino",
+"page": "AlbinoSpino",
+"team": "Jigglypuff Guild",
+"role": "Top",
+"country": "United States",
+"residency": "North America",
+"birth": null,
+"contract": null
+},
+{
 "name": "Alcalamity",
 "page": "Alcalamity",
 "team": null,
@@ -1775,7 +1735,7 @@
 {
 "name": "Ale",
 "page": "Ale",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Top",
 "country": "China",
 "residency": "China",
@@ -1945,12 +1905,12 @@
 {
 "name": "Alley",
 "page": "Alley",
-"team": "Oh My God",
+"team": null,
 "role": "Top",
 "country": "China",
 "residency": "China",
 "birth": "2004-02-07",
-"contract": "2026-11-15"
+"contract": null
 },
 {
 "name": "Alleycat",
@@ -1995,7 +1955,7 @@
 {
 "name": "AlluK",
 "page": "AlluK",
-"team": "Docta Esports",
+"team": null,
 "role": "Jungle",
 "country": "Argentina",
 "residency": "Brazil",
@@ -2065,7 +2025,7 @@
 {
 "name": "Aloxeo",
 "page": "Aloxeo",
-"team": "Bunny Girls",
+"team": "University of Western Ontario",
 "role": "Coach",
 "country": "Canada",
 "residency": "North America",
@@ -2345,7 +2305,7 @@
 {
 "name": "Andil",
 "page": "Andil",
-"team": null,
+"team": "Nongshim RedForce",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -2393,16 +2353,6 @@
 "contract": null
 },
 {
-"name": "Andryha",
-"page": "Andryha",
-"team": null,
-"role": "Top",
-"country": "Russia",
-"residency": "EMEA",
-"birth": "2004-07-20",
-"contract": null
-},
-{
 "name": "Andyse",
 "page": "Andyse",
 "team": "Marere e-Sports",
@@ -2435,7 +2385,7 @@
 {
 "name": "Animosity",
 "page": "Animosity",
-"team": "Missouri Baptist University",
+"team": "Next Level Esports",
 "role": "Top",
 "country": "United States",
 "residency": "North America",
@@ -2575,19 +2525,9 @@
 {
 "name": "Anto",
 "page": "Anto",
-"team": "Arcane Enigma",
+"team": "BlueWhites",
 "role": "Top",
 "country": "Finland",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
-"name": "Anton",
-"page": "Anton (Anton Enberg)",
-"team": "IGZ Esports",
-"role": "Jungle",
-"country": "Sweden",
 "residency": "EMEA",
 "birth": null,
 "contract": null
@@ -2763,16 +2703,6 @@
 "contract": null
 },
 {
-"name": "Apetski",
-"page": "Apetski",
-"team": "Bastu Five",
-"role": "Jungle",
-"country": "Finland",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
 "name": "Apoka",
 "page": "Apoka",
 "team": "9z Globant",
@@ -2785,7 +2715,7 @@
 {
 "name": "Apollo",
 "page": "Apollo (Apollo Price)",
-"team": "FlyQuest",
+"team": null,
 "role": "Coach",
 "country": "United States",
 "residency": "North America",
@@ -2970,16 +2900,6 @@
 "country": "Netherlands",
 "residency": "EMEA",
 "birth": "1996-10-13",
-"contract": null
-},
-{
-"name": "Arcano",
-"page": "Arcano",
-"team": "Rich Gang Sweden",
-"role": "Jungle",
-"country": "Czech Republic",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -3440,7 +3360,7 @@
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2001-02-24",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Arthur0",
@@ -3490,16 +3410,6 @@
 "country": "Turkey",
 "residency": "EMEA",
 "birth": "2005-05-05",
-"contract": null
-},
-{
-"name": "Aru",
-"page": "Aru",
-"team": null,
-"role": "Mid",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2006-08-19",
 "contract": null
 },
 {
@@ -3715,12 +3625,12 @@
 {
 "name": "Assum",
 "page": "Assum",
-"team": "Invictus Gaming",
+"team": null,
 "role": "Bot",
 "country": "China",
 "residency": "China",
 "birth": "2003-11-30",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Asta",
@@ -3730,16 +3640,6 @@
 "country": "France",
 "residency": "EMEA",
 "birth": null,
-"contract": null
-},
-{
-"name": "asta",
-"page": "Asta (Wyllian Adriano)",
-"team": null,
-"role": "Jungle",
-"country": "Brazil",
-"residency": "Brazil",
-"birth": "2001-06-29",
 "contract": null
 },
 {
@@ -4153,16 +4053,6 @@
 "contract": null
 },
 {
-"name": "Ayukura",
-"page": "Ayukura",
-"team": "Bunny Girls",
-"role": "Mid",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Azael",
 "page": "Azael",
 "team": "Riot Games Inc.",
@@ -4225,7 +4115,7 @@
 {
 "name": "Azitor",
 "page": "Azitor",
-"team": "Bastu Five",
+"team": null,
 "role": "Bot",
 "country": "Finland",
 "residency": "EMEA",
@@ -4425,7 +4315,7 @@
 {
 "name": "Bacon",
 "page": "Bacon (Andre Culham)",
-"team": "Yang Dae Pal Korean BBQ Restaurant",
+"team": null,
 "role": "Support",
 "country": "Indonesia",
 "residency": "Asia Pacific",
@@ -4530,16 +4420,6 @@
 "country": "Serbia",
 "residency": "EMEA",
 "birth": "2004-05-03",
-"contract": null
-},
-{
-"name": "Baku",
-"page": "Baku",
-"team": null,
-"role": "Manager",
-"country": "Spain",
-"residency": "EMEA",
-"birth": "1999-02-10",
 "contract": null
 },
 {
@@ -4681,16 +4561,6 @@
 "residency": "EMEA",
 "birth": "2000-06-18",
 "contract": null
-},
-{
-"name": "banye",
-"page": "Banye",
-"team": "Oh My God",
-"role": "Bot",
-"country": "China",
-"residency": "China",
-"birth": null,
-"contract": "2026-11-15"
 },
 {
 "name": "bao",
@@ -5283,6 +5153,16 @@
 "contract": null
 },
 {
+"name": "Benjaa",
+"page": "Benjaa",
+"team": "Esport Factory",
+"role": "Mid",
+"country": "Germany",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "Benny",
 "page": "Benny (Jiří Beneš)",
 "team": "Bohemian Guardians",
@@ -5295,7 +5175,7 @@
 {
 "name": "Benny",
 "page": "Benny (Lien Hsiu-Chi)",
-"team": "Ultra Prime",
+"team": "ThunderTalk Gaming",
 "role": "Coach",
 "country": "Taiwan",
 "residency": "Asia Pacific",
@@ -5363,16 +5243,6 @@
 "contract": null
 },
 {
-"name": "Berkan",
-"page": "Berkan",
-"team": null,
-"role": "Mid",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2000-11-06",
-"contract": null
-},
-{
 "name": "BerNNas",
 "page": "BerNNas",
 "team": null,
@@ -5395,12 +5265,12 @@
 {
 "name": "Berr",
 "page": "Berr",
-"team": "Kiwoom DRX Academy",
+"team": "BNK FEARX Youth",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2005-06-01",
-"contract": null
+"contract": "2027-11-15"
 },
 {
 "name": "Berserk",
@@ -5573,16 +5443,6 @@
 "contract": null
 },
 {
-"name": "Beyond",
-"page": "Beyond (Giorgos Papadokonstantakis)",
-"team": null,
-"role": "Bot",
-"country": "Greece",
-"residency": "EMEA",
-"birth": "2001-10-02",
-"contract": null
-},
-{
 "name": "Bezão",
 "page": "Bezão",
 "team": "Clã NKZ Revengers",
@@ -5653,16 +5513,6 @@
 "contract": null
 },
 {
-"name": "Bie",
-"page": "Bie",
-"team": "Team Secret Whales",
-"role": "Support",
-"country": "Vietnam",
-"residency": "Asia Pacific",
-"birth": "1999-12-09",
-"contract": "2026-11-16"
-},
-{
 "name": "bieLzera",
 "page": "BieLzera",
 "team": "Vivo Keyd Stars",
@@ -5685,7 +5535,7 @@
 {
 "name": "Boppa",
 "page": "BigBoppa",
-"team": "TeamBasH Gaming",
+"team": null,
 "role": "Top",
 "country": "Finland",
 "residency": "EMEA",
@@ -5955,7 +5805,7 @@
 {
 "name": "Black",
 "page": "Black (Esteban Lobos)",
-"team": "Rich Gang Sweden",
+"team": null,
 "role": "Bot",
 "country": "Sweden",
 "residency": "EMEA",
@@ -6345,7 +6195,7 @@
 {
 "name": "Bluffing",
 "page": "Bluffing",
-"team": null,
+"team": "DN SOOPers",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -6530,16 +6380,6 @@
 "country": "Egypt",
 "residency": "EMEA",
 "birth": "2006-04-17",
-"contract": null
-},
-{
-"name": "BoilTheOil",
-"page": "BoilTheOil",
-"team": "NLE Kittens",
-"role": "Top",
-"country": "United States",
-"residency": "North America",
-"birth": null,
 "contract": null
 },
 {
@@ -6773,16 +6613,6 @@
 "contract": null
 },
 {
-"name": "Bottari",
-"page": "Bottari",
-"team": null,
-"role": "Coach",
-"country": "Brazil",
-"residency": "Brazil",
-"birth": "2001-12-22",
-"contract": null
-},
-{
 "name": "Boukada",
 "page": "Boukada",
 "team": "Solary",
@@ -6985,12 +6815,12 @@
 {
 "name": "BrokenBlade",
 "page": "BrokenBlade",
-"team": "G2 Esports",
+"team": "Movistar KOI",
 "role": "Top",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "2000-01-19",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "BrokenSword",
@@ -7010,16 +6840,6 @@
 "country": "Ukraine",
 "residency": "EMEA",
 "birth": null,
-"contract": null
-},
-{
-"name": "Brolia",
-"page": "Brolia",
-"team": null,
-"role": "Support",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "1997-05-29",
 "contract": null
 },
 {
@@ -7055,8 +6875,8 @@
 {
 "name": "Bruce",
 "page": "Bruce (Bruce Scott)",
-"team": "FENNEL",
-"role": "Support",
+"team": null,
+"role": "Jungle",
 "country": "Peru",
 "residency": "Asia Pacific",
 "birth": "2004-03-16",
@@ -7685,7 +7505,7 @@
 {
 "name": "Calmsky",
 "page": "Calmsky",
-"team": "White Dragons",
+"team": "Zena Esports",
 "role": "Support",
 "country": "Portugal",
 "residency": "EMEA",
@@ -7730,16 +7550,6 @@
 "country": "Uruguay",
 "residency": "Brazil",
 "birth": "2002-05-27",
-"contract": null
-},
-{
-"name": "Campello",
-"page": "Campello",
-"team": null,
-"role": "Top",
-"country": "Brazil",
-"residency": "EMEA",
-"birth": "1999-07-30",
 "contract": null
 },
 {
@@ -7835,7 +7645,7 @@
 {
 "name": "Canyon",
 "page": "Canyon",
-"team": null,
+"team": "Hanwha Life Esports",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
@@ -7905,22 +7715,22 @@
 {
 "name": "Care",
 "page": "Care",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Mid",
 "country": "China",
 "residency": "China",
 "birth": "2004-02-28",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Career",
 "page": "Career",
-"team": "Dplus Kia",
+"team": "Hanwha Life Esports",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-08-29",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Carelli",
@@ -7935,22 +7745,22 @@
 {
 "name": "Carim",
 "page": "Carim",
-"team": "T1 Esports Academy",
+"team": "DN SOOPers Challengers",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2007-04-09",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "CarioK",
 "page": "CarioK",
-"team": "paiN Gaming",
+"team": null,
 "role": "Jungle",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2000-01-31",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Carix",
@@ -8075,7 +7885,7 @@
 {
 "name": "Carzzy",
 "page": "Carzzy",
-"team": null,
+"team": "Movistar KOI",
 "role": "Bot",
 "country": "Czech Republic",
 "residency": "EMEA",
@@ -8295,7 +8105,7 @@
 {
 "name": "Cboi",
 "page": "Cboi",
-"team": "Valerion",
+"team": null,
 "role": "Jungle",
 "country": "Denmark",
 "residency": "EMEA",
@@ -8415,12 +8225,12 @@
 {
 "name": "ceo",
 "page": "Ceo",
-"team": "Vivo Keyd Stars",
+"team": null,
 "role": "Bot",
 "country": "Argentina",
 "residency": "Brazil",
 "birth": "2004-01-13",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "CeoBen",
@@ -8440,6 +8250,16 @@
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "1998-08-08",
+"contract": "2026-11-16"
+},
+{
+"name": "Cepted",
+"page": "Cepted",
+"team": "T1 Esports Academy Rookies",
+"role": "Coach",
+"country": "South Korea",
+"residency": "Korea",
+"birth": "1997-08-26",
 "contract": null
 },
 {
@@ -8773,16 +8593,6 @@
 "contract": null
 },
 {
-"name": "Chef",
-"page": "Chef (Yoon Jun-yong)",
-"team": null,
-"role": "Jungle",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2004-08-17",
-"contract": null
-},
-{
 "name": "Chelizi",
 "page": "Chelizi",
 "team": "LGD Gaming",
@@ -8966,7 +8776,7 @@
 "name": "chickenhero",
 "page": "Chickenhero",
 "team": "Eintracht Spandau",
-"role": "Streamer",
+"role": "Manager",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "1994-07-29",
@@ -9413,16 +9223,6 @@
 "contract": null
 },
 {
-"name": "Chuz",
-"page": "Chuz",
-"team": null,
-"role": "Coach",
-"country": "Australia",
-"residency": "North America",
-"birth": "1996-10-18",
-"contract": null
-},
-{
 "name": "Cicil",
 "page": "Cicil",
 "team": null,
@@ -9495,12 +9295,22 @@
 {
 "name": "Citrus",
 "page": "Citrus",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2001-04-14",
-"contract": "2026-11-17"
+"contract": null
+},
+{
+"name": "ckreborn",
+"page": "Ckreborn",
+"team": "Jigglypuff Guild",
+"role": "Mid",
+"country": "United States",
+"residency": "North America",
+"birth": null,
+"contract": null
 },
 {
 "name": "CKSS",
@@ -9625,7 +9435,7 @@
 {
 "name": "Clearlove",
 "page": "Clearlove",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Coach",
 "country": "China",
 "residency": "China",
@@ -9715,12 +9525,12 @@
 {
 "name": "climber",
 "page": "Climber",
-"team": "Ultra Prime",
+"team": null,
 "role": "Jungle",
 "country": "China",
 "residency": "China",
 "birth": "2004-03-25",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Closer",
@@ -9735,7 +9545,7 @@
 {
 "name": "Cloud",
 "page": "Cloud (Moon Hyeon-ho)",
-"team": null,
+"team": "Gen.G",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -10303,16 +10113,6 @@
 "contract": null
 },
 {
-"name": "Coosone",
-"page": "Coosone",
-"team": null,
-"role": "Coach",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "1998-02-12",
-"contract": null
-},
-{
 "name": "Copari",
 "page": "Copari",
 "team": "University of Colorado Boulder",
@@ -10335,12 +10135,12 @@
 {
 "name": "CoreJJ",
 "page": "CoreJJ",
-"team": "Team Liquid",
+"team": "Cloud9",
 "role": "Support",
 "country": "South Korea",
 "residency": "North America",
 "birth": "1994-06-22",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "CorGi",
@@ -10430,6 +10230,16 @@
 "country": "Chile",
 "residency": "Brazil",
 "birth": "2001-11-30",
+"contract": null
+},
+{
+"name": "costy",
+"page": "Costy",
+"team": null,
+"role": "Bot",
+"country": "Romania",
+"residency": "EMEA",
+"birth": "2002-01-15",
 "contract": null
 },
 {
@@ -10675,7 +10485,7 @@
 {
 "name": "crankshank",
 "page": "Crankshank",
-"team": "Contingent x Protea",
+"team": "Cupid Esports",
 "role": "Coach",
 "country": "Canada",
 "residency": "North America",
@@ -10750,16 +10560,6 @@
 "country": "Peru",
 "residency": "Brazil",
 "birth": "1998-11-25",
-"contract": null
-},
-{
-"name": "Credel",
-"page": "Credel",
-"team": null,
-"role": "Top",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2006-03-17",
 "contract": null
 },
 {
@@ -11005,7 +10805,7 @@
 {
 "name": "Crow",
 "page": "Crow (Kim Seung-woo)",
-"team": "T1 Esports Academy Rookies",
+"team": "T1 Esports Academy",
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
@@ -11015,7 +10815,7 @@
 {
 "name": "Crow",
 "page": "Crow (Luca Nucci)",
-"team": "Eclipse (Finnish Team)",
+"team": "Rich Gang Finland",
 "role": "Support",
 "country": "Finland",
 "residency": "EMEA",
@@ -11055,7 +10855,7 @@
 {
 "name": "Cruise",
 "page": "Cruise",
-"team": "Yang Dae Pal Korean BBQ Restaurant",
+"team": null,
 "role": "Jungle",
 "country": "Philippines",
 "residency": "Asia Pacific",
@@ -11125,7 +10925,7 @@
 {
 "name": "Cryin",
 "page": "Cryin",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Coach",
 "country": "China",
 "residency": "China",
@@ -11250,6 +11050,16 @@
 "country": "Greece",
 "residency": "EMEA",
 "birth": "2002-05-30",
+"contract": null
+},
+{
+"name": "Curtis",
+"page": "Curtis",
+"team": null,
+"role": "Coach",
+"country": "Australia",
+"residency": "Asia Pacific",
+"birth": "1995-11-02",
 "contract": null
 },
 {
@@ -11805,7 +11615,7 @@
 {
 "name": "DaNar",
 "page": "DaNar",
-"team": "CTB Esports",
+"team": null,
 "role": "Support",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -12565,7 +12375,7 @@
 {
 "name": "Deathwalker",
 "page": "Deathwalker",
-"team": "NLE Kittens",
+"team": null,
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
@@ -12575,7 +12385,7 @@
 {
 "name": "Debounair",
 "page": "Debounair",
-"team": "NLE Kittens",
+"team": "Next Level Esports",
 "role": "Mid",
 "country": "United States",
 "residency": "North America",
@@ -12715,7 +12525,7 @@
 {
 "name": "Deft",
 "page": "Deft",
-"team": null,
+"team": "Nongshim RedForce",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
@@ -12893,23 +12703,13 @@
 "contract": null
 },
 {
-"name": "Deker",
-"page": "Deker",
-"team": "NLE Kittens",
-"role": "Mid",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Deleted",
 "page": "Deleted",
 "team": "regnum4games",
 "role": "Support",
 "country": "Spain",
 "residency": "EMEA",
-"birth": null,
+"birth": "2004-06-12",
 "contract": null
 },
 {
@@ -12935,12 +12735,12 @@
 {
 "name": "Delight",
 "page": "Delight",
-"team": "Hanwha Life Esports",
+"team": "Dplus Kia",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-09-12",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Delight",
@@ -13303,7 +13103,7 @@
 "contract": null
 },
 {
-"name": "detas",
+"name": "Detas",
 "page": "Detas",
 "team": "Ownage Gaming Black",
 "role": "Jungle",
@@ -13425,7 +13225,7 @@
 {
 "name": "Dexui",
 "page": "Dexui",
-"team": null,
+"team": "ETM",
 "role": "Jungle",
 "country": "Finland",
 "residency": "EMEA",
@@ -13453,24 +13253,14 @@
 "contract": null
 },
 {
-"name": "DH",
-"page": "DH",
-"team": "Bastu Five",
-"role": "Top",
-"country": "Estonia",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
 "name": "Dhokla",
 "page": "Dhokla",
-"team": "LYON (2024 American Team)",
+"team": null,
 "role": "Top",
 "country": "United States",
 "residency": "North America",
 "birth": "1997-07-17",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Dhominik",
@@ -13565,7 +13355,7 @@
 {
 "name": "DICE",
 "page": "DICE (Hong Do-hyeon)",
-"team": "FENNEL",
+"team": null,
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
@@ -13705,7 +13495,7 @@
 {
 "name": "Dinastik",
 "page": "Dinastik",
-"team": "Docta Esports",
+"team": "Golden Lions",
 "role": "Top",
 "country": "Chile",
 "residency": "Brazil",
@@ -13855,8 +13645,8 @@
 {
 "name": "Discipline",
 "page": "Discipline",
-"team": null,
-"role": "Support",
+"team": "Esport Factory",
+"role": "Jungle",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "2001-06-07",
@@ -14385,12 +14175,12 @@
 {
 "name": "Doran",
 "page": "Doran (Choi Hyeon-jun)",
-"team": "T1",
+"team": "Dplus Kia",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2000-07-22",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Doran",
@@ -14401,16 +14191,6 @@
 "residency": "Brazil",
 "birth": "2001-03-07",
 "contract": null
-},
-{
-"name": "Dorian",
-"page": "Dorian",
-"team": "Oh My God",
-"role": "Support",
-"country": "China",
-"residency": "China",
-"birth": null,
-"contract": "2026-11-15"
 },
 {
 "name": "Dory",
@@ -14773,16 +14553,6 @@
 "contract": null
 },
 {
-"name": "dresscode",
-"page": "Dresscode",
-"team": "Arneb",
-"role": "Bot",
-"country": "Japan",
-"residency": "Asia Pacific",
-"birth": null,
-"contract": null
-},
-{
 "name": "Dreto",
 "page": "Dreto",
 "team": "Florida Southern College",
@@ -14845,7 +14615,7 @@
 {
 "name": "Drofan",
 "page": "Drofan",
-"team": null,
+"team": "Valerion",
 "role": "Jungle",
 "country": "Greece",
 "residency": "EMEA",
@@ -14993,16 +14763,6 @@
 "contract": null
 },
 {
-"name": "Dudu",
-"page": "Dudu (Eduardo García)",
-"team": null,
-"role": "Jungle",
-"country": "Spain",
-"residency": "EMEA",
-"birth": "2000-12-24",
-"contract": null
-},
-{
 "name": "DuDu",
 "page": "DuDu (Lee Dong-ju)",
 "team": "DN SOOPers",
@@ -15035,7 +14795,7 @@
 {
 "name": "Duffman",
 "page": "Duffman",
-"team": null,
+"team": "G2 Esports",
 "role": "Coach",
 "country": "United Kingdom",
 "residency": "EMEA",
@@ -15105,12 +14865,12 @@
 {
 "name": "Duro",
 "page": "Duro",
-"team": "Gen.G",
+"team": null,
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-02-04",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Dusseldrop",
@@ -15225,7 +14985,7 @@
 {
 "name": "dymon",
 "page": "Dymon",
-"team": "Bunny Girls",
+"team": null,
 "role": "Jungle",
 "country": "Canada",
 "residency": "North America",
@@ -15320,7 +15080,7 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1992-11-23",
-"contract": "2026-11-16"
+"contract": "2027-11-15"
 },
 {
 "name": "Easylove",
@@ -15653,16 +15413,6 @@
 "contract": null
 },
 {
-"name": "Ekko the Neeko",
-"page": "Ekko the Neeko",
-"team": "Dango",
-"role": "Streamer",
-"country": "Spain",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
 "name": "EL",
 "page": "EL (Jeon Seong-hyeon)",
 "team": null,
@@ -15753,16 +15503,6 @@
 "contract": null
 },
 {
-"name": "Elfishguy",
-"page": "Elfishguy",
-"team": null,
-"role": "Caster",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1994-08-30",
-"contract": null
-},
-{
 "name": "ElGrAm0",
 "page": "ElGrAm0",
 "team": null,
@@ -15825,12 +15565,12 @@
 {
 "name": "Elk",
 "page": "Elk",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Bot",
 "country": "China",
 "residency": "China",
 "birth": "2001-09-29",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Elkinho",
@@ -15870,6 +15610,16 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2000-05-25",
+"contract": null
+},
+{
+"name": "Elliot",
+"page": "Elliot",
+"team": "PvB (Swiss Team)",
+"role": "Support",
+"country": "France",
+"residency": "EMEA",
+"birth": null,
 "contract": null
 },
 {
@@ -16175,7 +15925,7 @@
 {
 "name": "Empyros",
 "page": "Empyros",
-"team": null,
+"team": "Valerion",
 "role": "Top",
 "country": "Greece",
 "residency": "EMEA",
@@ -16185,7 +15935,7 @@
 {
 "name": "Emrys",
 "page": "Emrys",
-"team": "Next Level Esports",
+"team": "NLE Kittens",
 "role": "Jungle",
 "country": "United States",
 "residency": "North America",
@@ -16215,7 +15965,7 @@
 {
 "name": "Enapon",
 "page": "Enapon",
-"team": "Inferno Drive Tokyo",
+"team": "WhenAll OBC",
 "role": "Mid",
 "country": "Japan",
 "residency": "Asia Pacific",
@@ -16435,12 +16185,12 @@
 {
 "name": "Envy",
 "page": "Envy (Bruno Farias)",
-"team": "Estral Esports",
+"team": null,
 "role": "Mid",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "1998-08-12",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Envy Carry",
@@ -16569,7 +16319,7 @@
 "role": "Top",
 "country": "Turkey",
 "residency": "EMEA",
-"birth": null,
+"birth": "2006-12-09",
 "contract": null
 },
 {
@@ -16900,6 +16650,16 @@
 "country": "Honduras",
 "residency": "North America",
 "birth": null,
+"contract": null
+},
+{
+"name": "euna",
+"page": "Euna",
+"team": "Arcane Enigma",
+"role": "Jungle",
+"country": "Finland",
+"residency": "EMEA",
+"birth": "1999-09-27",
 "contract": null
 },
 {
@@ -17293,16 +17053,6 @@
 "contract": null
 },
 {
-"name": "ezman",
-"page": "Ezman",
-"team": "V3 Esports",
-"role": "Support",
-"country": "Japan",
-"residency": "Asia Pacific",
-"birth": null,
-"contract": null
-},
-{
 "name": "F3IV",
 "page": "F3IV",
 "team": null,
@@ -17418,16 +17168,6 @@
 "team": "Cloud eSport",
 "role": "Support",
 "country": "Germany",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
-"name": "Fahox",
-"page": "Fahox",
-"team": "Rich Gang Sweden",
-"role": "Support",
-"country": "Finland",
 "residency": "EMEA",
 "birth": null,
 "contract": null
@@ -17705,12 +17445,12 @@
 {
 "name": "Fara",
 "page": "Fara",
-"team": "Karmine Corp Blue",
+"team": null,
 "role": "Coach",
 "country": "France",
 "residency": "EMEA",
 "birth": "1997-07-21",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Farfetch",
@@ -17925,12 +17665,12 @@
 {
 "name": "Feisty",
 "page": "Feisty",
-"team": "LØS",
+"team": null,
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2003-12-19",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Feitan",
@@ -18085,7 +17825,7 @@
 {
 "name": "fengyue",
 "page": "Fengyue",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Support",
 "country": "China",
 "residency": "China",
@@ -18455,12 +18195,12 @@
 {
 "name": "Fisher",
 "page": "Fisher (Lee Jeong-tae)",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-07-05",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Fishy Fizz",
@@ -18669,7 +18409,7 @@
 "role": "Jungle",
 "country": "Turkey",
 "residency": "EMEA",
-"birth": null,
+"birth": "2005-09-10",
 "contract": null
 },
 {
@@ -18853,16 +18593,6 @@
 "contract": null
 },
 {
-"name": "foj",
-"page": "Foj",
-"team": "Contingent x Protea",
-"role": "Top",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Fok",
 "page": "Fok (Patryk Langer)",
 "team": "Wesołe Chmurki",
@@ -18915,7 +18645,7 @@
 {
 "name": "Foresight",
 "page": "Foresight",
-"team": "Next Level Esports",
+"team": "NLE Kittens",
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
@@ -19305,12 +19035,12 @@
 {
 "name": "Fresskowy",
 "page": "Fresskowy",
-"team": "Movistar KOI Fénix",
+"team": null,
 "role": "Mid",
 "country": "Poland",
 "residency": "EMEA",
 "birth": "1999-11-26",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Frígi",
@@ -19355,7 +19085,7 @@
 {
 "name": "Frog",
 "page": "Frog (Lee Min-hoi)",
-"team": null,
+"team": "Cloud9",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
@@ -19545,12 +19275,12 @@
 {
 "name": "Fun K3y",
 "page": "Fun K3y",
-"team": "Eintracht Spandau",
+"team": null,
 "role": "Bot",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "1999-06-19",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Funes D10S",
@@ -19725,7 +19455,7 @@
 {
 "name": "Gaara",
 "page": "Gaara (Huỳnh Quốc Anh)",
-"team": "CTB Esports",
+"team": null,
 "role": "Jungle",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -19735,7 +19465,7 @@
 {
 "name": "Gaax",
 "page": "Gaax",
-"team": "Fnatic",
+"team": null,
 "role": "Coach",
 "country": "Spain",
 "residency": "EMEA",
@@ -19815,22 +19545,22 @@
 {
 "name": "Gakgos",
 "page": "Gakgos",
-"team": "FlyQuest",
+"team": null,
 "role": "Top",
 "country": "Turkey",
 "residency": "EMEA",
 "birth": "2008-01-04",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "GALA",
 "page": "GALA",
-"team": "JD Gaming",
+"team": null,
 "role": "Bot",
 "country": "China",
 "residency": "China",
 "birth": "2001-02-14",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Galaida",
@@ -19965,7 +19695,7 @@
 {
 "name": "Garden",
 "page": "Garden (Seol Jeong-won)",
-"team": null,
+"team": "HANJIN BRION Challengers",
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
@@ -20160,16 +19890,6 @@
 "country": "Italy",
 "residency": "EMEA",
 "birth": "2003-09-28",
-"contract": null
-},
-{
-"name": "Genesis",
-"page": "Genesis (Angel Lu)",
-"team": "Hour Zero Esports",
-"role": "Mid",
-"country": "United States",
-"residency": "North America",
-"birth": null,
 "contract": null
 },
 {
@@ -20545,12 +20265,12 @@
 {
 "name": "Gismo",
 "page": "Gismo",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Coach",
 "country": "Japan",
 "residency": "Asia Pacific",
 "birth": "1998-01-10",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Giyuu",
@@ -20973,6 +20693,16 @@
 "contract": null
 },
 {
+"name": "Goodbye",
+"page": "Goodbye",
+"team": "9Gaming",
+"role": "Mid",
+"country": "Vietnam",
+"residency": "Asia Pacific",
+"birth": null,
+"contract": null
+},
+{
 "name": "goose",
 "page": "Goose (Kerem Katilmis)",
 "team": null,
@@ -21270,7 +21000,7 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2005-05-25",
-"contract": "2026-11-16"
+"contract": "2027-11-15"
 },
 {
 "name": "Groudon",
@@ -21325,12 +21055,12 @@
 {
 "name": "Gryffinn",
 "page": "Gryffinn",
-"team": "FlyQuest",
+"team": null,
 "role": "Jungle",
 "country": "United States",
 "residency": "North America",
 "birth": "2006-09-07",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "grzybarez",
@@ -21715,21 +21445,11 @@
 {
 "name": "Guwon",
 "page": "Guwon",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2003-12-19",
-"contract": "2026-11-17"
-},
-{
-"name": "Gwen",
-"page": "Gwen (Gwen Coussot)",
-"team": "Karmine Corp Blue Stars",
-"role": "Bot",
-"country": "France",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -21783,6 +21503,16 @@
 "contract": null
 },
 {
+"name": "h0la",
+"page": "H0la",
+"team": "Arcane Enigma",
+"role": "Top",
+"country": "Finland",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "H0NE",
 "page": "H0NE",
 "team": null,
@@ -21805,7 +21535,7 @@
 {
 "name": "H4cker",
 "page": "H4cker",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Jungle",
 "country": "China",
 "residency": "China",
@@ -22005,7 +21735,7 @@
 {
 "name": "Hailstone",
 "page": "Hailstone",
-"team": "Hanwha Life Esports Academy",
+"team": "Hanwha Life Esports Challengers",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -22130,7 +21860,7 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-08-28",
-"contract": "2026-11-17"
+"contract": "2027-11-15"
 },
 {
 "name": "Hamin",
@@ -22363,16 +22093,6 @@
 "contract": null
 },
 {
-"name": "Harald",
-"page": "Harald",
-"team": null,
-"role": "Top",
-"country": "Spain",
-"residency": "EMEA",
-"birth": "2002-10-25",
-"contract": null
-},
-{
 "name": "Harbo",
 "page": "Harbo",
 "team": "MT1 Esports",
@@ -22415,12 +22135,12 @@
 {
 "name": "HARPOON",
 "page": "HARPOON",
-"team": "Galions",
+"team": null,
 "role": "Bot",
 "country": "Poland",
 "residency": "EMEA",
 "birth": "2005-04-18",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Harry",
@@ -22725,7 +22445,7 @@
 {
 "name": "Heart",
 "page": "Heart (Nguyễn Tấn Hồng Phúc)",
-"team": "FPT University Hochiminh",
+"team": "9Gaming",
 "role": "Jungle",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -22933,16 +22653,6 @@
 "contract": null
 },
 {
-"name": "Hena",
-"page": "Hena",
-"team": "paiN Gaming",
-"role": "Bot",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "1999-10-08",
-"contract": null
-},
-{
 "name": "Heng",
 "page": "Heng",
 "team": "LGD Gaming",
@@ -23113,34 +22823,14 @@
 "contract": null
 },
 {
-"name": "Herres",
-"page": "Herres",
-"team": null,
-"role": "Jungle",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2002-11-07",
-"contract": null
-},
-{
 "name": "Heru",
 "page": "Heru",
-"team": null,
+"team": "Hanwha Life Esports Challengers",
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2006-08-21",
 "contract": null
-},
-{
-"name": "Hery",
-"page": "Hery",
-"team": "Ultra Prime",
-"role": "Top",
-"country": "China",
-"residency": "China",
-"birth": "2001-09-29",
-"contract": "2026-11-17"
 },
 {
 "name": "Hespo",
@@ -23265,12 +22955,12 @@
 {
 "name": "Hieu3",
 "page": "Hieu3",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Coach",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2000-10-21",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "High Vibes",
@@ -23673,14 +23363,24 @@
 "contract": null
 },
 {
+"name": "Honey",
+"page": "Honey (Daniel Ahokas)",
+"team": "Rich Gang Finland",
+"role": "Bot",
+"country": "Finland",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "HongQ",
 "page": "HongQ",
-"team": "JD Gaming",
+"team": null,
 "role": "Mid",
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "2007-07-02",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "HongSuo",
@@ -23795,7 +23495,7 @@
 {
 "name": "HorangE",
 "page": "HorangE",
-"team": null,
+"team": "Arneb",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
@@ -23935,12 +23635,12 @@
 {
 "name": "HOYA",
 "page": "HOYA",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2000-08-25",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "huanfeng",
@@ -24343,16 +24043,6 @@
 "contract": null
 },
 {
-"name": "Hypnos",
-"page": "Hypnos",
-"team": null,
-"role": "Bot",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2001-10-03",
-"contract": null
-},
-{
 "name": "Hyrene",
 "page": "Hyrene",
 "team": "Fatui Harbringers",
@@ -24625,7 +24315,7 @@
 {
 "name": "IDEA",
 "page": "IDEA",
-"team": "HANJIN BRION Academy",
+"team": "HANJIN BRION Challengers",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
@@ -24645,7 +24335,7 @@
 {
 "name": "IENCH Taric",
 "page": "IENCH Taric",
-"team": "Ancient Ones",
+"team": "Rich Gang Sweden",
 "role": "Support",
 "country": "France",
 "residency": "EMEA",
@@ -24765,21 +24455,11 @@
 {
 "name": "Imagine",
 "page": "Imagine (Ann Jae-won)",
-"team": "Inferno Drive Tokyo",
+"team": "WhenAll OBC",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-10-09",
-"contract": null
-},
-{
-"name": "Imaginer",
-"page": "Imaginer",
-"team": null,
-"role": "Mid",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2002-10-18",
 "contract": null
 },
 {
@@ -24795,12 +24475,12 @@
 {
 "name": "Impact",
 "page": "Impact",
-"team": "Sentinels",
+"team": null,
 "role": "Top",
 "country": "South Korea",
 "residency": "North America",
 "birth": "1995-03-07",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Impp",
@@ -24843,13 +24523,13 @@
 "contract": null
 },
 {
-"name": "Incursio",
-"page": "Incursio",
-"team": null,
-"role": "Mid",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1999-11-08",
+"name": "Inde",
+"page": "Inde",
+"team": "Movistar KOI",
+"role": "Coach",
+"country": "Spain",
+"residency": "EMEA",
+"birth": "1998-09-19",
 "contract": null
 },
 {
@@ -24870,16 +24550,6 @@
 "country": "Germany",
 "residency": "EMEA",
 "birth": "1999-09-06",
-"contract": null
-},
-{
-"name": "Independent",
-"page": "Independent",
-"team": "Movistar KOI",
-"role": "Coach",
-"country": "Spain",
-"residency": "EMEA",
-"birth": "1998-09-19",
 "contract": null
 },
 {
@@ -25113,16 +24783,6 @@
 "contract": null
 },
 {
-"name": "interen",
-"page": "Interen",
-"team": null,
-"role": "Jungle",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2004-07-29",
-"contract": null
-},
-{
 "name": "Interor",
 "page": "Interor",
 "team": null,
@@ -25323,16 +24983,6 @@
 "contract": null
 },
 {
-"name": "iso",
-"page": "Iso",
-"team": "Docta Esports",
-"role": "Bot",
-"country": "Argentina",
-"residency": "Brazil",
-"birth": null,
-"contract": null
-},
-{
 "name": "ISO Corvus",
 "page": "ISO Corvus",
 "team": "Simon Fraser University",
@@ -25485,7 +25135,7 @@
 {
 "name": "Ivory",
 "page": "Ivory",
-"team": null,
+"team": "BNK FEARX Youth",
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
@@ -25635,7 +25285,7 @@
 {
 "name": "j1n5",
 "page": "J1n5",
-"team": "Saigon Warriors",
+"team": null,
 "role": "Jungle",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -25770,16 +25420,6 @@
 "country": "Poland",
 "residency": "EMEA",
 "birth": "2006-11-29",
-"contract": null
-},
-{
-"name": "Jaden",
-"page": "Jaden (Vicente Espinoza)",
-"team": "Docta Esports",
-"role": "Coach",
-"country": "Chile",
-"residency": "Brazil",
-"birth": null,
 "contract": null
 },
 {
@@ -26165,7 +25805,7 @@
 {
 "name": "Jayquan",
 "page": "Jayquan",
-"team": null,
+"team": "Rich Gang Finland",
 "role": "Jungle",
 "country": "Serbia",
 "residency": "EMEA",
@@ -26220,16 +25860,6 @@
 "country": "Netherlands",
 "residency": "EMEA",
 "birth": "1996-04-01",
-"contract": null
-},
-{
-"name": "Jbear",
-"page": "Jbear",
-"team": "NLE Kittens",
-"role": "Top",
-"country": "Canada",
-"residency": "North America",
-"birth": null,
 "contract": null
 },
 {
@@ -26425,7 +26055,7 @@
 {
 "name": "Jesu",
 "page": "Jesu",
-"team": "IGZ Esports",
+"team": null,
 "role": "Support",
 "country": "Finland",
 "residency": "EMEA",
@@ -26615,12 +26245,12 @@
 {
 "name": "Jinbeom",
 "page": "Jinbeom",
-"team": "T1 Esports Academy Rookies",
+"team": "DN SOOPers Challengers",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2007-07-03",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "JinJin",
@@ -26755,7 +26385,7 @@
 {
 "name": "JNBN",
 "page": "JNBN",
-"team": "Bastu Five",
+"team": "Arcane Enigma",
 "role": "Mid",
 "country": "Finland",
 "residency": "EMEA",
@@ -26765,12 +26395,12 @@
 {
 "name": "JNX",
 "page": "JNX",
-"team": "Eintracht Spandau",
+"team": null,
 "role": "Top",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "1998-12-10",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Jocke",
@@ -26945,12 +26575,12 @@
 {
 "name": "JoJo",
 "page": "JoJo (Gabriel Dzelme)",
-"team": "FURIA",
+"team": null,
 "role": "Support",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "1998-11-11",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Jojomojo",
@@ -27045,7 +26675,7 @@
 {
 "name": "Jolyne",
 "page": "Jolyne",
-"team": "Contingent x Protea",
+"team": "Oklahoma Christian University",
 "role": "Mid",
 "country": "United States",
 "residency": "North America",
@@ -27305,7 +26935,7 @@
 {
 "name": "Jp",
 "page": "Jp",
-"team": "CTB Esports",
+"team": null,
 "role": "Mid",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -27385,7 +27015,7 @@
 {
 "name": "JubSSal",
 "page": "JubSSal",
-"team": "Inferno Drive Tokyo",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -27400,16 +27030,6 @@
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "1993-06-14",
-"contract": null
-},
-{
-"name": "jucky",
-"page": "Jucky",
-"team": null,
-"role": "Top",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2005-05-12",
 "contract": null
 },
 {
@@ -27645,31 +27265,21 @@
 {
 "name": "JunJia",
 "page": "JunJia",
-"team": "JD Gaming",
+"team": null,
 "role": "Jungle",
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "2002-06-10",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Junu",
 "page": "Junu",
-"team": "DN SOOPers Academy",
+"team": "DN SOOPers Challengers",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2008-04-27",
-"contract": null
-},
-{
-"name": "Junwon",
-"page": "Junwon",
-"team": null,
-"role": "Support",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2004-12-04",
 "contract": null
 },
 {
@@ -27725,21 +27335,11 @@
 {
 "name": "JustFocus",
 "page": "JustFocus",
-"team": "Inferno Drive Tokyo",
+"team": "WhenAll OBC",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2003-11-17",
-"contract": null
-},
-{
-"name": "Juves",
-"page": "Juves",
-"team": null,
-"role": "Coach",
-"country": "Australia",
-"residency": "North America",
-"birth": "1994-01-12",
 "contract": null
 },
 {
@@ -27755,12 +27355,12 @@
 {
 "name": "Jwei",
 "page": "Jwei",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Support",
 "country": "China",
 "residency": "China",
 "birth": "2003-01-05",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "K B",
@@ -27780,16 +27380,6 @@
 "country": "Greece",
 "residency": "EMEA",
 "birth": "2007-08-18",
-"contract": null
-},
-{
-"name": "k1ng",
-"page": "K1ng",
-"team": null,
-"role": "Bot",
-"country": "Australia",
-"residency": "North America",
-"birth": "1998-02-03",
 "contract": null
 },
 {
@@ -28085,12 +27675,12 @@
 {
 "name": "kairi",
 "page": "Kairi",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Support",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2002-12-26",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Kairos",
@@ -28135,7 +27725,7 @@
 {
 "name": "Kakan",
 "page": "Kakan",
-"team": "DMG Esports Sweden",
+"team": "Rich Gang Sweden",
 "role": "Top",
 "country": "Sweden",
 "residency": "EMEA",
@@ -28165,12 +27755,12 @@
 {
 "name": "Kakkun",
 "page": "Kakkun",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Bot",
 "country": "Japan",
 "residency": "Asia Pacific",
 "birth": "2002-02-05",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Kalah",
@@ -28325,12 +27915,12 @@
 {
 "name": "Kamiloo",
 "page": "Kamiloo",
-"team": "Karmine Corp Blue",
+"team": null,
 "role": "Mid",
 "country": "France",
 "residency": "EMEA",
 "birth": "2005-07-20",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Kamito",
@@ -28375,12 +27965,12 @@
 {
 "name": "Kanavi",
 "page": "Kanavi",
-"team": "Hanwha Life Esports",
+"team": "Dplus Kia",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2000-11-02",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Kancolf",
@@ -28555,7 +28145,7 @@
 {
 "name": "Karaage",
 "page": "Karaage",
-"team": "VARREL YOUTH",
+"team": "Arneb",
 "role": "Mid",
 "country": "Japan",
 "residency": "Asia Pacific",
@@ -28680,16 +28270,6 @@
 "country": "Greece",
 "residency": "EMEA",
 "birth": "2006-04-25",
-"contract": null
-},
-{
-"name": "Karwox",
-"page": "Karwox",
-"team": "BlueWhites",
-"role": "Top",
-"country": "Finland",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -28925,7 +28505,7 @@
 {
 "name": "Ke",
 "page": "Ke",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Support",
 "country": "China",
 "residency": "China",
@@ -29005,12 +28585,12 @@
 {
 "name": "Keine",
 "page": "Keine",
-"team": "paiN Gaming",
+"team": null,
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1999-11-08",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Keisch",
@@ -29055,7 +28635,7 @@
 {
 "name": "Kellin",
 "page": "Kellin",
-"team": null,
+"team": "KT Rolster",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -29483,16 +29063,6 @@
 "contract": null
 },
 {
-"name": "Kevy",
-"page": "Kevy",
-"team": null,
-"role": "Jungle",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "2000-11-22",
-"contract": null
-},
-{
 "name": "Key",
 "page": "Key (Kim Han-gi)",
 "team": "BNK FEARX Youth",
@@ -29500,7 +29070,7 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1997-06-20",
-"contract": "2026-11-16"
+"contract": "2027-11-15"
 },
 {
 "name": "Keysie",
@@ -29645,7 +29215,7 @@
 {
 "name": "Kiaya",
 "page": "Kiaya",
-"team": null,
+"team": "GAM Esports",
 "role": "Top",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -29735,7 +29305,7 @@
 {
 "name": "Kiin",
 "page": "Kiin",
-"team": null,
+"team": "Hanwha Life Esports",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
@@ -29850,6 +29420,16 @@
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2000-12-26",
+"contract": null
+},
+{
+"name": "Kinaynne",
+"page": "Kinaynne",
+"team": "Rich Gang Finland",
+"role": "Jungle",
+"country": "Bulgaria",
+"residency": "EMEA",
+"birth": null,
 "contract": null
 },
 {
@@ -29975,7 +29555,7 @@
 {
 "name": "Kingsley",
 "page": "Kingsley",
-"team": "TSV Hamelspringe Dorsch",
+"team": "Zena Esports",
 "role": "Coach",
 "country": "Portugal",
 "residency": "EMEA",
@@ -30101,6 +29681,16 @@
 "residency": "Asia Pacific",
 "birth": "2000-04-13",
 "contract": null
+},
+{
+"name": "Kisee",
+"page": "Kisee",
+"team": "Estral Esports",
+"role": "Mid",
+"country": "Australia",
+"residency": "Asia Pacific",
+"birth": "2003-03-07",
+"contract": "2026-11-16"
 },
 {
 "name": "Kisno",
@@ -30275,12 +29865,12 @@
 {
 "name": "kkOma",
 "page": "KkOma",
-"team": "T1",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1985-12-23",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "kksh",
@@ -30455,7 +30045,7 @@
 {
 "name": "Koala",
 "page": "Koala (Alexis Gonzalez)",
-"team": "Karmine Corp Blue Stars",
+"team": null,
 "role": "Top",
 "country": "France",
 "residency": "EMEA",
@@ -30609,7 +30199,7 @@
 "role": "Jungle",
 "country": "Poland",
 "residency": "EMEA",
-"birth": null,
+"birth": "2005-05-12",
 "contract": null
 },
 {
@@ -30855,7 +30445,7 @@
 {
 "name": "kPr",
 "page": "KPr",
-"team": "Valerion",
+"team": null,
 "role": "Top",
 "country": "Moldova",
 "residency": "EMEA",
@@ -31013,16 +30603,6 @@
 "contract": null
 },
 {
-"name": "Krest",
-"page": "Krest",
-"team": "Void Walkers",
-"role": "Top",
-"country": "Morocco",
-"residency": "EMEA",
-"birth": "2006-12-16",
-"contract": null
-},
-{
 "name": "Krewca",
 "page": "Krewca",
 "team": "Hitpoint",
@@ -31139,16 +30719,6 @@
 "role": "Bot",
 "country": "France",
 "residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
-"name": "Kross",
-"page": "Kross (Drake Farster)",
-"team": "Gravity (2024 North American Team)",
-"role": "Jungle",
-"country": "United States",
-"residency": "North America",
 "birth": null,
 "contract": null
 },
@@ -31375,7 +30945,7 @@
 {
 "name": "KUMEW",
 "page": "KUMEW",
-"team": "Docta Esports",
+"team": null,
 "role": "Bot",
 "country": "Argentina",
 "residency": "Brazil",
@@ -31605,12 +31175,12 @@
 {
 "name": "Kyo",
 "page": "Kyo (Tống Bảo Quốc)",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Coach",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "1998-06-25",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Kyose",
@@ -31715,7 +31285,7 @@
 {
 "name": "Lac",
 "page": "Lac",
-"team": "Docta Esports",
+"team": null,
 "role": "Support",
 "country": "Argentina",
 "residency": "Brazil",
@@ -31915,12 +31485,12 @@
 {
 "name": "Lancer",
 "page": "Lancer",
-"team": null,
+"team": "BNK FEARX Youth",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-08-11",
-"contract": null
+"contract": "2027-11-15"
 },
 {
 "name": "LANDY",
@@ -31966,7 +31536,7 @@
 "name": "Lari",
 "page": "Lari",
 "team": "BlueWhites",
-"role": "Bot",
+"role": "Mid",
 "country": "Finland",
 "residency": "EMEA",
 "birth": null,
@@ -32183,16 +31753,6 @@
 "contract": null
 },
 {
-"name": "leaf",
-"page": "Leaf (Hikaru Sato)",
-"team": "Arneb",
-"role": "Top",
-"country": "Japan",
-"residency": "Asia Pacific",
-"birth": null,
-"contract": null
-},
-{
 "name": "leaF",
 "page": "LeaF (Rafael da Silva)",
 "team": null,
@@ -32315,12 +31875,12 @@
 {
 "name": "Leetoan",
 "page": "Leetoan",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Owner",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2000-12-26",
-"contract": "2025-09-01"
+"contract": null
 },
 {
 "name": "Legacy",
@@ -32560,16 +32120,6 @@
 "country": "Spain",
 "residency": "EMEA",
 "birth": "2000-03-01",
-"contract": null
-},
-{
-"name": "Lenom",
-"page": "Lenom",
-"team": null,
-"role": "Top",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2003-05-23",
 "contract": null
 },
 {
@@ -33045,8 +32595,8 @@
 {
 "name": "Life",
 "page": "Life",
-"team": null,
-"role": "Support",
+"team": "Hanwha Life Esports",
+"role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2000-07-07",
@@ -33065,7 +32615,7 @@
 {
 "name": "lifetime",
 "page": "Lifetime",
-"team": "DMG Esports Sweden",
+"team": "Rich Gang Sweden",
 "role": "Jungle",
 "country": "Sweden",
 "residency": "EMEA",
@@ -33365,12 +32915,12 @@
 {
 "name": "Linfeng",
 "page": "Linfeng",
-"team": "Oh My God",
+"team": null,
 "role": "Mid",
 "country": "China",
 "residency": "China",
 "birth": "2005-02-09",
-"contract": "2026-11-15"
+"contract": null
 },
 {
 "name": "Lingwi",
@@ -33735,12 +33285,12 @@
 {
 "name": "lolo",
 "page": "Lolo",
-"team": "7REX",
+"team": null,
 "role": "Mid",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2004-09-22",
-"contract": "2026-11-05"
+"contract": null
 },
 {
 "name": "Lonely",
@@ -33925,12 +33475,12 @@
 {
 "name": "Lospa",
 "page": "Lospa",
-"team": "Fnatic",
+"team": null,
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-09-30",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "LosT",
@@ -34135,12 +33685,12 @@
 {
 "name": "LP",
 "page": "LP",
-"team": "Ultra Prime",
+"team": null,
 "role": "Bot",
 "country": "China",
 "residency": "China",
 "birth": "2002-08-04",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "LS",
@@ -34215,12 +33765,12 @@
 {
 "name": "Lucid",
 "page": "Lucid (Choi Yong-hyeok)",
-"team": "Dplus Kia",
+"team": null,
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2005-01-28",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Lucifer",
@@ -34473,16 +34023,6 @@
 "contract": null
 },
 {
-"name": "Lunaris",
-"page": "Lunaris",
-"team": null,
-"role": "Support",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2004-01-27",
-"contract": null
-},
-{
 "name": "Lunatic",
 "page": "Lunatic",
 "team": null,
@@ -34715,7 +34255,7 @@
 {
 "name": "Lyn",
 "page": "Lyn",
-"team": null,
+"team": "Nongshim RedForce",
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -34725,7 +34265,7 @@
 {
 "name": "Lyncas",
 "page": "Lyncas",
-"team": null,
+"team": "G2 Esports",
 "role": "Jungle",
 "country": "Lithuania",
 "residency": "EMEA",
@@ -34963,16 +34503,6 @@
 "contract": null
 },
 {
-"name": "Mac",
-"page": "Mac (Geordie McAleer)",
-"team": null,
-"role": "Caster",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1992-01-08",
-"contract": null
-},
-{
 "name": "Macaquinho",
 "page": "Macaquinho",
 "team": null,
@@ -35011,16 +34541,6 @@
 "residency": "Brazil",
 "birth": "1997-10-30",
 "contract": "2024-11-18"
-},
-{
-"name": "Machete",
-"page": "Machete",
-"team": null,
-"role": "Jungle",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2005-07-16",
-"contract": null
 },
 {
 "name": "Machine",
@@ -35295,7 +34815,7 @@
 {
 "name": "Mahonix",
 "page": "Mahonix",
-"team": "MT1 Esports",
+"team": null,
 "role": "Support",
 "country": "Netherlands",
 "residency": "EMEA",
@@ -35365,7 +34885,7 @@
 {
 "name": "Maizijian",
 "page": "Maizijian",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Coach",
 "country": "China",
 "residency": "China",
@@ -35423,6 +34943,16 @@
 "contract": null
 },
 {
+"name": "Makk0",
+"page": "Makk0",
+"team": null,
+"role": "Coach",
+"country": "Spain",
+"residency": "EMEA",
+"birth": "2002-06-16",
+"contract": null
+},
+{
 "name": "MakNooN",
 "page": "MakNooN",
 "team": null,
@@ -35435,7 +34965,7 @@
 {
 "name": "makrýs",
 "page": "Makrýs",
-"team": "Northwood University",
+"team": "Luminosity Gaming",
 "role": "Analyst",
 "country": "China",
 "residency": "North America",
@@ -35460,16 +34990,6 @@
 "country": "Spain",
 "residency": "EMEA",
 "birth": null,
-"contract": null
-},
-{
-"name": "Malau",
-"page": "Malau",
-"team": null,
-"role": "Coach",
-"country": "France",
-"residency": "EMEA",
-"birth": "2002-01-22",
 "contract": null
 },
 {
@@ -36023,6 +35543,16 @@
 "contract": null
 },
 {
+"name": "Martinelli",
+"page": "Martinelli",
+"team": null,
+"role": "Manager",
+"country": "Vietnam",
+"residency": "Asia Pacific",
+"birth": "2003-07-03",
+"contract": null
+},
+{
 "name": "Martote",
 "page": "Martote",
 "team": "Volticons",
@@ -36055,12 +35585,12 @@
 {
 "name": "Marvin",
 "page": "Marvin",
-"team": "paiN Gaming Academy",
+"team": null,
 "role": "Bot",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2005-07-16",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Masake",
@@ -36095,12 +35625,12 @@
 {
 "name": "Massu",
 "page": "Massu",
-"team": "FlyQuest",
+"team": null,
 "role": "Bot",
 "country": "Canada",
 "residency": "North America",
 "birth": "2004-11-28",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Master Jos",
@@ -36155,7 +35685,7 @@
 {
 "name": "MasTou",
 "page": "MasTou",
-"team": "Rich Gang Finland",
+"team": null,
 "role": "Top",
 "country": "France",
 "residency": "EMEA",
@@ -36185,12 +35715,12 @@
 {
 "name": "Mata",
 "page": "Mata",
-"team": "T1",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1994-02-27",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Mataz",
@@ -36525,7 +36055,7 @@
 {
 "name": "Maynter",
 "page": "Maynter",
-"team": null,
+"team": "Solary",
 "role": "Top",
 "country": "Ukraine",
 "residency": "EMEA",
@@ -36535,7 +36065,7 @@
 {
 "name": "MayR",
 "page": "MayR",
-"team": "FENNEL",
+"team": null,
 "role": "Bot",
 "country": "Japan",
 "residency": "Asia Pacific",
@@ -37075,7 +36605,7 @@
 {
 "name": "Mercy9",
 "page": "Mercy9",
-"team": null,
+"team": "G2 NORD",
 "role": "Mid",
 "country": "Turkey",
 "residency": "EMEA",
@@ -37125,7 +36655,7 @@
 {
 "name": "Merza",
 "page": "Merza",
-"team": "BlueWhites",
+"team": null,
 "role": "Mid",
 "country": "Finland",
 "residency": "EMEA",
@@ -37695,7 +37225,7 @@
 {
 "name": "Mikyx",
 "page": "Mikyx",
-"team": null,
+"team": "G2 Esports",
 "role": "Support",
 "country": "Slovenia",
 "residency": "EMEA",
@@ -38225,7 +37755,7 @@
 {
 "name": "Mithy",
 "page": "Mithy",
-"team": null,
+"team": "G2 Esports",
 "role": "Coach",
 "country": "Spain",
 "residency": "EMEA",
@@ -38465,12 +37995,12 @@
 {
 "name": "Moham",
 "page": "Moham",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-08-08",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Moita",
@@ -38505,7 +38035,7 @@
 {
 "name": "MojitOwl",
 "page": "MojitOwl",
-"team": "CTB Esports",
+"team": null,
 "role": "Support",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -38535,12 +38065,12 @@
 {
 "name": "Momo",
 "page": "Momo (Sora Tobita)",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Top",
 "country": "Japan",
 "residency": "Asia Pacific",
 "birth": "2004-02-26",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Momochi",
@@ -39363,16 +38893,6 @@
 "contract": null
 },
 {
-"name": "Mynemosyn",
-"page": "Mynemosyn",
-"team": null,
-"role": "Coach",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "1993-07-11",
-"contract": null
-},
-{
 "name": "myra",
 "page": "Myra",
 "team": "AZ Rising Eterna",
@@ -39385,12 +38905,12 @@
 {
 "name": "Myrtus",
 "page": "Myrtus",
-"team": "Movistar KOI Fénix",
+"team": null,
 "role": "Support",
 "country": "France",
 "residency": "EMEA",
 "birth": "2005-10-11",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Myrwn",
@@ -39535,7 +39055,7 @@
 {
 "name": "Nagato",
 "page": "Nagato (Phùng Khánh Đồng)",
-"team": "CTB Esports",
+"team": null,
 "role": "Top",
 "country": "Vietnam",
 "residency": "Asia Pacific",
@@ -39893,16 +39413,6 @@
 "contract": null
 },
 {
-"name": "nutLeaF",
-"page": "Nat1eF",
-"team": null,
-"role": "Bot",
-"country": "Greece",
-"residency": "EMEA",
-"birth": "1999-10-12",
-"contract": null
-},
-{
 "name": "Natasha",
 "page": "Natasha",
 "team": "Onnei Esports",
@@ -39961,16 +39471,6 @@
 "residency": "Asia Pacific",
 "birth": "1998-07-27",
 "contract": "2027-11-16"
-},
-{
-"name": "Nausicaa",
-"page": "Nausicaa",
-"team": null,
-"role": "Support",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1997-09-22",
-"contract": null
 },
 {
 "name": "Navatar",
@@ -40355,12 +39855,12 @@
 {
 "name": "Netuno",
 "page": "Netuno",
-"team": "INTZ",
+"team": null,
 "role": "Bot",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2003-02-12",
-"contract": "2026-10-31"
+"contract": null
 },
 {
 "name": "Neulguri",
@@ -40373,19 +39873,9 @@
 "contract": null
 },
 {
-"name": "nevermind",
-"page": "Nevermind",
-"team": null,
-"role": "Bot",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2001-08-16",
-"contract": null
-},
-{
 "name": "Neversaw",
 "page": "Neversaw",
-"team": "Hour Zero Esports",
+"team": "Ducks Deluxe x Evil Geniuses",
 "role": "Mid",
 "country": "United States",
 "residency": "North America",
@@ -40923,7 +40413,7 @@
 "contract": null
 },
 {
-"name": "Namsi",
+"name": "No In",
 "page": "No In",
 "team": "Nongshim RedForce Academy",
 "role": "Support",
@@ -40936,7 +40426,7 @@
 "name": "No1",
 "page": "No1",
 "team": "Inari Esports (British Team)",
-"role": "Jungle",
+"role": "Mid",
 "country": "Denmark",
 "residency": "EMEA",
 "birth": "2003-09-02",
@@ -40965,7 +40455,7 @@
 {
 "name": "Noah",
 "page": "Noah (Oh Hyeon-taek)",
-"team": null,
+"team": "BNK FEARX",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
@@ -41175,7 +40665,7 @@
 {
 "name": "nonnein",
 "page": "Nonnein",
-"team": "HANJIN BRION Academy",
+"team": "HANJIN BRION Challengers",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
@@ -41260,6 +40750,16 @@
 "country": "Greece",
 "residency": "EMEA",
 "birth": "1996-09-14",
+"contract": null
+},
+{
+"name": "Norwegian",
+"page": "Norwegian",
+"team": "Scald eSports",
+"role": "Jungle",
+"country": "France",
+"residency": "EMEA",
+"birth": null,
 "contract": null
 },
 {
@@ -41395,7 +40895,7 @@
 {
 "name": "Noxus",
 "page": "Noxus (Sellamet Rayane Ait)",
-"team": "WeSports",
+"team": null,
 "role": "Top",
 "country": "France",
 "residency": "EMEA",
@@ -41595,7 +41095,7 @@
 {
 "name": "Nunti",
 "page": "Nunti",
-"team": "Rich Gang Finland",
+"team": "BlueWhites",
 "role": "Bot",
 "country": "Finland",
 "residency": "EMEA",
@@ -41825,12 +41325,12 @@
 {
 "name": "Oddie",
 "page": "Oddie",
-"team": "Estral Esports",
+"team": "Golden Lions",
 "role": "Jungle",
 "country": "Peru",
 "residency": "North America",
 "birth": "1997-08-28",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "OddOrange",
@@ -42105,10 +41605,10 @@
 {
 "name": "On2",
 "page": "On2",
-"team": "Shadow Battlica",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
-"residency": null,
+"residency": "Korea",
 "birth": "1999-05-04",
 "contract": null
 },
@@ -42340,26 +41840,6 @@
 "country": "Panama",
 "residency": "North America",
 "birth": "1997-05-26",
-"contract": null
-},
-{
-"name": "Orrisot",
-"page": "Orrisot",
-"team": null,
-"role": "Mid",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2002-05-28",
-"contract": null
-},
-{
-"name": "OrthoZero",
-"page": "OrthoZero",
-"team": "Zena Esports",
-"role": "Support",
-"country": "Italy",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -42625,7 +42105,7 @@
 {
 "name": "Paclo",
 "page": "Paclo",
-"team": "LOUD",
+"team": null,
 "role": "Manager",
 "country": "Brazil",
 "residency": "Brazil",
@@ -42645,7 +42125,7 @@
 {
 "name": "Pad",
 "page": "Pad",
-"team": null,
+"team": "G2 Esports",
 "role": "Coach",
 "country": "Denmark",
 "residency": "EMEA",
@@ -42685,12 +42165,12 @@
 {
 "name": "Paduck",
 "page": "Paduck",
-"team": "Shifters",
+"team": "BNK FEARX Youth",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2005-02-12",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "PaiKa",
@@ -42720,7 +42200,7 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2007-09-16",
-"contract": "2026-11-16"
+"contract": "2027-11-15"
 },
 {
 "name": "PainX",
@@ -43305,12 +42785,12 @@
 {
 "name": "Paz",
 "page": "Paz",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Coach",
 "country": "Japan",
 "residency": "Asia Pacific",
 "birth": "1996-12-06",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Pbd",
@@ -43365,12 +42845,12 @@
 {
 "name": "Peachy",
 "page": "Peachy (Vương Doanh Doanh)",
-"team": "SN CyberCore Esports",
-"role": "Analyst",
+"team": null,
+"role": "General Manager",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2004-03-10",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Peaker",
@@ -43440,16 +42920,6 @@
 "country": "Poland",
 "residency": "EMEA",
 "birth": "2003-09-25",
-"contract": null
-},
-{
-"name": "Pedrolo",
-"page": "Pedrolo",
-"team": "AzE eSports",
-"role": "Top",
-"country": "Spain",
-"residency": "EMEA",
-"birth": null,
 "contract": null
 },
 {
@@ -43595,7 +43065,7 @@
 {
 "name": "Pericolo",
 "page": "Pericolo",
-"team": "Zena Esports",
+"team": null,
 "role": "Bot",
 "country": "Italy",
 "residency": "EMEA",
@@ -43705,7 +43175,7 @@
 {
 "name": "Petoska",
 "page": "Petoska",
-"team": "BlueWhites",
+"team": null,
 "role": "Mid",
 "country": "Finland",
 "residency": "EMEA",
@@ -43783,6 +43253,16 @@
 "contract": null
 },
 {
+"name": "PhanVanTa",
+"page": "PhanVanTa",
+"team": null,
+"role": "Coach",
+"country": "Vietnam",
+"residency": "Asia Pacific",
+"birth": "1998-09-28",
+"contract": null
+},
+{
 "name": "PHarmony",
 "page": "PHarmony",
 "team": "Florida Southern College",
@@ -43810,16 +43290,6 @@
 "country": "Czech Republic",
 "residency": "EMEA",
 "birth": "1998-12-18",
-"contract": null
-},
-{
-"name": "Phenomenal",
-"page": "Phenomenal (Emirkan Budak)",
-"team": null,
-"role": "Mid",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2002-04-07",
 "contract": null
 },
 {
@@ -43895,12 +43365,12 @@
 {
 "name": "Photic",
 "page": "Photic",
-"team": "Ninjas in Pyjamas.CN",
+"team": null,
 "role": "Bot",
 "country": "China",
 "residency": "China",
 "birth": "2002-10-11",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Photon",
@@ -43910,16 +43380,6 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2001-11-30",
-"contract": null
-},
-{
-"name": "Phrenic",
-"page": "Phrenic",
-"team": "SK Gaming Avarosa",
-"role": "Manager",
-"country": "Germany",
-"residency": "EMEA",
-"birth": "1997-12-13",
 "contract": null
 },
 {
@@ -44140,16 +43600,6 @@
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "2001-07-20",
-"contract": null
-},
-{
-"name": "pinz",
-"page": "Pinz",
-"team": null,
-"role": "Mid",
-"country": "China",
-"residency": "China",
-"birth": "2002-10-23",
 "contract": null
 },
 {
@@ -44569,6 +44019,16 @@
 "role": "Jungle",
 "country": "Australia",
 "residency": "Asia Pacific",
+"birth": null,
+"contract": null
+},
+{
+"name": "Pomo",
+"page": "Pomo",
+"team": "Epic Avalanche",
+"role": "Mid",
+"country": "Finland",
+"residency": "EMEA",
 "birth": null,
 "contract": null
 },
@@ -45055,12 +44515,12 @@
 {
 "name": "Prime",
 "page": "Prime (Olivier Payet)",
-"team": "Karmine Corp Blue",
+"team": null,
 "role": "Support",
 "country": "France",
 "residency": "EMEA",
 "birth": "2000-02-24",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Prince",
@@ -45095,7 +44555,7 @@
 {
 "name": "Priscilla",
 "page": "Priscilla",
-"team": "Contingent x Protea",
+"team": "Jigglypuff Guild",
 "role": "Manager",
 "country": "Canada",
 "residency": "North America",
@@ -45230,16 +44690,6 @@
 "country": "United States",
 "residency": "North America",
 "birth": "2002-12-06",
-"contract": null
-},
-{
-"name": "Province",
-"page": "Province",
-"team": null,
-"role": "Top",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2007-01-09",
 "contract": null
 },
 {
@@ -45545,7 +44995,7 @@
 {
 "name": "Pyosik",
 "page": "Pyosik",
-"team": null,
+"team": "Nongshim RedForce",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
@@ -45630,16 +45080,6 @@
 "country": "China",
 "residency": "China",
 "birth": "2002-02-28",
-"contract": null
-},
-{
-"name": "Qingtian",
-"page": "Qingtian",
-"team": null,
-"role": "Top",
-"country": "China",
-"residency": "China",
-"birth": "2002-04-15",
 "contract": null
 },
 {
@@ -45785,12 +45225,12 @@
 {
 "name": "Quad",
 "page": "Quad",
-"team": "FlyQuest",
+"team": null,
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2002-08-25",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "qualzy",
@@ -45849,16 +45289,6 @@
 "role": "Mid",
 "country": "United States",
 "residency": "North America",
-"birth": null,
-"contract": null
-},
-{
-"name": "QUENTIN",
-"page": "QUENTIN",
-"team": "PvB (Swiss Team)",
-"role": "Support",
-"country": "France",
-"residency": "EMEA",
 "birth": null,
 "contract": null
 },
@@ -45934,22 +45364,22 @@
 },
 {
 "name": "Quokka",
-"page": "Quokka",
-"team": null,
-"role": "Top",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2007-06-13",
-"contract": null
-},
-{
-"name": "Quokka",
 "page": "Quokka (Dương Kỳ Anh)",
 "team": "Sống Bằng Tình Yêu",
 "role": "Top",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2007-06-03",
+"contract": null
+},
+{
+"name": "Quokka",
+"page": "Quokka (Kim Jae-kyung)",
+"team": null,
+"role": "Top",
+"country": "South Korea",
+"residency": "Korea",
+"birth": "2007-06-13",
 "contract": null
 },
 {
@@ -46240,16 +45670,6 @@
 "country": "Turkey",
 "residency": "EMEA",
 "birth": "2000-12-19",
-"contract": null
-},
-{
-"name": "Rahasya",
-"page": "Rahasya",
-"team": null,
-"role": "Jungle",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2003-06-29",
 "contract": null
 },
 {
@@ -46599,7 +46019,7 @@
 "role": "Bot",
 "country": "Sweden",
 "residency": "EMEA",
-"birth": "1997-06-30",
+"birth": "1997-07-30",
 "contract": null
 },
 {
@@ -46655,7 +46075,7 @@
 {
 "name": "Rapid",
 "page": "Rapid (Donnie Stauffer)",
-"team": "NLE Kittens",
+"team": "Winthrop University",
 "role": "Jungle",
 "country": "United States",
 "residency": "North America",
@@ -46695,11 +46115,21 @@
 {
 "name": "Raptor",
 "page": "Raptor (Jeon Eo-jin)",
-"team": null,
+"team": "KT Rolster",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-11-15",
+"contract": null
+},
+{
+"name": "RaptoSauros",
+"page": "RaptoSauros",
+"team": "Zena Esports",
+"role": "Bot",
+"country": "Italy",
+"residency": "EMEA",
+"birth": null,
 "contract": null
 },
 {
@@ -47215,7 +46645,7 @@
 {
 "name": "Reapered",
 "page": "Reapered",
-"team": "Karmine Corp",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -47365,7 +46795,7 @@
 {
 "name": "Redsoft",
 "page": "Redsoft",
-"team": "ZeroZone Gaming",
+"team": "Inari Esports (British Team)",
 "role": "Jungle",
 "country": "France",
 "residency": "EMEA",
@@ -48165,7 +47595,7 @@
 {
 "name": "Rhyle",
 "page": "Rhyle",
-"team": "Bunny Girls",
+"team": null,
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
@@ -48185,12 +47615,12 @@
 {
 "name": "Ribell",
 "page": "Ribell",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Jungle",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2005-03-15",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Ribu",
@@ -48295,12 +47725,12 @@
 {
 "name": "Rikk",
 "page": "Rikk",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Jungle",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2006-12-03",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Rikki",
@@ -48373,6 +47803,16 @@
 "contract": null
 },
 {
+"name": "Rippii",
+"page": "Rippii",
+"team": null,
+"role": "Owner",
+"country": "Australia",
+"residency": "Asia Pacific",
+"birth": "1995-12-29",
+"contract": null
+},
+{
 "name": "Ripple",
 "page": "Ripple",
 "team": null,
@@ -48390,16 +47830,6 @@
 "country": "Netherlands",
 "residency": "EMEA",
 "birth": "1999-05-16",
-"contract": null
-},
-{
-"name": "Rise",
-"page": "Rise (Zhang Sheng)",
-"team": null,
-"role": "Bot",
-"country": "China",
-"residency": "China",
-"birth": "2002-06-11",
 "contract": null
 },
 {
@@ -48465,12 +47895,12 @@
 {
 "name": "Roach",
 "page": "Roach",
-"team": null,
+"team": "T1",
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1999-01-31",
-"contract": null
+"contract": "2027-11-15"
 },
 {
 "name": "Road",
@@ -48585,7 +48015,7 @@
 {
 "name": "ROCKBOOM",
 "page": "ROCKBOOM",
-"team": null,
+"team": "Next Level Esports",
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
@@ -48630,16 +48060,6 @@
 "country": "United States",
 "residency": "North America",
 "birth": null,
-"contract": null
-},
-{
-"name": "Rogue",
-"page": "Rogue (Jake Sharwood)",
-"team": null,
-"role": "Support",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1998-10-06",
 "contract": null
 },
 {
@@ -48795,12 +48215,12 @@
 {
 "name": "Rooster",
 "page": "Rooster",
-"team": "Shifters",
+"team": "G2 Esports",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2005-04-28",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Rory",
@@ -48946,7 +48366,7 @@
 "name": "Röyhkeä",
 "page": "Röyhkeä",
 "team": "Epic Avalanche",
-"role": "Mid",
+"role": "Bot",
 "country": "Finland",
 "residency": "EMEA",
 "birth": "2001-05-23",
@@ -49190,6 +48610,16 @@
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "2002-02-06",
+"contract": null
+},
+{
+"name": "Rxiaer",
+"page": "Rxiaer",
+"team": "Rich Gang Finland",
+"role": "Mid",
+"country": "Turkey",
+"residency": "EMEA",
+"birth": null,
 "contract": null
 },
 {
@@ -49545,7 +48975,7 @@
 {
 "name": "Saifer",
 "page": "Saifer",
-"team": "Docta Esports",
+"team": "Golden Lions",
 "role": "Mid",
 "country": "Argentina",
 "residency": "Brazil",
@@ -49831,6 +49261,16 @@
 "residency": "Brazil",
 "birth": "2003-03-04",
 "contract": "2027-11-15"
+},
+{
+"name": "Sammey",
+"page": "Sammey",
+"team": "BlueWhites",
+"role": "Support",
+"country": "Finland",
+"residency": "EMEA",
+"birth": null,
+"contract": null
 },
 {
 "name": "Sammy2400",
@@ -50553,16 +49993,6 @@
 "contract": null
 },
 {
-"name": "Scarlet",
-"page": "Scarlet (Marcel Wiederhofer)",
-"team": null,
-"role": "Mid",
-"country": "Austria",
-"residency": "EMEA",
-"birth": "1998-11-18",
-"contract": null
-},
-{
 "name": "Scartie",
 "page": "Scartie",
 "team": "RMD Gaming",
@@ -50693,16 +50123,6 @@
 "contract": null
 },
 {
-"name": "Scofield",
-"page": "Scofield (Erdem Turan)",
-"team": null,
-"role": "Jungle",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2002-09-06",
-"contract": null
-},
-{
 "name": "Score",
 "page": "Score",
 "team": "KT Rolster",
@@ -50780,16 +50200,6 @@
 "country": "Spain",
 "residency": "EMEA",
 "birth": "1991-07-01",
-"contract": null
-},
-{
-"name": "Scream",
-"page": "Scream (Giorgos Papadopoulos)",
-"team": null,
-"role": "Mid",
-"country": "Greece",
-"residency": "EMEA",
-"birth": "1999-11-29",
 "contract": null
 },
 {
@@ -50905,12 +50315,12 @@
 {
 "name": "seaz",
 "page": "Seaz",
-"team": "Eintracht Spandau",
+"team": null,
 "role": "Support",
 "country": "Austria",
 "residency": "EMEA",
 "birth": "2000-12-17",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Sebal",
@@ -51235,7 +50645,7 @@
 {
 "name": "Selfway",
 "page": "Selfway",
-"team": "Bastu Five",
+"team": "Eclipse (Finnish Team)",
 "role": "Support",
 "country": "Finland",
 "residency": "EMEA",
@@ -51351,16 +50761,6 @@
 "residency": "Korea",
 "birth": "1993-03-10",
 "contract": "2027-11-15"
-},
-{
-"name": "Sensy",
-"page": "Sensy",
-"team": null,
-"role": "Jungle",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2005-03-25",
-"contract": null
 },
 {
 "name": "Seobi",
@@ -51925,7 +51325,7 @@
 {
 "name": "Sharvel",
 "page": "Sharvel",
-"team": null,
+"team": "Gen.G",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
@@ -52095,12 +51495,12 @@
 {
 "name": "Sheo",
 "page": "Sheo",
-"team": "Shifters",
+"team": null,
 "role": "Jungle",
 "country": "France",
 "residency": "EMEA",
 "birth": "2001-07-05",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "sheol",
@@ -52213,7 +51613,7 @@
 "contract": null
 },
 {
-"name": "Shigatsu",
+"name": "Tamako",
 "page": "Shigatsu",
 "team": null,
 "role": "Bot",
@@ -52285,7 +51685,7 @@
 {
 "name": "Shiku",
 "page": "Shiku",
-"team": null,
+"team": "Golden Lions",
 "role": "Support",
 "country": "Peru",
 "residency": "Brazil",
@@ -52335,7 +51735,7 @@
 {
 "name": "Shine",
 "page": "Shine (Shin Dong-wook)",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -53185,12 +52585,12 @@
 {
 "name": "Siwoo",
 "page": "Siwoo",
-"team": "Dplus Kia",
+"team": "Gen.G",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2007-11-24",
-"contract": "2027-11-15"
+"contract": null
 },
 {
 "name": "Six Kings",
@@ -53265,7 +52665,7 @@
 {
 "name": "skai",
 "page": "Skai",
-"team": "Converse University",
+"team": null,
 "role": "Manager",
 "country": "United States",
 "residency": "North America",
@@ -53365,12 +52765,12 @@
 {
 "name": "SkewMond",
 "page": "SkewMond",
-"team": "G2 Esports",
+"team": "Karmine Corp",
 "role": "Jungle",
 "country": "France",
 "residency": "EMEA",
 "birth": "2004-08-09",
-"contract": "2028-11-20"
+"contract": null
 },
 {
 "name": "Skewy",
@@ -53823,16 +53223,6 @@
 "contract": null
 },
 {
-"name": "Smalls",
-"page": "Smalls",
-"team": "Next Level Esports",
-"role": "Bot",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "SmallSize",
 "page": "SmallSize",
 "team": null,
@@ -54135,21 +53525,11 @@
 {
 "name": "Snow2",
 "page": "Snow2",
-"team": "Contingent x Protea",
+"team": "University of Toronto",
 "role": "Support",
 "country": "Canada",
 "residency": "North America",
 "birth": null,
-"contract": null
-},
-{
-"name": "Snowiee",
-"page": "Snowiee",
-"team": null,
-"role": "Top",
-"country": "Poland",
-"residency": "EMEA",
-"birth": "2004-07-06",
 "contract": null
 },
 {
@@ -54165,7 +53545,7 @@
 {
 "name": "Snurmi",
 "page": "Snurmi",
-"team": "BlueWhites",
+"team": null,
 "role": "Bot",
 "country": "Finland",
 "residency": "EMEA",
@@ -54210,6 +53590,16 @@
 "country": "Czech Republic",
 "residency": "EMEA",
 "birth": null,
+"contract": null
+},
+{
+"name": "Sobek",
+"page": "Sobek (Patryk Sobczak)",
+"team": null,
+"role": "Mid",
+"country": "Poland",
+"residency": "EMEA",
+"birth": "2004-10-13",
 "contract": null
 },
 {
@@ -54275,7 +53665,7 @@
 {
 "name": "Soft",
 "page": "Soft (Heo Chan)",
-"team": "DN SOOPers Academy",
+"team": "DN SOOPers Challengers",
 "role": "Jungle",
 "country": "South Korea",
 "residency": "Korea",
@@ -54325,7 +53715,7 @@
 {
 "name": "Solbon",
 "page": "Solbon",
-"team": "T1 Esports Academy Rookies",
+"team": "T1 Esports Academy",
 "role": "Mid",
 "country": "South Korea",
 "residency": "Korea",
@@ -54423,16 +53813,6 @@
 "contract": null
 },
 {
-"name": "Solitified",
-"page": "Solitified",
-"team": "Gravity (2024 North American Team)",
-"role": "Top",
-"country": "Canada",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Sollaw",
 "page": "Sollaw",
 "team": "Team High Ground",
@@ -54515,7 +53895,7 @@
 {
 "name": "Sonstar",
 "page": "Sonstar",
-"team": null,
+"team": "Hanwha Life Esports",
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -54840,16 +54220,6 @@
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2006-03-27",
-"contract": null
-},
-{
-"name": "SpeedoBear",
-"page": "SpeedoBear",
-"team": null,
-"role": "Support",
-"country": "Serbia",
-"residency": "EMEA",
-"birth": "2000-07-12",
 "contract": null
 },
 {
@@ -55273,16 +54643,6 @@
 "contract": null
 },
 {
-"name": "Stardrake",
-"page": "Stardrake",
-"team": null,
-"role": "Bot",
-"country": "Greece",
-"residency": "EMEA",
-"birth": "1999-03-25",
-"contract": null
-},
-{
 "name": "Stardust",
 "page": "Stardust (Son Seok-hee)",
 "team": null,
@@ -55375,7 +54735,7 @@
 {
 "name": "Starrie",
 "page": "Starrie",
-"team": "Bunny Girls",
+"team": null,
 "role": "Top",
 "country": "United States",
 "residency": "North America",
@@ -55705,7 +55065,7 @@
 {
 "name": "Strensh",
 "page": "Strensh",
-"team": null,
+"team": "Golden Lions",
 "role": "Bot",
 "country": "Chile",
 "residency": "Brazil",
@@ -56119,7 +55479,7 @@
 "role": "Top",
 "country": "Germany",
 "residency": "EMEA",
-"birth": null,
+"birth": "2002-02-04",
 "contract": "2026-11-16"
 },
 {
@@ -56203,16 +55563,6 @@
 "contract": null
 },
 {
-"name": "Swip3rR",
-"page": "Swip3rR",
-"team": null,
-"role": "Jungle",
-"country": "Australia",
-"residency": "Asia Pacific",
-"birth": "1994-04-20",
-"contract": null
-},
-{
 "name": "Swishee",
 "page": "Swishee",
 "team": "MHSC Esport",
@@ -56260,16 +55610,6 @@
 "country": "Taiwan",
 "residency": "North America",
 "birth": "2002-09-18",
-"contract": null
-},
-{
-"name": "SwordArt",
-"page": "SwordArt",
-"team": null,
-"role": "Support",
-"country": "Taiwan",
-"residency": "Asia Pacific",
-"birth": "1996-12-21",
 "contract": null
 },
 {
@@ -56425,7 +55765,7 @@
 {
 "name": "Syunko",
 "page": "Syunko",
-"team": "Docta Esports",
+"team": null,
 "role": "Bot",
 "country": "Uruguay",
 "residency": "Brazil",
@@ -56545,7 +55885,7 @@
 {
 "name": "Tachiai",
 "page": "Tachiai",
-"team": "Bunny Girls",
+"team": null,
 "role": "Support",
 "country": "Canada",
 "residency": "North America",
@@ -56565,12 +55905,12 @@
 {
 "name": "Tactical",
 "page": "Tactical",
-"team": "Cloud9",
+"team": null,
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
 "birth": "2000-08-18",
-"contract": "2028-11-20"
+"contract": null
 },
 {
 "name": "Tactical",
@@ -56595,7 +55935,7 @@
 {
 "name": "Taeyoon",
 "page": "Taeyoon (Kim Tae-yoon)",
-"team": null,
+"team": "KT Rolster",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
@@ -56630,6 +55970,16 @@
 "country": "Canada",
 "residency": "North America",
 "birth": "1994-10-02",
+"contract": null
+},
+{
+"name": "Taiyaki",
+"page": "Taiyaki",
+"team": "Arneb",
+"role": "Support",
+"country": "Japan",
+"residency": "Asia Pacific",
+"birth": null,
 "contract": null
 },
 {
@@ -56703,6 +56053,16 @@
 "contract": null
 },
 {
+"name": "Tally",
+"page": "Tally",
+"team": null,
+"role": "Mid",
+"country": "Australia",
+"residency": "Asia Pacific",
+"birth": "1997-08-21",
+"contract": null
+},
+{
 "name": "Tammz",
 "page": "Tammz",
 "team": null,
@@ -56725,12 +56085,12 @@
 {
 "name": "TaNa",
 "page": "TaNa",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1999-12-11",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Tangyuan",
@@ -56841,16 +56201,6 @@
 "residency": "Brazil",
 "birth": "2006-06-13",
 "contract": "2027-11-15"
-},
-{
-"name": "tatum",
-"page": "Tatum",
-"team": null,
-"role": "Coach",
-"country": "Turkey",
-"residency": "EMEA",
-"birth": "2001-01-19",
-"contract": null
 },
 {
 "name": "Tatuy",
@@ -56995,7 +56345,7 @@
 {
 "name": "Tebox",
 "page": "Tebox",
-"team": "Team High Ground",
+"team": "Rich Gang Sweden",
 "role": "Bot",
 "country": "France",
 "residency": "EMEA",
@@ -57043,6 +56393,16 @@
 "contract": null
 },
 {
+"name": "Tegdrath",
+"page": "Tegdrath",
+"team": "Reveal Multigaming",
+"role": "Support",
+"country": "Germany",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "Teiyon",
 "page": "Teiyon",
 "team": null,
@@ -57055,12 +56415,12 @@
 {
 "name": "Telas",
 "page": "Telas",
-"team": "Estral Esports",
+"team": null,
 "role": "Support",
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2004-07-05",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Telch",
@@ -57160,6 +56520,16 @@
 "country": "Poland",
 "residency": "EMEA",
 "birth": "2004-11-29",
+"contract": null
+},
+{
+"name": "Tepes",
+"page": "Tepes",
+"team": null,
+"role": "Mid",
+"country": "Slovakia",
+"residency": "Europe",
+"birth": "2001-11-15",
 "contract": null
 },
 {
@@ -57285,12 +56655,12 @@
 {
 "name": "Thanatos",
 "page": "Thanatos (Park Seung-gyu)",
-"team": "Cloud9",
+"team": "BNK FEARX",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-05-01",
-"contract": "2028-11-20"
+"contract": null
 },
 {
 "name": "Thành Trung",
@@ -57649,6 +57019,16 @@
 "role": "Analyst",
 "country": "Belgium",
 "residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
+"name": "ThunderD",
+"page": "ThunderD",
+"team": "Arneb",
+"role": "Jungle",
+"country": "Japan",
+"residency": "Asia Pacific",
 "birth": null,
 "contract": null
 },
@@ -58115,12 +57495,12 @@
 {
 "name": "Toasty",
 "page": "Toasty",
-"team": "G2 NORD",
+"team": null,
 "role": "Mid",
 "country": "United States",
 "residency": "North America",
 "birth": "2006-01-19",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Toba",
@@ -58295,12 +57675,12 @@
 {
 "name": "Tom",
 "page": "Tom (Im Jae-hyeon)",
-"team": "T1",
+"team": null,
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1995-05-22",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Tomio",
@@ -58328,6 +57708,16 @@
 "team": "GD Esports",
 "role": "Support",
 "country": "Portugal",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
+"name": "Tommygun",
+"page": "Tommygun",
+"team": "Team 300",
+"role": "Top",
+"country": "Germany",
 "residency": "EMEA",
 "birth": null,
 "contract": null
@@ -58480,6 +57870,16 @@
 "country": "Canada",
 "residency": "North America",
 "birth": null,
+"contract": null
+},
+{
+"name": "TOP",
+"page": "TOP (Jeong Min-hyeong)",
+"team": null,
+"role": "Top",
+"country": "South Korea",
+"residency": "Korea",
+"birth": "2004-10-28",
 "contract": null
 },
 {
@@ -58885,7 +58285,7 @@
 {
 "name": "Trigo",
 "page": "Trigo (Matheus Trigo)",
-"team": "INTZ",
+"team": "FURIA Youth",
 "role": "Coach",
 "country": "Brazil",
 "residency": "Brazil",
@@ -58971,16 +58371,6 @@
 "residency": "EMEA",
 "birth": "2000-10-20",
 "contract": "2026-11-16"
-},
-{
-"name": "Tselin",
-"page": "Tselin",
-"team": "Weibo Gaming",
-"role": "Coach",
-"country": "China",
-"residency": "China",
-"birth": null,
-"contract": null
 },
 {
 "name": "Tsiper",
@@ -59385,7 +58775,7 @@
 {
 "name": "TymMio",
 "page": "TymMio",
-"team": "NLE Kittens",
+"team": "University of California Irvine",
 "role": "Support",
 "country": "United States",
 "residency": "North America",
@@ -59523,16 +58913,6 @@
 "contract": null
 },
 {
-"name": "Ukko",
-"page": "Ukko",
-"team": "IGZ Esports",
-"role": "Top",
-"country": "Finland",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
 "name": "Ukkyr",
 "page": "Ukkyr",
 "team": null,
@@ -59585,8 +58965,8 @@
 {
 "name": "UmTi",
 "page": "UmTi",
-"team": "Riot Games Inc.",
-"role": "Broadcast Talent",
+"team": "T1",
+"role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "1999-06-02",
@@ -59608,16 +58988,6 @@
 "team": "BvP",
 "role": "Mid",
 "country": "Germany",
-"residency": "EMEA",
-"birth": null,
-"contract": null
-},
-{
-"name": "Uncle Iroh",
-"page": "Uncle Iroh",
-"team": "Rich Gang Sweden",
-"role": "Top",
-"country": "Sweden",
 "residency": "EMEA",
 "birth": null,
 "contract": null
@@ -59785,12 +59155,12 @@
 {
 "name": "Upset",
 "page": "Upset",
-"team": "Fnatic",
+"team": null,
 "role": "Bot",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "1999-12-16",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Urason",
@@ -59820,6 +59190,16 @@
 "country": "Brazil",
 "residency": "Brazil",
 "birth": "2002-10-14",
+"contract": null
+},
+{
+"name": "USAjj",
+"page": "USAjj",
+"team": "Next Level Esports",
+"role": "Jungle",
+"country": "United States",
+"residency": "North America",
+"birth": null,
 "contract": null
 },
 {
@@ -60483,16 +59863,6 @@
 "contract": null
 },
 {
-"name": "Verticality",
-"page": "Verticality",
-"team": "Hour Zero Esports",
-"role": "Bot",
-"country": "United States",
-"residency": "North America",
-"birth": null,
-"contract": null
-},
-{
 "name": "Vertigo",
 "page": "Vertigo",
 "team": null,
@@ -60753,26 +60123,6 @@
 "contract": null
 },
 {
-"name": "Viketox",
-"page": "Viketox",
-"team": null,
-"role": "Support",
-"country": "Spain",
-"residency": "EMEA",
-"birth": "1999-07-16",
-"contract": null
-},
-{
-"name": "Viki",
-"page": "Viki",
-"team": "Solary Eclipse",
-"role": "Bot",
-"country": "France",
-"residency": "EMEA",
-"birth": "1997-04-08",
-"contract": null
-},
-{
 "name": "Vikous",
 "page": "Vikous",
 "team": null,
@@ -60805,12 +60155,12 @@
 {
 "name": "Vin",
 "page": "Vin (Trần Hoài Vinh)",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Mid",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2003-03-21",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Vinboiz",
@@ -60915,7 +60265,7 @@
 {
 "name": "Violet",
 "page": "Violet (Violet Stinson)",
-"team": "FlyQuest RED",
+"team": "Arizona State University",
 "role": "Jungle",
 "country": "United States",
 "residency": "North America",
@@ -61076,7 +60426,7 @@
 "name": "VL",
 "page": "VL",
 "team": "Epic Avalanche",
-"role": "Bot",
+"role": "Support",
 "country": "Finland",
 "residency": "EMEA",
 "birth": "1996-06-23",
@@ -61175,7 +60525,7 @@
 {
 "name": "Voluxa",
 "page": "Voluxa",
-"team": "Eclipse (Finnish Team)",
+"team": "Rich Gang Finland",
 "role": "Top",
 "country": "Finland",
 "residency": "EMEA",
@@ -61185,7 +60535,7 @@
 {
 "name": "Von",
 "page": "Von (Gabriel Barbosa)",
-"team": "paiN Gaming",
+"team": null,
 "role": "Coach",
 "country": "Brazil",
 "residency": "Brazil",
@@ -61235,7 +60585,7 @@
 {
 "name": "Vox",
 "page": "Vox",
-"team": "VARREL YOUTH",
+"team": "Arneb",
 "role": "Bot",
 "country": "South Korea",
 "residency": "Korea",
@@ -61315,12 +60665,12 @@
 {
 "name": "Vulcan",
 "page": "Vulcan (Philippe Laflamme)",
-"team": "Cloud9",
+"team": null,
 "role": "Support",
 "country": "Canada",
 "residency": "North America",
 "birth": "1999-04-20",
-"contract": "2029-11-15"
+"contract": null
 },
 {
 "name": "Vulkzen",
@@ -61395,7 +60745,7 @@
 {
 "name": "Vyzion",
 "page": "Vyzion",
-"team": "Omerix Esport",
+"team": "WeSports",
 "role": "Coach",
 "country": "France",
 "residency": "EMEA",
@@ -61435,12 +60785,12 @@
 {
 "name": "Wadi",
 "page": "Wadi",
-"team": "Karmine Corp Blue Stars",
+"team": null,
 "role": "Coach",
 "country": "France",
 "residency": "EMEA",
 "birth": "1998-12-06",
-"contract": "2024-11-18"
+"contract": null
 },
 {
 "name": "Wadid",
@@ -61523,16 +60873,6 @@
 "contract": null
 },
 {
-"name": "walker",
-"page": "Walker (Kim Min-gyeom)",
-"team": null,
-"role": "Jungle",
-"country": "South Korea",
-"residency": "Korea",
-"birth": "2005-07-07",
-"contract": null
-},
-{
 "name": "Wall",
 "page": "Wall (Luca Milioli)",
 "team": null,
@@ -61565,7 +60905,7 @@
 {
 "name": "wanan",
 "page": "Wanan (Inkai Ro)",
-"team": "Inferno Drive Tokyo",
+"team": "WhenAll OBC",
 "role": "Bot",
 "country": "Japan",
 "residency": "Asia Pacific",
@@ -61645,12 +60985,12 @@
 {
 "name": "WarHorse",
 "page": "WarHorse",
-"team": "Team Secret Whales",
+"team": null,
 "role": "Coach",
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "1991-03-30",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Warizar",
@@ -61815,7 +61155,7 @@
 {
 "name": "Way",
 "page": "Way (Han Gil)",
-"team": null,
+"team": "Hanwha Life Esports Challengers",
 "role": "Support",
 "country": "South Korea",
 "residency": "Korea",
@@ -62695,12 +62035,12 @@
 {
 "name": "Woody",
 "page": "Woody",
-"team": "DetonatioN FocusMe",
+"team": null,
 "role": "Support",
 "country": "Taiwan",
 "residency": "Asia Pacific",
 "birth": "1998-04-11",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Woolite",
@@ -62925,12 +62265,12 @@
 {
 "name": "Xagog",
 "page": "Xagog",
-"team": "Eintracht Spandau",
+"team": null,
 "role": "Jungle",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "2004-02-14",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Xaio",
@@ -63295,7 +62635,7 @@
 {
 "name": "Xiaobai",
 "page": "Xiaobai",
-"team": "JD Gaming",
+"team": null,
 "role": "Coach",
 "country": "China",
 "residency": "China",
@@ -63335,12 +62675,12 @@
 {
 "name": "xiaofang",
 "page": "Xiaofang",
-"team": "JD Gaming",
+"team": null,
 "role": "Jungle",
 "country": "China",
 "residency": "China",
 "birth": "2004-07-06",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "xiaogao",
@@ -63355,12 +62695,12 @@
 {
 "name": "Xiaohao",
 "page": "Xiaohao",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Jungle",
 "country": "China",
 "residency": "China",
 "birth": "2002-07-19",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Xiaohu",
@@ -63380,16 +62720,6 @@
 "country": "China",
 "residency": "China",
 "birth": "2005-01-26",
-"contract": null
-},
-{
-"name": "Xiaolaohu",
-"page": "Xiaolaohu",
-"team": null,
-"role": "Top",
-"country": "China",
-"residency": "China",
-"birth": "2002-08-22",
 "contract": null
 },
 {
@@ -63873,16 +63203,6 @@
 "contract": null
 },
 {
-"name": "Yado",
-"page": "Yado",
-"team": null,
-"role": "Mid",
-"country": "Vietnam",
-"residency": "Asia Pacific",
-"birth": "1999-03-21",
-"contract": null
-},
-{
 "name": "Yahiko",
 "page": "Yahiko",
 "team": null,
@@ -64065,12 +63385,12 @@
 {
 "name": "Yashiro2",
 "page": "Yashiro2",
-"team": "SN CyberCore Esports",
+"team": null,
 "role": "Bot",
 "country": "Vietnam",
 "residency": "Asia Pacific",
 "birth": "2003-09-28",
-"contract": "2026-10-30"
+"contract": null
 },
 {
 "name": "Yasikof",
@@ -64195,7 +63515,7 @@
 {
 "name": "YellowYoshi",
 "page": "YellowYoshi",
-"team": null,
+"team": "WhenAll OBC",
 "role": "Top",
 "country": "Japan",
 "residency": "Asia Pacific",
@@ -64225,12 +63545,12 @@
 {
 "name": "Yeon",
 "page": "Yeon (Sean Sung)",
-"team": "Team Liquid",
+"team": "Cloud9",
 "role": "Bot",
 "country": "United States",
 "residency": "North America",
 "birth": "2001-01-07",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Yeopo",
@@ -64383,6 +63703,16 @@
 "contract": null
 },
 {
+"name": "Yoms",
+"page": "Yoms",
+"team": "Scald eSports",
+"role": "Support",
+"country": "France",
+"residency": "EMEA",
+"birth": null,
+"contract": null
+},
+{
 "name": "Yondaime",
 "page": "Yondaime",
 "team": "Oh My God",
@@ -64466,7 +63796,7 @@
 "name": "Yosikomo",
 "page": "Yosikomo",
 "team": "regnum4games",
-"role": "Bot",
+"role": "Owner",
 "country": "Germany",
 "residency": "EMEA",
 "birth": "2000-05-14",
@@ -64490,16 +63820,6 @@
 "country": "Uruguay",
 "residency": "Brazil",
 "birth": "1997-10-05",
-"contract": null
-},
-{
-"name": "Youdang",
-"page": "Youdang",
-"team": null,
-"role": "Jungle",
-"country": "China",
-"residency": "China",
-"birth": "1999-11-01",
 "contract": null
 },
 {
@@ -64603,16 +63923,6 @@
 "contract": null
 },
 {
-"name": "Yuekai",
-"page": "Yuekai",
-"team": null,
-"role": "Mid",
-"country": "China",
-"residency": "China",
-"birth": "2002-07-27",
-"contract": null
-},
-{
 "name": "Yuhe",
 "page": "Yuhe",
 "team": "CTBC Flying Oyster Academy",
@@ -64675,12 +63985,12 @@
 {
 "name": "Yukino",
 "page": "Yukino",
-"team": "Karmine Corp Blue",
+"team": null,
 "role": "Jungle",
 "country": "United States",
 "residency": "North America",
 "birth": "2006-02-14",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Yume",
@@ -65193,6 +64503,16 @@
 "contract": "2026-11-17"
 },
 {
+"name": "Ze Luis",
+"page": "Ze Luis",
+"team": null,
+"role": "Support",
+"country": "Portugal",
+"residency": "EMEA",
+"birth": "2001-06-22",
+"contract": null
+},
+{
 "name": "Zeal",
 "page": "Zeal (Mostafa Ahmed)",
 "team": "Pegasus Esports",
@@ -65503,9 +64823,9 @@
 "contract": null
 },
 {
-"name": "zero",
+"name": "Zero",
 "page": "Zero (Yoon Kyung-sup)",
-"team": null,
+"team": "KT Rolster Challengers",
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",
@@ -65555,12 +64875,12 @@
 {
 "name": "Zest",
 "page": "Zest (Kim Dong-min)",
-"team": "LØS",
+"team": null,
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2003-11-05",
-"contract": "2026-11-16"
+"contract": null
 },
 {
 "name": "Zethzuz",
@@ -65595,12 +64915,12 @@
 {
 "name": "Zeus",
 "page": "Zeus",
-"team": "Hanwha Life Esports",
+"team": "T1",
 "role": "Top",
 "country": "South Korea",
 "residency": "Korea",
 "birth": "2004-01-31",
-"contract": "2026-11-16"
+"contract": "2029-11-19"
 },
 {
 "name": "Zeus",
@@ -65743,16 +65063,6 @@
 "contract": null
 },
 {
-"name": "zhiqiuyi",
-"page": "Zhiqiuyi",
-"team": "Weibo Gaming",
-"role": "Bot",
-"country": "China",
-"residency": "China",
-"birth": null,
-"contract": null
-},
-{
 "name": "zhuang",
 "page": "Zhuang",
 "team": "Oh My God Academy",
@@ -65785,12 +65095,12 @@
 {
 "name": "Zika",
 "page": "Zika",
-"team": "Weibo Gaming",
+"team": null,
 "role": "Top",
 "country": "China",
 "residency": "China",
 "birth": "2003-07-07",
-"contract": "2026-11-17"
+"contract": null
 },
 {
 "name": "Zilax",
@@ -66315,7 +65625,7 @@
 {
 "name": "Zzus",
 "page": "Zzus",
-"team": "KT Rolster Academy",
+"team": "KT Rolster",
 "role": "Coach",
 "country": "South Korea",
 "residency": "Korea",

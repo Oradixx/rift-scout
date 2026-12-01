@@ -1,10 +1,10 @@
 {
-"fetched": "2026-11-18",
+"fetched": "2026-12-01",
 "year": 2026,
 "total": {
-"games": 12479,
-"stats": 11444,
-"timeline": 11444
+"games": 12578,
+"stats": 11545,
+"timeline": 11545
 },
 "tournaments": {
 "Demacia Cup 2025": {
@@ -303,7 +303,7 @@
 "timeline": 103
 },
 "HCC 2026 Spring": {
-"games": 60,
+"games": 58,
 "stats": 58,
 "timeline": 58
 },
@@ -822,7 +822,7 @@
 "stats": 42,
 "timeline": 42
 },
-"2026 City Heroes Championship": {
+"2026 City Heroes Championship: Regional": {
 "games": 9,
 "stats": 0,
 "timeline": 0
@@ -1343,14 +1343,14 @@
 "timeline": 35
 },
 "Breeze of Glory 2026": {
-"games": 23,
-"stats": 23,
-"timeline": 23
+"games": 35,
+"stats": 35,
+"timeline": 35
 },
 "HLL 2026 Super Cup": {
-"games": 14,
-"stats": 14,
-"timeline": 14
+"games": 24,
+"stats": 24,
+"timeline": 24
 },
 "Arabian League 2nd Division 2026 Summer Playoffs": {
 "games": 18,
@@ -1358,9 +1358,9 @@
 "timeline": 18
 },
 "GG Arena by Teknosa Season 2": {
-"games": 32,
-"stats": 32,
-"timeline": 32
+"games": 41,
+"stats": 41,
+"timeline": 41
 },
 "LCP 2027 Promotion": {
 "games": 18,
@@ -1373,6 +1373,36 @@
 "timeline": 5
 },
 "Arabian League 2027 Promotion": {
+"games": 15,
+"stats": 15,
+"timeline": 15
+},
+"Madrid in Game 2026": {
+"games": 3,
+"stats": 3,
+"timeline": 3
+},
+"Nova Series 2026 Playoffs": {
+"games": 5,
+"stats": 5,
+"timeline": 5
+},
+"PRM 2nd Division 26-27 Fall Relegation": {
+"games": 16,
+"stats": 16,
+"timeline": 16
+},
+"Streamers Clash Season 5: Winter Mayhem": {
+"games": 18,
+"stats": 18,
+"timeline": 18
+},
+"PRM 2nd Division 26-27 Fall Playoffs": {
+"games": 13,
+"stats": 13,
+"timeline": 13
+},
+"ElmiilloR Invitational Cup 2026": {
 "games": 8,
 "stats": 8,
 "timeline": 8
