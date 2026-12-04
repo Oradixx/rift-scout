@@ -3,7 +3,9 @@
 Deux sortes de parties :
   - les ligues de clubs que seul Leaguepedia couvre (LP_LEAGUES ci-dessous : 2e division de la Prime League, Benelux,
     2e division de l'Arabian League, Islande, Nexus Tour) ;
-  - toute partie jouée depuis moins de RECENT_DAYS jours, pour ne pas attendre Oracle's Elixir (finale des Worlds...).
+  - toute partie jouée depuis moins de RECENT_DAYS jours, pour ne pas attendre Oracle's Elixir (finale des Worlds...) ;
+  - les tournois qu'Oracle's Elixir a manqués dans une ligue qu'il couvre (GAP_TOURNAMENTS, nom exact sur Leaguepedia),
+    repérés en comparant pipeline/lp_coverage.json aux fichiers d'Oracle's Elixir.
     Une partie qu'Oracle's Elixir publie ensuite est ignorée par build.py (même identifiant de partie).
 Écrit pipeline/lp_games_<année>.csv.gz, complété à chaque lancement (les parties déjà converties sont sautées).
 Avec --check N, convertit aussi N parties de LEC qu'Oracle's Elixir possède, dans pipeline/lp_games_check_<année>.csv.gz,
@@ -23,6 +25,8 @@ RECENT_DAYS = 21
 # tournoi Leaguepedia (début du nom) -> code de ligue (voir leagues.json)
 LP_LEAGUES = [('PRM 2nd Division', 'PRM2'), ('Benelux Ascend Series', 'BAS'), ('Arabian League 2nd Division', 'AL2'),
               ('Icelandic Esports League', 'IEL'), ('Nexus Tour', 'NXT')]
+# tournois absents d'Oracle's Elixir dans des ligues qu'il couvre (relevé du 4 décembre 2026 : 29 parties de LCP, 21 de VCS)
+GAP_TOURNAMENTS = {'LCP Wildcard 2026 Playoffs', 'VCS 2026 Spring'}
 # tournois des ligues qu'Oracle's Elixir couvre déjà (pour les parties récentes) : début du nom -> code
 OE_LEAGUES = [('Worlds', 'WLDs'), ('MSI', 'MSI'), ('First Stand', 'FST'), ('Esports World Cup', 'EWC'), ('LCK CL', 'LCKC'), ('LCK AS', 'LAS'),
               ('LCK Cup', 'LCK'), ('LCK', 'LCK'), ('LPL', 'LPL'), ('LEC', 'LEC'), ('LCS', 'LCS'), ('CBLOL', 'CBLOL'), ('LCP', 'LCP'), ('LJL', 'LJL'),
@@ -51,7 +55,7 @@ def league_of(tournament):
 
 
 def split_of(t):
-    m = re.search(r'(Winter|Spring|Summer|Fall|Autumn|Season Finals|Etape \d+|Last Chance|Kickoff|Split \d+|Play-In|Main Event)', t)
+    m = re.search(r'(Winter|Spring|Summer|Fall|Autumn|Season Finals|Wildcard|Etape \d+|Last Chance|Kickoff|Split \d+|Play-In|Main Event)', t)
     s = m.group(1) if m else None
     return {'Autumn': 'Fall'}.get(s, s)
 
@@ -246,8 +250,8 @@ def main():
     games = []
     for g in allg:
         code, lp_only = league_of(g['Tournament'])
-        if code and (lp_only or when(g) >= recent): games.append(g)
-    print(f'{len(allg)} parties sur Leaguepedia en {year}, {len(games)} retenues (ligues absentes d\'Oracle\'s Elixir, ou jouées depuis le {recent})')
+        if code and (lp_only or when(g) >= recent or g['Tournament'] in GAP_TOURNAMENTS): games.append(g)
+    print(f'{len(allg)} parties sur Leaguepedia en {year}, {len(games)} retenues (ligues ou tournois absents d\'Oracle\'s Elixir, ou jouées depuis le {recent})')
     t0 = time.time()
     run(lp, games, os.path.join(HERE, f'lp_games_{year}.csv.gz'), budget, t0)
     if check:

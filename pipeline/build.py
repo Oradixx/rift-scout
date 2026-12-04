@@ -159,8 +159,9 @@ def add_lp_games(d, year):
     if not len(L): return d
     # Parties récentes d'une ligue qu'Oracle's Elixir couvre : même segment et même indicateur de playoffs que ses dernières parties
     # dans cette ligue, pour qu'elles rejoignent le même événement (la finale des Worlds dans « Worlds », pas « Worlds Main Event »).
-    last = d.sort_values('date').groupby('league')[['split', 'playoffs']].last()
-    known = L.league.isin(last.index)
+    # Une partie plus ancienne (tournoi manqué par Oracle's Elixir, GAP_TOURNAMENTS de fetch_lp_games.py) garde son segment.
+    last = d.sort_values('date').groupby('league')[['split', 'playoffs', 'date']].last()
+    known = L.league.isin(last.index) & (L.date.astype(str) > L.league.map(last.date).astype(str))
     L.loc[known, 'split'] = L.loc[known, 'league'].map(last.split)
     L.loc[known, 'playoffs'] = L.loc[known, 'league'].map(last.playoffs)
     # or gagné (hors or de départ et revenu passif), même définition qu'Oracle's Elixir : 500 + 122,42 par minute après 1 min 50
