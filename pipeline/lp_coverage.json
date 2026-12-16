@@ -1,10 +1,10 @@
 {
-"fetched": "2026-12-01",
+"fetched": "2026-12-16",
 "year": 2026,
 "total": {
-"games": 12578,
-"stats": 11545,
-"timeline": 11545
+"games": 12787,
+"stats": 11722,
+"timeline": 11722
 },
 "tournaments": {
 "Demacia Cup 2025": {
@@ -1348,9 +1348,9 @@
 "timeline": 35
 },
 "HLL 2026 Super Cup": {
-"games": 24,
-"stats": 24,
-"timeline": 24
+"games": 33,
+"stats": 33,
+"timeline": 33
 },
 "Arabian League 2nd Division 2026 Summer Playoffs": {
 "games": 18,
@@ -1383,9 +1383,9 @@
 "timeline": 3
 },
 "Nova Series 2026 Playoffs": {
-"games": 5,
-"stats": 5,
-"timeline": 5
+"games": 8,
+"stats": 8,
+"timeline": 8
 },
 "PRM 2nd Division 26-27 Fall Relegation": {
 "games": 16,
@@ -1393,19 +1393,34 @@
 "timeline": 16
 },
 "Streamers Clash Season 5: Winter Mayhem": {
-"games": 18,
-"stats": 18,
-"timeline": 18
+"games": 60,
+"stats": 60,
+"timeline": 60
 },
 "PRM 2nd Division 26-27 Fall Playoffs": {
-"games": 13,
-"stats": 13,
-"timeline": 13
+"games": 38,
+"stats": 38,
+"timeline": 38
 },
 "ElmiilloR Invitational Cup 2026": {
-"games": 8,
-"stats": 8,
-"timeline": 8
+"games": 80,
+"stats": 80,
+"timeline": 80
+},
+"LoL Caster & Host Championship 2026": {
+"games": 32,
+"stats": 0,
+"timeline": 0
+},
+"TESFED Türkiye Cup 2026": {
+"games": 17,
+"stats": 17,
+"timeline": 17
+},
+"RIVALS LEAGUE Season 2 Playoffs": {
+"games": 9,
+"stats": 9,
+"timeline": 9
 }
 }
 }
