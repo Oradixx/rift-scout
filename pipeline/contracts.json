@@ -1,19 +1,19 @@
 {
 "source": "https://docs.google.com/spreadsheets/d/1Y7k5kQ2AegbuyiGwEPsa62e883FYVtHqr6UVut9RC4o/pubhtml",
-"fetched": "2026-11-11",
+"fetched": "2026-12-16",
 "updated": {
-"AME": "Oct 27, 2026 11:52:20 PT",
-"CN": "2026/8/5 12:43",
-"EMEA": "9/9/2026 7:26:51",
-"KR": "Nov 3, 2026 0:15:46 PT",
-"LCP": "11/2/2026"
+"AME": "Dec 14, 2026 16:30:24 PT",
+"CN": "2026/11/12 23:19",
+"EMEA": "12/15/2026 5:15:42",
+"KR": "Dec 7, 2026 21:02:17 PT",
+"LCP": "12/2/2026"
 },
 "contracts": [
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Cloud9",
-"name": "Thanatos",
+"name": "Frog",
 "role": "Top",
 "end": "2028-11-20",
 "status": "Active"
@@ -33,6 +33,15 @@
 "team": "Cloud9",
 "name": "Loki",
 "role": "Mid",
+"end": "2029-11-19",
+"status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "Cloud9",
+"name": "Yeon",
+"role": "Bot",
 "end": "2027-11-15",
 "status": "Active"
 },
@@ -40,36 +49,9 @@
 "tab": "AME",
 "league": "LCS",
 "team": "Cloud9",
-"name": "Tactical",
-"role": "Bot",
-"end": "2028-11-20",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "Cloud9",
-"name": "Vulcan",
+"name": "CoreJJ",
 "role": "Support",
-"end": "2029-11-15",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "Dignitas",
-"name": "Denathor",
-"role": "Top",
 "end": "2028-11-20",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "Dignitas",
-"name": "FBI",
-"role": "Bot",
-"end": "2027-11-15",
 "status": "Active"
 },
 {
@@ -78,79 +60,79 @@
 "team": "Disguised",
 "name": "Srtty",
 "role": "Top",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Disguised",
-"name": "Kryra",
+"name": "Contractz",
 "role": "Jungle",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Disguised",
-"name": "Callme",
+"name": "Phymini",
 "role": "Mid",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Disguised",
-"name": "Sajed",
+"name": "Yakkey",
 "role": "Bot",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Disguised",
-"name": "Lyonz",
+"name": "Mixtsure",
 "role": "Support",
-"end": "2026-11-16",
+"end": "2027-11-15",
+"status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "Disguised",
+"name": "Razvan",
+"role": "LCS Head Coach",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "FlyQuest",
-"name": "Gakgos",
+"name": "Zamudo",
 "role": "Top",
-"end": "2027-11-15",
-"status": "Active"
+"end": "2028-11-20",
+"status": "Inactive"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "FlyQuest",
-"name": "Gryffinn",
+"name": "Yukino",
 "role": "Jungle",
-"end": "2027-11-15",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "FlyQuest",
-"name": "Quad",
-"role": "Mid",
-"end": "2026-11-17",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "FlyQuest",
-"name": "Massu",
+"name": "Tactical",
 "role": "Bot",
-"end": "2026-11-17",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
@@ -166,9 +148,9 @@
 "tab": "AME",
 "league": "LCS",
 "team": "LYON",
-"name": "Dhokla",
+"name": "Naak Nako",
 "role": "Top",
-"end": "2027-11-15",
+"end": "2029-11-19",
 "status": "Active"
 },
 {
@@ -184,28 +166,28 @@
 "tab": "AME",
 "league": "LCS",
 "team": "LYON",
-"name": "Saint",
-"role": "Mid",
-"end": "2026-11-17",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "LYON",
 "name": "Berserker",
 "role": "Bot",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "LYON",
-"name": "Isles",
+"name": "Impact",
 "role": "Support",
 "end": "2027-11-15",
 "status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "LYON",
+"name": "Saint",
+"role": "Mid",
+"end": "2027-11-15",
+"status": "Inactive"
 },
 {
 "tab": "AME",
@@ -219,11 +201,56 @@
 {
 "tab": "AME",
 "league": "LCS",
-"team": "Sentinels",
-"name": "Impact",
+"team": "OG",
+"name": "Dhokla",
 "role": "Top",
-"end": "2027-11-15",
+"end": "2028-11-20",
 "status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "OG",
+"name": "Kryra",
+"role": "Jungle",
+"end": "2028-11-20",
+"status": "Inactive"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "OG",
+"name": "Toasty",
+"role": "Mid",
+"end": "2028-11-20",
+"status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "OG",
+"name": "Zven",
+"role": "Bot",
+"end": "2028-11-20",
+"status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "OG",
+"name": "Isles",
+"role": "Support",
+"end": "2028-11-20",
+"status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "Sentinels",
+"name": "Horder",
+"role": "Top",
+"end": "2028-11-20",
+"status": "Inactive"
 },
 {
 "tab": "AME",
@@ -231,7 +258,7 @@
 "team": "Sentinels",
 "name": "Hambak",
 "role": "Jungle",
-"end": "2026-11-17",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
@@ -265,45 +292,45 @@
 "tab": "AME",
 "league": "LCS",
 "team": "Shopify Rebellion",
-"name": "Fudge",
+"name": "Clear",
 "role": "Top",
-"end": "2026-11-17",
-"status": "Active"
+"end": "2028-11-20",
+"status": "Inactive"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Shopify Rebellion",
-"name": "Contractz",
+"name": "Gryffinn",
 "role": "Jungle",
-"end": "2026-11-17",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Shopify Rebellion",
-"name": "Zinie",
+"name": "Quad",
 "role": "Mid",
-"end": "2026-11-17",
-"status": "Active"
+"end": "2028-11-20",
+"status": "Inactive"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Shopify Rebellion",
-"name": "Bvoy",
+"name": "Massu",
 "role": "Bot",
-"end": "2026-11-17",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Shopify Rebellion",
-"name": "Zeyzal",
+"name": "Vulcan",
 "role": "Support",
-"end": "2026-11-14",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
@@ -337,63 +364,18 @@
 "tab": "AME",
 "league": "LCS",
 "team": "Team Liquid",
-"name": "Yeon",
+"name": "FBI",
 "role": "Bot",
-"end": "2026-11-17",
+"end": "2027-11-15",
 "status": "Active"
 },
 {
 "tab": "AME",
 "league": "LCS",
 "team": "Team Liquid",
-"name": "CoreJJ",
+"name": "Ackerman",
 "role": "Support",
-"end": "2026-11-17",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "NACL",
-"team": "NRG",
-"name": "Zamudo",
-"role": "Top",
-"end": "2026-11-16",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "NACL",
-"team": "NRG",
-"name": "Kisno",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "NACL",
-"team": "NRG",
-"name": "Sushee",
-"role": "Bot",
-"end": "2026-11-16",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "NACL",
-"team": "NRG",
-"name": "Spica",
-"role": "Support",
-"end": "2026-11-16",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "NACL",
-"team": "NRG",
-"name": "Phymini",
-"role": "Mid",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": "Active"
 },
 {
@@ -664,7 +646,7 @@
 "name": "Boal",
 "role": "Top",
 "end": "2027-11-15",
-"status": ""
+"status": "Active"
 },
 {
 "tab": "AME",
@@ -688,15 +670,6 @@
 "tab": "AME",
 "league": "CBLOL",
 "team": "paiN Gaming",
-"name": "Keine",
-"role": "Mid",
-"end": "2026-11-16",
-"status": "Two-Way"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "paiN Gaming",
 "name": "Namiru",
 "role": "Mid",
 "end": "2027-11-15",
@@ -706,7 +679,7 @@
 "tab": "AME",
 "league": "CBLOL",
 "team": "paiN Gaming",
-"name": "Trigger",
+"name": "Hena",
 "role": "Bot",
 "end": "2026-11-16",
 "status": "Active"
@@ -724,7 +697,7 @@
 "tab": "AME",
 "league": "CBLOL",
 "team": "paiN Gaming",
-"name": "Kuri",
+"name": "Ceos",
 "role": "Support",
 "end": "2026-11-16",
 "status": "Active"
@@ -832,15 +805,6 @@
 "tab": "AME",
 "league": "CBLOL",
 "team": "Vivo Keyd Stars",
-"name": "Zekas",
-"role": "Top",
-"end": "2028-11-20",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "Vivo Keyd Stars",
 "name": "Disamis",
 "role": "Jungle",
 "end": "2028-11-20",
@@ -853,15 +817,6 @@
 "name": "Mireu",
 "role": "Mid",
 "end": "2027-11-15",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "Vivo Keyd Stars",
-"name": "ceo",
-"role": "Bot",
-"end": "2026-11-16",
 "status": "Active"
 },
 {
@@ -889,33 +844,6 @@
 "name": "sarolu",
 "role": "Jungle",
 "end": "2026-11-16",
-"status": "Two-Way"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "Vivo Keyd Stars",
-"name": "Qats",
-"role": "Mid",
-"end": "2027-11-15",
-"status": "Two-Way"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "Vivo Keyd Stars",
-"name": "BUERO",
-"role": "Bot",
-"end": "2028-11-20",
-"status": "Two-Way"
-},
-{
-"tab": "AME",
-"league": "CBLOL",
-"team": "Vivo Keyd Stars",
-"name": "zay",
-"role": "Support",
-"end": "2028-11-20",
 "status": "Two-Way"
 },
 {
@@ -1291,8 +1219,8 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Xi'an Team WE",
-"name": "Dorian",
-"role": "SUP",
+"name": "Tyrion",
+"role": "JUG",
 "end": "2028-11-21",
 "status": ""
 },
@@ -1343,7 +1271,7 @@
 },
 {
 "tab": "CN",
-"league": "",
+"league": "LPL",
 "team": "WeiboGaming",
 "name": "Hang",
 "role": "SUP",
@@ -1353,8 +1281,35 @@
 {
 "tab": "CN",
 "league": "LPL",
+"team": "WeiboGaming",
+"name": "Xiaohao",
+"role": "JUG",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "WeiboGaming",
+"name": "Jwei",
+"role": "SUP",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "WeiboGaming",
+"name": "Moham",
+"role": "SUP",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
 "team": "Ultra Prime",
-"name": "Liangchen",
+"name": "Hery",
 "role": "TOP",
 "end": "2026-11-17",
 "status": ""
@@ -1365,7 +1320,7 @@
 "team": "Ultra Prime",
 "name": "climber",
 "role": "JUG",
-"end": "2027-11-16",
+"end": "2026-11-17",
 "status": ""
 },
 {
@@ -1390,34 +1345,7 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Ultra Prime",
-"name": "Hena",
-"role": "ADC",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "THUNDER TALK GAMING",
-"name": "Keshi",
-"role": "TOP",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "THUNDER TALK GAMING",
-"name": "Junhao",
-"role": "JUG",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "THUNDER TALK GAMING",
-"name": "Ryan3",
+"name": "LP",
 "role": "ADC",
 "end": "2026-11-17",
 "status": ""
@@ -1429,24 +1357,6 @@
 "name": "Feather",
 "role": "SUP",
 "end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "THUNDER TALK GAMING",
-"name": "Heru",
-"role": "MID",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "THUNDER TALK GAMING",
-"name": "Ahn",
-"role": "ADC",
-"end": "2026-07-01",
 "status": ""
 },
 {
@@ -1471,9 +1381,9 @@
 "tab": "CN",
 "league": "LPL",
 "team": "TOP ESPORTS",
-"name": "fengyue",
+"name": "Zhuo",
 "role": "SUP",
-"end": "2028-11-21",
+"end": "2026-11-17",
 "status": ""
 },
 {
@@ -1491,7 +1401,7 @@
 "team": "TOP ESPORTS",
 "name": "Tian",
 "role": "JUG",
-"end": "2028-11-21",
+"end": "2026-11-17",
 "status": ""
 },
 {
@@ -1507,36 +1417,36 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Oh My God",
-"name": "Juhan",
-"role": "JUG",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Oh My God",
-"name": "Hery",
+"name": "Alley",
 "role": "TOP",
-"end": "2026-11-17",
+"end": "2026-11-15",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
 "team": "Oh My God",
-"name": "Moham",
-"role": "SUP",
-"end": "2025-11-18",
+"name": "re0",
+"role": "JUG",
+"end": "2027-11-16",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
 "team": "Oh My God",
-"name": "haichao",
+"name": "Linfeng",
 "role": "MID",
-"end": "2026-11-17",
+"end": "2026-11-15",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Oh My God",
+"name": "Banye",
+"role": "ADC",
+"end": "2026-11-15",
 "status": ""
 },
 {
@@ -1552,17 +1462,17 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Oh My God",
-"name": "re0",
-"role": "JUG",
-"end": "2027-11-16",
+"name": "Dorian",
+"role": "SUP",
+"end": "2026-11-15",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
 "team": "Shenzhen NINJAS IN PYJAMAS",
-"name": "Zhuo",
-"role": "SUP",
+"name": "HOYA",
+"role": "TOP",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1579,15 +1489,6 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Shenzhen NINJAS IN PYJAMAS",
-"name": "Assum",
-"role": "ADC",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Shenzhen NINJAS IN PYJAMAS",
 "name": "Care",
 "role": "MID",
 "end": "2026-11-17",
@@ -1597,25 +1498,7 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Shenzhen NINJAS IN PYJAMAS",
-"name": "HOYA",
-"role": "TOP",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Suzhou LNG Esports",
-"name": "MISSING",
-"role": "SUP",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Suzhou LNG Esports",
-"name": "1xn",
+"name": "Photic",
 "role": "ADC",
 "end": "2026-11-17",
 "status": ""
@@ -1633,7 +1516,16 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Suzhou LNG Esports",
-"name": "BuLLDoG",
+"name": "5t5",
+"role": "JUG",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Suzhou LNG Esports",
+"name": "Nia",
 "role": "MID",
 "end": "2027-11-16",
 "status": ""
@@ -1642,16 +1534,7 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Suzhou LNG Esports",
-"name": "Croco",
-"role": "JUG",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "LGD GAMING",
-"name": "Shaoye",
+"name": "1xn",
 "role": "ADC",
 "end": "2026-11-17",
 "status": ""
@@ -1659,8 +1542,17 @@
 {
 "tab": "CN",
 "league": "LPL",
+"team": "Suzhou LNG Esports",
+"name": "MISSING",
+"role": "SUP",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
 "team": "LGD GAMING",
-"name": "sasi",
+"name": "Burdol",
 "role": "TOP",
 "end": "2027-11-16",
 "status": ""
@@ -1669,8 +1561,8 @@
 "tab": "CN",
 "league": "LPL",
 "team": "LGD GAMING",
-"name": "Ycx",
-"role": "SUP",
+"name": "Heng",
+"role": "JUG",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1687,17 +1579,8 @@
 "tab": "CN",
 "league": "LPL",
 "team": "LGD GAMING",
-"name": "Heng",
-"role": "JUG",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Beijing JDG Esports",
-"name": "JunJia",
-"role": "JUG",
+"name": "Shaoye",
+"role": "ADC",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1714,8 +1597,35 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Beijing JDG Esports",
+"name": "JunJia",
+"role": "JUG",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Beijing JDG Esports",
+"name": "xiaofeng",
+"role": "JUG",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Beijing JDG Esports",
 "name": "HongQ",
 "role": "MID",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Beijing JDG Esports",
+"name": "GALA",
+"role": "ADC",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1731,9 +1641,9 @@
 {
 "tab": "CN",
 "league": "LPL",
-"team": "Beijing JDG Esports",
-"name": "GALA",
-"role": "ADC",
+"team": "Invictus Gaming",
+"name": "TheShy",
+"role": "TOP",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1741,17 +1651,8 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Invictus Gaming",
-"name": "Photic",
-"role": "ADC",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Invictus Gaming",
-"name": "Meiko",
-"role": "SUP",
+"name": "Wei",
+"role": "JUG",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1768,8 +1669,8 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Invictus Gaming",
-"name": "Wei",
-"role": "JUG",
+"name": "Assum",
+"role": "ADC",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1777,7 +1678,16 @@
 "tab": "CN",
 "league": "LPL",
 "team": "Invictus Gaming",
-"name": "Jwei",
+"name": "JiaQi",
+"role": "ADC",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "Invictus Gaming",
+"name": "Meiko",
 "role": "SUP",
 "end": "2026-11-17",
 "status": ""
@@ -1785,27 +1695,27 @@
 {
 "tab": "CN",
 "league": "LPL",
-"team": "Invictus Gaming",
-"name": "Renard",
-"role": "MID",
+"team": "EDWARD GAMING",
+"name": "Jiejie",
+"role": "JUG",
 "end": "2026-11-17",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
-"team": "Invictus Gaming",
-"name": "Soboro",
-"role": "TOP",
-"end": "2027-11-16",
+"team": "EDWARD GAMING",
+"name": "sinian",
+"role": "MID",
+"end": "2029-11-20",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
 "team": "EDWARD GAMING",
-"name": "Xiaohao",
-"role": "JUG",
+"name": "BuLLDog",
+"role": "MID",
 "end": "2026-11-17",
 "status": ""
 },
@@ -1821,26 +1731,26 @@
 {
 "tab": "CN",
 "league": "LPL",
-"team": "EDWARD GAMING",
-"name": "Leave",
-"role": "ADC",
-"end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "EDWARD GAMING",
-"name": "Angel",
-"role": "MID",
+"team": "BILIBILI GAMING",
+"name": "Bin",
+"role": "TOP",
 "end": "2026-11-17",
 "status": ""
 },
 {
 "tab": "CN",
 "league": "LPL",
-"team": "EDWARD GAMING",
-"name": "Zdz",
+"team": "BILIBILI GAMING",
+"name": "Flandre",
+"role": "TOP",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "BILIBILI GAMING",
+"name": "Wenbo",
 "role": "TOP",
 "end": "2026-11-17",
 "status": ""
@@ -1867,6 +1777,15 @@
 "tab": "CN",
 "league": "LPL",
 "team": "BILIBILI GAMING",
+"name": "Viper",
+"role": "ADC",
+"end": "2026-11-17",
+"status": ""
+},
+{
+"tab": "CN",
+"league": "LPL",
+"team": "BILIBILI GAMING",
 "name": "ON",
 "role": "SUP",
 "end": "2027-11-16",
@@ -1875,19 +1794,10 @@
 {
 "tab": "CN",
 "league": "LPL",
-"team": "BILIBILI GAMING",
-"name": "Viper",
-"role": "ADC",
-"end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "BILIBILI GAMING",
-"name": "Bin",
+"team": "Anyone's Legend",
+"name": "Breath",
 "role": "TOP",
-"end": "2026-11-17",
+"end": "2027-11-16",
 "status": ""
 },
 {
@@ -1896,24 +1806,6 @@
 "team": "Anyone's Legend",
 "name": "Tarzan",
 "role": "JUG",
-"end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Anyone's Legend",
-"name": "Flandre",
-"role": "TOP",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "CN",
-"league": "LPL",
-"team": "Anyone's Legend",
-"name": "Kael",
-"role": "SUP",
 "end": "2027-11-16",
 "status": ""
 },
@@ -1936,84 +1828,12 @@
 "status": ""
 },
 {
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Jackies",
-"role": "MID",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Jun",
-"role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Noah",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Lot",
-"role": "TOP",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "ISMA",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Oscarinin",
-"role": "TOP",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "GIANTX",
-"name": "Flakked",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Fnatic",
-"name": "Razork",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Fnatic",
-"name": "Upset",
-"role": "ADC",
-"end": "2026-11-16",
+"tab": "CN",
+"league": "LPL",
+"team": "Anyone's Legend",
+"name": "Kael",
+"role": "SUP",
+"end": "2027-11-16",
 "status": ""
 },
 {
@@ -2028,28 +1848,10 @@
 {
 "tab": "EMEA",
 "league": "LEC",
-"team": "Fnatic",
-"name": "Vladi",
-"role": "MID",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Fnatic",
-"name": "Soboro",
-"role": "TOP",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
 "team": "G2 Esports",
-"name": "BrokenBlade",
-"role": "Top",
-"end": "2026-11-16",
+"name": "Rooster",
+"role": "TOP",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -2057,7 +1859,7 @@
 "league": "LEC",
 "team": "G2 Esports",
 "name": "Caps",
-"role": "Mid",
+"role": "MID",
 "end": "2027-11-15",
 "status": ""
 },
@@ -2066,6 +1868,15 @@
 "league": "LEC",
 "team": "G2 Esports",
 "name": "SkewMond",
+"role": "JUNGLE",
+"end": "2028-11-20",
+"status": ""
+},
+{
+"tab": "EMEA",
+"league": "LEC",
+"team": "G2 Esports",
+"name": "Lyncas",
 "role": "JUNGLE",
 "end": "2028-11-20",
 "status": ""
@@ -2083,26 +1894,8 @@
 "tab": "EMEA",
 "league": "LEC",
 "team": "G2 Esports",
-"name": "Labrov",
+"name": "Mikyx",
 "role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Movistar KOI",
-"name": "Myrwn",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Movistar KOI",
-"name": "Elyoya",
-"role": "Jungle",
 "end": "2027-11-15",
 "status": ""
 },
@@ -2110,18 +1903,18 @@
 "tab": "EMEA",
 "league": "LEC",
 "team": "Movistar KOI",
-"name": "Supa",
-"role": "Bot",
-"end": "2026-11-16",
+"name": "BrokenBlade",
+"role": "TOP",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "EMEA",
 "league": "LEC",
 "team": "Movistar KOI",
-"name": "Alvaro",
-"role": "Support",
-"end": "2027-11-16",
+"name": "Elyoya",
+"role": "JUNGLE",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -2130,34 +1923,25 @@
 "team": "Movistar KOI",
 "name": "Jojopyun",
 "role": "MID",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "EMEA",
 "league": "LEC",
 "team": "Movistar KOI",
-"name": "Sr Antonio",
-"role": "JUNGLE",
-"end": "2026-11-16",
+"name": "Carzzy",
+"role": "ADC",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "EMEA",
 "league": "LEC",
 "team": "Movistar KOI",
-"name": "NightSlayer",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Natus Vincere",
-"name": "Maynter",
-"role": "TOP",
-"end": "2026-11-16",
+"name": "Alvaro",
+"role": "SUPPORT",
+"end": "2027-11-16",
 "status": ""
 },
 {
@@ -2191,15 +1975,6 @@
 "tab": "EMEA",
 "league": "LEC",
 "team": "Natus Vincere",
-"name": "SamD",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Natus Vincere",
 "name": "Parus",
 "role": "SUPPORT",
 "end": "2027-11-15",
@@ -2218,27 +1993,9 @@
 "tab": "EMEA",
 "league": "LEC",
 "team": "Team Heretics",
-"name": "Serin",
-"role": "MID",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Heretics",
 "name": "Hype",
 "role": "ADC",
 "end": "2028-11-20",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Heretics",
-"name": "Daglas",
-"role": "Jungle",
-"end": "2027-11-15",
 "status": ""
 },
 {
@@ -2248,24 +2005,6 @@
 "name": "Canna",
 "role": "TOP",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Karmine Corp",
-"name": "Yike",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Karmine Corp",
-"name": "kyeahoo",
-"role": "MID",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -2290,126 +2029,9 @@
 "tab": "EMEA",
 "league": "LEC",
 "team": "SK Gaming",
-"name": "Jopa",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "SK Gaming",
-"name": "Mikyx",
-"role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "SK Gaming",
-"name": "Skeanz",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "SK Gaming",
-"name": "Wunder",
-"role": "TOP",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "SK Gaming",
-"name": "Lider",
-"role": "MID",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "SK Gaming",
 "name": "SlowQ",
 "role": "MID",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Striker",
-"role": "HEAD COACH",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Rooster",
-"role": "TOP",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "nuc",
-"role": "MID",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Boukada",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Paduck",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Trymbi",
-"role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Stend",
-"role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Shifters",
-"name": "Sheo",
-"role": "JUNGLE",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -2419,51 +2041,6 @@
 "name": "Naak Nako",
 "role": "TOP",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "Lyncas",
-"role": "JUNGLE",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "Carzzy",
-"role": "ADC",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "Fleshy",
-"role": "SUPPORT",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "Pad",
-"role": "HEAD COACH",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "FIESTA",
-"role": "MID",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -3179,681 +2756,6 @@
 },
 {
 "tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Addusto",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "D4nKa",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Sencux",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Devn",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Richu",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Bleim",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Kami",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Notiko",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Frankfurt",
-"name": "Szygenda",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Irrelevant",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Habubu",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Reeker",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Patrik",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Kaiser",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Don Arts",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "Pandar",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Berlin International Gaming",
-"name": "113",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "Jenax",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "Xagog",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "PowerOfEvil",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "Seaz",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "x4NTY",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Eintracht Spandau",
-"name": "FUN k3y",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Venour",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Densi",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Abbedagge",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Unforgiven",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Leggifant",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Boda",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Doss",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Kaufland Hangry Knights",
-"name": "Edward",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "jokaa",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "Pasu",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "Fooneses",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "c0st0m",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "Infoneral",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "storm",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "Hazel",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Rossmann Centaurs",
-"name": "Leks",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Zorenous",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Woldjo",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Sajator",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Ryuk",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Lilipp",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "Whiteknight",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "TeamOrangeGaming",
-"name": "DeadShadow",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Vizicsacsi",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Afroboi",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Relative",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Noz2k",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Wildenbruch",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "E WIE EINFACH E-SPORTS",
-"name": "Lothi",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Shelfmade",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Markoon",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Toasty",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Rin",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Tockimo",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "BliZarD",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Nico",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "G2 NORD",
-"name": "Michel",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "FornoReason",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "White",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "Kanin",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "DenVoksne",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "Twiizt",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "Sheepy",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "Unicorns of Love - Sexy Edition",
-"name": "Sam",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Sven",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Zwickl",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Luke",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Tazaku",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Jakobobbi",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "MaxSchallah",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "GreenThor",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "PRM",
-"team": "VfB Stuttgart",
-"name": "Dizl",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
 "league": "LES",
 "team": "UCAM Esports Club",
 "name": "Kozi",
@@ -3865,36 +2767,9 @@
 "tab": "EMEA",
 "league": "LES",
 "team": "UCAM Esports Club",
-"name": "Bluerzor",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "UCAM Esports Club",
-"name": "Escik",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "UCAM Esports Club",
 "name": "ANDARIEL",
 "role": "Bot",
 "end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "UCAM Esports Club",
-"name": "Passzi",
-"role": "Support",
-"end": "2026-11-22",
 "status": ""
 },
 {
@@ -3912,123 +2787,6 @@
 "team": "UCAM Esports Club",
 "name": "Gaio",
 "role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Bobsik",
-"role": "Top",
-"end": "2026-09-25",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Clicker",
-"role": "Jungle",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Mentos",
-"role": "Mid",
-"end": "2026-09-25",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Marcv1",
-"role": "Bot",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Deleted",
-"role": "Support",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Falke Esports",
-"name": "Murci",
-"role": "Coach",
-"end": "2026-09-25",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Selenex",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Koldo",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Macaquinho",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Legolas",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Oscure",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Jandro",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Barça Esports",
-"name": "Pauporter",
-"role": "Sub",
 "end": "2026-11-16",
 "status": ""
 },
@@ -4147,69 +2905,6 @@
 "name": "Skiler99",
 "role": "Sub",
 "end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Papiteero",
-"role": "Top",
-"end": "2026-09-30",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Lurox",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Mercy9",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Lure",
-"role": "Bot",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Batuuu",
-"role": "Support",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Kamikaze",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "LES",
-"team": "Heretics Academy",
-"name": "Dan",
-"role": "Coach",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -4855,18 +3550,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Zeus",
+"name": "Kiin",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Kanavi",
+"name": "Canyon",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -4891,7 +3586,7 @@
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Delight",
+"name": "Career",
 "role": "",
 "end": "2027-11-15",
 "status": ""
@@ -4902,7 +3597,7 @@
 "team": "Hanwha Life Esports",
 "name": "Panther",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -4911,25 +3606,16 @@
 "team": "Hanwha Life Esports",
 "name": "Jackal",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Cracker",
+"name": "Heru",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Hanwha Life Esports",
-"name": "Valiant",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -4938,34 +3624,43 @@
 "team": "Hanwha Life Esports",
 "name": "Pyeonsik",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Bluffing",
+"name": "Way",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Homme",
+"name": "Hailstone",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Hanwha Life Esports",
-"name": "Sin",
+"name": "Life",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "Hanwha Life Esports",
+"name": "Sonstar",
+"role": "",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -4982,51 +3677,6 @@
 "league": "LCK",
 "team": "Hanwha Life Esports",
 "name": "Sensation",
-"role": "",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Siwoo",
-"role": "",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Lucid",
-"role": "",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "ShowMaker",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Smash",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Career",
 "role": "",
 "end": "2027-11-15",
 "status": ""
@@ -5061,78 +3711,6 @@
 {
 "tab": "KR",
 "league": "LCK",
-"team": "Dplus Kia",
-"name": "Garden",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Wayne",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Loopy",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "cvMax",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "PoohManDu",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Hachani",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Woong",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Dplus Kia",
-"name": "Sungmin",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
 "team": "kt Rolster",
 "name": "PerfecT",
 "role": "",
@@ -5143,7 +3721,7 @@
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Cuzz",
+"name": "Raptor",
 "role": "",
 "end": "2027-11-15",
 "status": ""
@@ -5161,18 +3739,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Jiwoo",
+"name": "Taeyoon",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Effort",
+"name": "Kelin",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -5188,15 +3766,6 @@
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Sylvie",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "kt Rolster",
 "name": "Hwichan",
 "role": "",
 "end": "2027-11-15",
@@ -5204,29 +3773,11 @@
 },
 {
 "tab": "KR",
-"league": "LCK",
+"league": "",
 "team": "kt Rolster",
 "name": "FenRir",
 "role": "",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "kt Rolster",
-"name": "Ghost",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "kt Rolster",
-"name": "Pollu",
-"role": "",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -5251,27 +3802,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Sonstar",
+"name": "Zzus",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "kt Rolster",
-"name": "Spark",
+"name": "Zero",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "kt Rolster",
-"name": "Lilac",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5280,7 +3822,7 @@
 "team": "HANJIN BRION",
 "name": "Casting",
 "role": "",
-"end": "2027-11-15",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -5305,9 +3847,9 @@
 "tab": "KR",
 "league": "LCK",
 "team": "HANJIN BRION",
-"name": "Pungyeon",
+"name": "SeTab",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5332,18 +3874,27 @@
 "tab": "KR",
 "league": "LCK",
 "team": "HANJIN BRION",
-"name": "DDahyuk",
+"name": "nonnein",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "HANJIN BRION",
-"name": "Tempester",
+"name": "IDEA",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "HANJIN BRION",
+"name": "Garden",
+"role": "",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5352,7 +3903,7 @@
 "team": "HANJIN BRION",
 "name": "OddEye",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5361,7 +3912,16 @@
 "team": "HANJIN BRION",
 "name": "PlanB",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "HANJIN BRION",
+"name": "Poss",
+"role": "",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5377,9 +3937,9 @@
 "tab": "KR",
 "league": "LCK",
 "team": "HANJIN BRION",
-"name": "Duke",
+"name": "OnFleek",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5388,16 +3948,25 @@
 "team": "HANJIN BRION",
 "name": "Ssumday",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "HANJIN BRION",
+"name": "Wish",
+"role": "",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "Doran",
+"name": "Zeus",
 "role": "",
-"end": "2026-11-16",
+"end": "2029-11-19",
 "status": ""
 },
 {
@@ -5440,18 +4009,9 @@
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "Haetae",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "T1",
 "name": "Guardian",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5460,34 +4020,16 @@
 "team": "T1",
 "name": "Painter",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "Carim",
+"name": "Crow",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "T1",
-"name": "Guti",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "T1",
-"name": "Cypher",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5496,52 +4038,34 @@
 "team": "T1",
 "name": "Eclipse",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "Cloud",
+"name": "Solbon",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "Jinbeom",
+"name": "Aether",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "T1",
-"name": "kkOma",
+"name": "Roach",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "T1",
-"name": "Tom",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "T1",
-"name": "Mata",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5550,7 +4074,16 @@
 "team": "T1",
 "name": "Easyhoon",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "T1",
+"name": "Umti",
+"role": "",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5559,7 +4092,7 @@
 "team": "T1",
 "name": "DooTi",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5568,25 +4101,25 @@
 "team": "T1",
 "name": "Nagne",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Gen.G",
-"name": "Kiin",
+"name": "Siwoo",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "Gen.G",
-"name": "Canyon",
+"name": "Sharvel",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5611,63 +4144,9 @@
 "tab": "KR",
 "league": "LCK",
 "team": "Gen.G",
-"name": "Duro",
+"name": "Cloud",
 "role": "",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "Ripple",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "Courage",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "Kemish",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "MUDAI",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "Lumos",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "SIRIUSS",
-"role": "",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -5683,9 +4162,9 @@
 "tab": "KR",
 "league": "LCK",
 "team": "Gen.G",
-"name": "Lyn",
+"name": "Duke",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5694,16 +4173,7 @@
 "team": "Gen.G",
 "name": "Nova",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "Gen.G",
-"name": "Jerry",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5712,34 +4182,25 @@
 "team": "DN SOOPers",
 "name": "DuDu",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Sharvel",
+"name": "Cuzz",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Pyosik",
+"name": "Ucal",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "DN SOOPers",
-"name": "Clozer",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5755,36 +4216,27 @@
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Peter",
+"name": "Bluffing",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Life",
+"name": "Junu",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Lancer",
+"name": "Soft",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "DN SOOPers",
-"name": "DDoIV",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5800,18 +4252,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Enosh",
+"name": "Jinbeom",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Quantum",
+"name": "Carim",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5820,7 +4272,7 @@
 "team": "DN SOOPers",
 "name": "Ggoong",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -5829,25 +4281,16 @@
 "team": "DN SOOPers",
 "name": "Minit",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "DN SOOPers",
-"name": "Millimas",
+"name": "Crazy",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "DN SOOPers",
-"name": "RapidStar",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5856,79 +4299,34 @@
 "team": "DN SOOPers",
 "name": "Cube",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "KRX",
-"name": "Frog",
+"name": "Lucid",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "KRX",
-"name": "Willer",
+"name": "Scout",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "KRX",
-"name": "Vincenzo",
+"name": "Viper",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Ucal",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Aiming",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Andil",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Rich",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Winner",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -5953,63 +4351,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "KRX",
-"name": "Minous",
+"name": "Helper",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "KRX",
-"name": "Joker",
+"name": "Fury",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Naehyun",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Saroo",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Frozen",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Raise",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "KRX",
-"name": "Catch",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6018,25 +4371,16 @@
 "team": "NS REDFORCE",
 "name": "Kingen",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "Sponge",
+"name": "Pyosik",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "NS REDFORCE",
-"name": "Scout",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6045,25 +4389,25 @@
 "team": "NS REDFORCE",
 "name": "Calix",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "Diable",
+"name": "Deft",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "Lehends",
+"name": "Andil",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6088,9 +4432,18 @@
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "SeTab",
+"name": "bonO",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
+"status": ""
+},
+{
+"tab": "KR",
+"league": "LCK",
+"team": "NS REDFORCE",
+"name": "Kemish",
+"role": "",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6099,16 +4452,16 @@
 "team": "NS REDFORCE",
 "name": "Lucy",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "Pleata",
+"name": "Pollu",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6133,36 +4486,27 @@
 "tab": "KR",
 "league": "LCK",
 "team": "NS REDFORCE",
-"name": "Crazy",
+"name": "Lyn",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "NS REDFORCE",
-"name": "bonO",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Clear",
+"name": "Thanatos",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Raptor",
+"name": "Vincenzo",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -6171,52 +4515,34 @@
 "team": "BNK FEARX",
 "name": "VicLa",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Daystar",
+"name": "Noah",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Taeyoon",
+"name": "Quantum",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Kellin",
+"name": "Lancer",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "BNK FEARX",
-"name": "Kangin",
-"role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "BNK FEARX",
-"name": "Zephyr",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6225,43 +4551,34 @@
 "team": "BNK FEARX",
 "name": "Grizzly",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "MG",
+"name": "Ivory",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Slayer",
+"name": "Paduck",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
 "tab": "KR",
 "league": "LCK",
 "team": "BNK FEARX",
-"name": "Luon",
+"name": "Berr",
 "role": "",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "KR",
-"league": "LCK",
-"team": "BNK FEARX",
-"name": "Edo",
-"role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6270,7 +4587,7 @@
 "team": "BNK FEARX",
 "name": "Rather",
 "role": "",
-"end": "2026-11-16",
+"end": "2028-11-20",
 "status": ""
 },
 {
@@ -6279,7 +4596,7 @@
 "team": "BNK FEARX",
 "name": "Lira",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6288,7 +4605,7 @@
 "team": "BNK FEARX",
 "name": "Key",
 "role": "",
-"end": "2026-11-16",
+"end": "2027-11-15",
 "status": ""
 },
 {
@@ -6297,7 +4614,7 @@
 "team": "GAM Esports",
 "name": "Kiaya",
 "role": "Top",
-"end": "2026-11-16",
+"end": "2028-11-21",
 "status": ""
 },
 {
@@ -6306,7 +4623,7 @@
 "team": "GAM Esports",
 "name": "Artemis",
 "role": "Bot",
-"end": "2026-11-16",
+"end": "2027-11-16",
 "status": ""
 },
 {
@@ -6339,28 +4656,10 @@
 {
 "tab": "LCP",
 "league": "LCP",
-"team": "GAM Esports",
-"name": "Hype",
-"role": "Analyst",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
 "team": "MGN Vikings Esports",
 "name": "Kratos",
 "role": "Top",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "MGN Vikings Esports",
-"name": "Gury",
-"role": "Jungle",
-"end": "2026-11-16",
+"end": "2028-11-21",
 "status": ""
 },
 {
@@ -6369,7 +4668,7 @@
 "team": "MGN Vikings Esports",
 "name": "Chika",
 "role": "Mid",
-"end": "2027-11-15",
+"end": "2028-11-21",
 "status": ""
 },
 {
@@ -6403,27 +4702,9 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "MGN Vikings Esports",
-"name": "SofM",
-"role": "Head Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "MGN Vikings Esports",
 "name": "BigKoro",
 "role": "Assistant Coach",
 "end": "2028-11-21",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "MGN Vikings Esports",
-"name": "Suga",
-"role": "Analyst",
-"end": "2026-11-16",
 "status": ""
 },
 {
@@ -6475,297 +4756,9 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "Team Secret Whales",
-"name": "Bie",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Team Secret Whales",
-"name": "WarHorse",
-"role": "Head Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Team Secret Whales",
 "name": "Ciel",
 "role": "Assistant Coach",
 "end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "Flauren",
-"role": "Top",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "Pop9",
-"role": "Jungle",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "HongSuo",
-"role": "Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "Feng",
-"role": "Bot",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "ShiauC",
-"role": "Support",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "XiaoXiang",
-"role": "Sub/Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "REFRA1N",
-"role": "Head Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Deep Cross Gaming",
-"name": "Lxz",
-"role": "Assistant Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "1Jiang",
-"role": "Top",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Husha",
-"role": "Jungle",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Uniboy",
-"role": "Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Betty",
-"role": "Bot",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Kaiwing",
-"role": "Support",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Skywalk",
-"role": "Head Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Ground Zero Gaming",
-"name": "Ratis",
-"role": "Assistant Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Rest",
-"role": "Top",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Shad0w",
-"role": "Jungle",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "POUT",
-"role": "Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Doggo",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Kino",
-"role": "Support",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Chawy",
-"role": "Head Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "CTBC Flying Oyster",
-"name": "Wulala",
-"role": "Assistant Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Momo",
-"role": "Top",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Citrus",
-"role": "Jungle",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Fisher",
-"role": "Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Kakkun",
-"role": "Bot",
-"end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Woody",
-"role": "Support",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Paz",
-"role": "Head Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "TaNa",
-"role": "Assistant Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "DetonatioN FocusMe",
-"name": "Gismo",
-"role": "Assistant Coach",
-"end": "2026-11-17",
 "status": ""
 },
 {
@@ -6781,54 +4774,9 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "Fukuoka SoftBank HAWKS gaming",
-"name": "Van1",
-"role": "Jungle",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Fukuoka SoftBank HAWKS gaming",
-"name": "Aria",
-"role": "Mid",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Fukuoka SoftBank HAWKS gaming",
 "name": "Marble",
 "role": "Bot",
 "end": "2027-11-16",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Fukuoka SoftBank HAWKS gaming",
-"name": "Vsta",
-"role": "Support",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Fukuoka SoftBank HAWKS gaming",
-"name": "Corgi",
-"role": "Head Coach",
-"end": "2026-11-17",
-"status": ""
-},
-{
-"tab": "LCP",
-"league": "LCP",
-"team": "Fukuoka SoftBank HAWKS gaming",
-"name": "Maru",
-"role": "Assistant Coach",
-"end": "2026-11-17",
 "status": ""
 },
 {
