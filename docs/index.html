@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rift Scout</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%0A%20%20%20%20%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%0A%20%20%3Ctitle%3ERift%20Scout%3C/title%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232740D9%22/%3E%0A%20%20%3Cg%20fill%3D%22%23FFFFFF%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%2040V14a6%206%200%200%201%206-6h26l-8%208A16%2016%200%200%200%2016%2032Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M56%2024v26a6%206%200%200%201-6%206H24l8-8A16%2016%200%200%200%2048%2032Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%228%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E">
 <meta name="description" content="Les meilleurs joueurs professionnels de League of Legends, notés de 1 à 100, et un outil de scouting par poste et par style de jeu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,8 +55,10 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- barre du haut */
 .top{display:flex;align-items:center;gap:20px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20;flex-wrap:wrap}
-.brand{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.02em;line-height:1;text-transform:uppercase}
-.brand span{color:var(--cobalt)}
+.brand{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--ink);font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.02em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.brand svg{display:block;width:24px;height:24px;flex:none}
+.brand>span{text-box:trim-both cap alphabetic}
+.brand b{color:var(--cobalt);font-weight:inherit}
 .tabs{display:flex;gap:2px;margin-left:8px}
 .tabs button{border:0;background:none;padding:8px 14px;border-radius:var(--r-s);font-weight:600;color:var(--ink-2)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
@@ -425,7 +428,16 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 </head>
 <body>
 <div class="top">
-  <div class="brand">Rift <span>Scout</span></div>
+  <div class="brand">
+    <svg viewBox="8 8 48 48" width="24" height="24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M8 40V14a6 6 0 0 1 6-6h26l-8 8A16 16 0 0 0 16 32Z"/>
+      <g fill="var(--cobalt)">
+        <path d="M56 24v26a6 6 0 0 1-6 6H24l8-8A16 16 0 0 0 48 32Z"/>
+        <circle cx="32" cy="32" r="8"/>
+      </g>
+    </svg>
+    <span>Rift <b>Scout</b></span>
+  </div>
   <div class="tabs" role="tablist">
     <button role="tab" data-view="rank">Classement</button>
     <button role="tab" data-view="scout">Scouting</button>
