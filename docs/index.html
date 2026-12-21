@@ -10,25 +10,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{
-  --fog:#EDF1F4; --paper:#FFFFFF; --ink:#0F1A2E; --ink-2:#4A566B; --ink-3:#7C879A; --line:#D5DCE4; --line-2:#E6EBF0;
-  --cobalt:#2740D9; --cobalt-soft:#E3E8FD; --gold:#D99A00; --gold-soft:#FFF1CC; --rose:#C93A55; --rose-soft:#FBE3E8; --teal:#0E8F78;
+  --fog:#EDF1F4; --paper:#FFFFFF; --ink:#0F1A2E; --ink-2:#4A566B; --ink-3:#58667C; --line:#D5DCE4; --line-2:#E6EBF0;
+  --cobalt:#2740D9; --cobalt-soft:#E3E8FD; --gold:#B07800; --gold-text:#865900; --rose:#C93A55; --teal:#0A705D;
   --n0:#C5CEDA; --n1:#8DB0DC; --n2:#4C7FE4; --n3:#2740D9; --n4:#E0A200;
   --display:"Big Shoulders Display","Arial Narrow",sans-serif; --text:"Hanken Grotesk",system-ui,sans-serif;
   --r-s:4px; --r-m:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --fog:#0C1422; --paper:#141E30; --ink:#EEF2F7; --ink-2:#B1BBCB; --ink-3:#7F8BA0; --line:#2A364B; --line-2:#1E293C;
-  --cobalt:#7C93FF; --cobalt-soft:#1D2A55; --gold:#F2B92E; --gold-soft:#3B2E0C; --rose:#F0718A; --rose-soft:#3E1722; --teal:#3CC7AE;
+  --cobalt:#7C93FF; --cobalt-soft:#1D2A55; --gold:#F2B92E; --gold-text:#F2B92E; --rose:#F0718A; --teal:#3CC7AE;
   --n0:#34425A; --n1:#3F6497; --n2:#4C7FE4; --n3:#7C93FF; --n4:#F2B92E;
 }}
+/* mixte : l'accent est un vert sapin, les hausses passent au vert feuille pour ne pas se confondre avec lui */
 :root[data-calc="mix"]{
-  --fog:#ECF3F1; --cobalt:#0E7A62; --cobalt-soft:#DCF2EB; --n1:#8CCBB8; --n2:#2FA383; --n3:#0E7A62;
+  --fog:#ECF3F1; --cobalt:#0B5F4E; --cobalt-soft:#DCF2EB; --teal:#3F7A0A; --n1:#8CCBB8; --n2:#2FA383; --n3:#0B5F4E;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-calc="mix"]{
-  --fog:#0A1715; --paper:#11211E; --line:#26403A; --line-2:#1A2F2A; --cobalt:#3CCBA6; --cobalt-soft:#123A32; --n1:#2E6F60; --n2:#2FA383; --n3:#3CCBA6;
+  --fog:#0A1715; --paper:#11211E; --line:#26403A; --line-2:#1A2F2A; --cobalt:#3CCBA6; --cobalt-soft:#123A32; --teal:#A9D84F; --n1:#2E6F60; --n2:#2FA383; --n3:#3CCBA6;
 }}
 :root[data-theme="dark"][data-calc="mix"]{
-  --fog:#0A1715; --paper:#11211E; --line:#26403A; --line-2:#1A2F2A; --cobalt:#3CCBA6; --cobalt-soft:#123A32; --n1:#2E6F60; --n2:#2FA383; --n3:#3CCBA6;
+  --fog:#0A1715; --paper:#11211E; --line:#26403A; --line-2:#1A2F2A; --cobalt:#3CCBA6; --cobalt-soft:#123A32; --teal:#A9D84F; --n1:#2E6F60; --n2:#2FA383; --n3:#3CCBA6;
 }
 :root[data-calc="uni"]{
   --fog:#F1EEF5; --cobalt:#7A3AA6; --cobalt-soft:#EADFF4; --n1:#C7A6DE; --n2:#9A62C4; --n3:#7A3AA6;
@@ -41,7 +42,7 @@
 }
 :root[data-theme="dark"]{
   --fog:#0C1422; --paper:#141E30; --ink:#EEF2F7; --ink-2:#B1BBCB; --ink-3:#7F8BA0; --line:#2A364B; --line-2:#1E293C;
-  --cobalt:#7C93FF; --cobalt-soft:#1D2A55; --gold:#F2B92E; --gold-soft:#3B2E0C; --rose:#F0718A; --rose-soft:#3E1722; --teal:#3CC7AE;
+  --cobalt:#7C93FF; --cobalt-soft:#1D2A55; --gold:#F2B92E; --gold-text:#F2B92E; --rose:#F0718A; --teal:#3CC7AE;
   --n0:#34425A; --n1:#3F6497; --n2:#4C7FE4; --n3:#7C93FF; --n4:#F2B92E;
 }
 *{box-sizing:border-box}
@@ -51,6 +52,8 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:var(--r-s)}
 h1,h2,h3,p{margin:0}
+sup{line-height:0}
+.num sup{font-size:.5em}
 .num{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:.9}
 
 /* ---------- barre du haut */
@@ -77,17 +80,22 @@ h1,h2,h3,p{margin:0}
 .five-head h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,58px);line-height:.95;text-transform:uppercase;letter-spacing:.005em}
 .five-head p{color:var(--ink-2);max-width:60ch}
 .five{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;margin-bottom:28px}
-.five button{border:0;background:var(--paper);text-align:left;padding:16px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:end;min-width:0}
+.five[hidden],.five-head[hidden]{display:none}
+.five button{border:0;background:var(--paper);text-align:left;padding:16px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end;min-width:0;container-type:inline-size}
 .five button:hover{background:var(--cobalt-soft)}
 .five .role{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--ink-3)}
-.five .name{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* le nom rétrécit selon sa longueur (--len, en lettres) avant d'être coupé */
+.five .name{font-family:var(--display);font-weight:800;font-size:clamp(15px,calc((100cqi - 72px)/(var(--len)*.47)),30px);line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
 .five .note{font-size:64px;grid-row:2/4;grid-column:2}
 .five .team{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .five .empty{color:var(--ink-3);grid-column:1/-1;padding:18px 0}
 
 /* ---------- filtres + tableau */
 .work{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
-.filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;display:grid;gap:14px;position:sticky;top:78px}
+.filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;display:grid;gap:14px;position:sticky;top:calc(var(--top-h) + 14px);max-height:calc(100vh - var(--top-h) - 28px);overflow:auto;scrollbar-width:thin}
+.adv{display:contents}
+.f-toggle{display:none}
+.f-head{display:grid;gap:4px;justify-items:start}
 .filters label,.field>span{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
 .filters select,.filters input[type=search],.filters input[type=number],.pick input,.pick select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--fog)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -98,9 +106,10 @@ h1,h2,h3,p{margin:0}
 .reset{border:0;background:none;color:var(--cobalt);font-weight:600;padding:0;text-align:left}
 .count{font-size:13px;color:var(--ink-3)}
 
-.table{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.table{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);container:table/inline-size}
+.table>div:last-child>:last-child{border-radius:0 0 9px 9px}
 .thead,.row{display:grid;grid-template-columns:44px 64px minmax(150px,1.5fr) 78px 150px 60px 56px;gap:12px;align-items:center;padding:0 16px}
-.thead{font-size:12.5px;font-weight:600;color:var(--ink-3);height:38px;border-bottom:1px solid var(--line)}
+.thead{font-size:12.5px;font-weight:600;color:var(--ink-3);height:38px;border-bottom:1px solid var(--line);position:sticky;top:var(--top-h);z-index:3;background:var(--paper);border-radius:9px 9px 0 0}
 .thead .r,.row .r{text-align:right}
 .row{border:0;border-bottom:1px solid var(--line-2);background:none;width:100%;text-align:left;min-height:54px}
 .row:hover{background:var(--fog)}
@@ -112,27 +121,47 @@ h1,h2,h3,p{margin:0}
 .row .pos{font-size:13px;font-weight:600;color:var(--ink-2)}
 .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;height:22px}
 .strip i{display:block;border-radius:2px;align-self:end}
-.strip-head{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;text-align:center;font-size:10.5px}
+.hint{position:relative}
+.hint button{border:0;background:none;padding:6px 0;font-weight:600}
+.hint i{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid currentColor;border-radius:50%;font-style:normal;font-size:11px;margin-left:4px}
+.hint button:hover,.hint button[aria-expanded="true"]{color:var(--cobalt)}
+.hint-box{position:absolute;top:calc(100% + 6px);right:0;width:300px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);box-shadow:0 8px 24px rgba(15,26,46,.14);font-weight:400;font-size:13px;color:var(--ink-2)}
+.hint-box b{display:block;color:var(--ink)}
+.hint-box[hidden]{display:none}
+/* textes qui remplacent des colonnes quand la place manque */
+.row .who .m-meta,.row .who .m-just,.row .who .m-prof,.m-ind,.m-lbl{display:none}
+.row .who .gapnote{color:var(--ink);font-weight:600;white-space:normal}
 .trend{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .up{color:var(--teal)} .down{color:var(--rose)} .flat{color:var(--ink-3)}
 .more{display:block;width:100%;border:0;background:none;padding:14px;font-weight:600;color:var(--cobalt)}
 .none{padding:36px 16px;color:var(--ink-2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.none .acts{margin-top:14px}
 .t-gold{color:var(--gold)} .t-cob{color:var(--cobalt)} .t-mid{color:var(--ink)} .t-low{color:var(--ink-3)}
+.pn.t-gold,.tlvl .t-gold,.legend .t-gold{color:var(--gold-text)}
 
 /* ---------- fiche joueur */
 .sheet-wrap{position:fixed;inset:0;z-index:50;display:none}
 .sheet-wrap.open{display:block}
 .scrim{position:absolute;inset:0;background:rgba(15,26,46,.45)}
-.sheet{position:absolute;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--fog);overflow:auto;border-left:1px solid var(--line);animation:slide .18s ease-out}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--fog);overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--line);animation:slide .18s ease-out}
 @keyframes slide{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
-.sheet header{background:var(--paper);padding:20px 24px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
-.sheet header .note{font-size:104px}
-.sheet header h2{font-family:var(--display);font-weight:900;font-size:46px;line-height:.95;text-transform:uppercase;margin-bottom:6px}
+.sheet-bar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.sb-name{flex:1;min-width:0;font-family:var(--display);font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;visibility:hidden}
+.sheet.scrolled .sb-name{visibility:visible}
+.close{border:1px solid var(--line);background:var(--paper);border-radius:var(--r-s);padding:6px 10px;font-weight:600;white-space:nowrap}
+.ctx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px;padding:10px 24px;background:var(--cobalt-soft);font-weight:600}
+.ctx .num{font-size:28px;margin:0 2px}
+.ctx small{flex-basis:100%;font-weight:400;font-size:12.5px;color:var(--ink-2)}
+.sheet header{background:var(--paper);padding:16px 24px 18px;border-bottom:1px solid var(--line);display:grid;grid-template:"note id" "note meta" "note acts"/auto minmax(0,1fr);gap:0 20px;align-items:center}
+.sheet header .note{grid-area:note;font-size:104px}
+.sheet header .id{grid-area:id}
+.sheet header h2{font-family:var(--display);font-weight:900;font-size:46px;line-height:.95;text-transform:uppercase;margin-bottom:6px;overflow-wrap:anywhere}
 .sheet header .meta{color:var(--ink-2)}
-.close{align-self:start;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-s);padding:6px 10px;font-weight:600}
-.hbtns{display:flex;gap:8px;align-self:start}
-.hbtns .close{white-space:nowrap}
+.sheet header .more-meta{grid-area:meta}
+.more-meta span{display:block}
+.sheet header .acts{grid-area:acts;margin-top:12px}
 .close:disabled{opacity:.6;cursor:progress}
 .sheet section{padding:18px 24px;border-bottom:1px solid var(--line)}
 .sheet h3{font-size:15px;font-weight:700;margin-bottom:10px}
@@ -142,7 +171,8 @@ h1,h2,h3,p{margin:0}
 .split small{color:var(--ink-2);font-size:12.5px;display:block;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--cobalt-soft);color:var(--cobalt)}
-.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.mute{background:var(--line-2);color:var(--ink)}
+.tag.strong{background:var(--ink);color:var(--paper)}
 ul.say{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 ul.say li{padding-left:18px;position:relative}
 ul.say li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--teal)}
@@ -170,8 +200,9 @@ ul.say.minus li::before{background:var(--rose)}
 .simlist button:hover{background:var(--paper)}
 .simlist .num{font-size:22px}
 .simlist small{color:var(--ink-2)}
-.cta{border:0;background:var(--cobalt);color:#fff;font-weight:700;padding:9px 14px;border-radius:var(--r-s)}
+.cta{border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;font-weight:700;padding:8px 14px;border-radius:var(--r-s)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{color:#0C1422}}
+.cta.ghost{background:none;color:var(--cobalt)!important}
 
 /* ---------- scouting */
 .scout-head{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:24px;align-items:start;margin-bottom:22px}
@@ -185,15 +216,19 @@ ul.say.minus li::before{background:var(--rose)}
 .suggest small{color:var(--ink-3)}
 .lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
 .lineup button{border:0;background:var(--paper);padding:12px 14px;text-align:left;min-width:0}
-.lineup button[aria-pressed="true"]{background:var(--rose-soft);box-shadow:inset 0 -3px 0 var(--rose)}
+.lineup button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.lineup .role b{color:var(--paper);background:var(--ink);padding:1px 6px;border-radius:var(--r-s);font-weight:600;margin-left:4px;white-space:nowrap}
+.lineup,.brief,#compare,.prose h2{scroll-margin-top:calc(var(--top-h) + 14px)}
+.lineup button:first-child{border-radius:9px 0 0 9px}
+.lineup button:last-child{border-radius:0 9px 9px 0}
 .lineup span,.lineup small{display:block}
 .lineup .role{font-size:12.5px;font-weight:600;color:var(--ink-3)}
-.lineup .name{font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lineup button{container-type:inline-size}
+.lineup .name{font-family:var(--display);font-weight:800;font-size:clamp(15px,calc(100cqi/(var(--len)*.47)),24px);text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
 .lineup .num{font-size:38px;display:block;margin-top:4px}
 .lineup small{color:var(--ink-2);font-size:12.5px}
 .brief{margin-top:12px;color:var(--ink-2);max-width:80ch}
 .brief b{color:var(--ink)}
-.scout-table .thead,.scout-table .row{grid-template-columns:36px 58px minmax(140px,1.4fr) 62px 128px 128px 150px}
 .meter{display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center}
 .meter .bar{height:8px;background:var(--line-2);border-radius:2px;overflow:hidden}
 .meter .bar i{display:block;height:100%;background:var(--cobalt)}
@@ -221,27 +256,41 @@ ul.say.minus li::before{background:var(--rose)}
 
 @media (max-width:980px){
   .work{grid-template-columns:1fr}
-  .filters{position:static;grid-template-columns:1fr 1fr}
+  .filters{position:static;max-height:none;overflow:visible;grid-template-columns:1fr 1fr}
+  #rank-filters{margin-bottom:20px}
+  .f-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .f-head .reset{flex:none}
+  .f-toggle{display:block;align-self:end;border:1px solid var(--line);background:var(--paper);border-radius:var(--r-s);padding:7px 12px;font-weight:600}
+  .f-toggle.on{border-color:var(--ink)}
+  .f-toggle[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  #sort-by[hidden]+.f-toggle{grid-column:1/-1}
+  .adv{display:none}
+  .filters.open .adv{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-column:1/-1}
   .filters .wide{grid-column:1/-1}
   .scout-head{grid-template-columns:1fr}
-  .five{grid-template-columns:repeat(2,1fr)}
-  .five button:first-child{grid-column:1/-1}
-  .lineup{grid-template-columns:repeat(2,1fr)}
-  .lineup button:first-child{grid-column:1/-1}
+  .five button{grid-template-columns:minmax(0,1fr);padding:12px 12px 10px;align-content:start}
+  .five .note{font-size:44px;grid-row:auto;grid-column:auto;order:-1;margin:4px 0 2px}
+  .five .role{order:-2}
+  .five .name{font-size:clamp(12px,calc(100cqi/(var(--len)*.47)),24px)}
 }
 @media (max-width:720px){
   .page{padding:16px}
   .top{padding:10px 16px;gap:10px}
   .thead{display:none}
-  .row,.scout-table .row{grid-template-columns:30px 48px 1fr 92px;gap:10px;padding:8px 12px}
-  .row .pos,.row .games,.row .trend-cell{display:none}
-  .scout-table .row .m-sim{display:none}
+  .row{grid-template-columns:26px 44px minmax(0,1fr) auto;gap:10px;padding:8px 12px}
+  .row .pos,.row .games,.row .trend-cell,.row .strip,.row .prof,.scout-table .row .m-sim{display:none}
+  .row .who .m-meta,.row .who .m-just{display:block;color:var(--ink);font-weight:600}
+  .row .who small{white-space:normal}
+  .m-ind{display:block;text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+  .m-ind small{display:block;color:var(--ink-3);font-size:12px}
   .row .note{font-size:28px}
   .two{grid-template-columns:1fr}
-  .sheet header{grid-template-columns:auto 1fr auto;padding:16px}
-  .hbtns{flex-direction:column}
+  .sheet-bar,.ctx{padding-left:16px;padding-right:16px}
+  .sheet header{grid-template:"note id" "meta meta" "acts acts"/auto minmax(0,1fr);gap:0 14px;padding:12px 16px 14px}
   .sheet header .note{font-size:72px}
-  .sheet header h2{font-size:32px}
+  .sheet header h2{font-size:36px;margin-bottom:2px}
+  .sheet header .meta{font-size:14px;line-height:1.4}
+  .sheet header .more-meta{margin-top:8px}
   .sheet section{padding:16px}
   .rail{grid-template-columns:96px 1fr 30px}
   .rail small{display:none}
@@ -252,7 +301,7 @@ ul.say.minus li::before{background:var(--rose)}
 
 /* ---------- contrats */
 .who small em{font-style:normal;font-weight:600;padding:0 6px;border-radius:99px;margin-left:4px;font-size:12px}
-.who small em.free{background:var(--gold-soft);color:var(--gold)}
+.who small em.free{background:var(--line-2);color:var(--ink)}
 .who small em.signed{color:var(--ink-3);padding:0;font-weight:400}
 
 /* ---------- avant / après */
@@ -291,7 +340,7 @@ ul.say.minus li::before{background:var(--rose)}
 .swap small{display:block;color:var(--ink-2);font-size:12.5px}
 ul.say.plain li::before{background:var(--ink-3)}
 .lineup button.swapped{box-shadow:inset 0 3px 0 var(--cobalt)}
-.lineup button.swapped[aria-pressed="true"]{box-shadow:inset 0 3px 0 var(--cobalt),inset 0 -3px 0 var(--rose)}
+.lineup button.swapped[aria-pressed="true"]{box-shadow:inset 0 5px 0 var(--cobalt),inset 0 0 0 2px var(--ink)}
 div.row{cursor:pointer}
 .scout-table .thead,.scout-table .row{grid-template-columns:36px 58px minmax(140px,1.4fr) 62px 120px 120px 140px 78px}
 .try{border:1px solid var(--cobalt);background:none;color:var(--cobalt);font-weight:700;font-size:13px;border-radius:var(--r-s);padding:6px 8px}
@@ -301,7 +350,7 @@ div.row{cursor:pointer}
   .cmp-kpis{grid-template-columns:1fr}
   .cmp-kpis b.num{font-size:36px}
   .cmp-row{grid-template-columns:92px 1fr 36px 40px;gap:8px}
-  .scout-table .row{grid-template-columns:26px 44px 1fr 74px}
+  .scout-table .row{grid-template-columns:26px 44px minmax(0,1fr) 82px}
 }
 
 .seg-wide{display:flex;width:100%}
@@ -317,10 +366,9 @@ div.row{cursor:pointer}
 .crack-table .thead,.crack-table .row{grid-template-columns:36px 58px minmax(170px,1.3fr) 64px minmax(190px,1.1fr) minmax(130px,1fr) 56px}
 .face{display:grid;gap:3px;justify-items:start;text-align:left}
 .face small{color:var(--ink-2);font-size:12.5px}
-.tag.mute{background:var(--fog);color:var(--ink-2)}
 @media (max-width:720px){
-  .crack-table .row{grid-template-columns:26px 44px 1fr}
-  .crack-table .row .face{grid-column:3;grid-row:2;margin-top:-4px}
+  .crack-table .row{grid-template-columns:26px 44px minmax(0,1fr)}
+  .crack-table .row .face{grid-column:3;grid-row:2;margin-top:0;padding-bottom:4px}
   .scout-mode{display:flex}
   .scout-mode button{flex:1}
 }
@@ -363,11 +411,10 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 .tbd{color:var(--ink-3)}
 @media (max-width:720px){
   .ptable .thead,.ttable .thead{display:none}
-  .tabs{flex-wrap:wrap;margin-left:0}
-  .tabs button{padding:7px 10px}
   .prow{grid-template-columns:30px 48px 1fr;gap:10px;padding:8px 12px}
   .prow .note{font-size:28px}
   .lu{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .m-lbl{display:block;color:var(--ink-3);font-size:12px;font-weight:400;line-height:1.3}
   .trow{grid-template-columns:30px 1fr 64px 52px;gap:6px 10px;padding:8px 12px}
   .trow .mv,.trow .st{grid-column:2/-1}
   .trow .st small{display:inline;margin-left:6px}
@@ -377,7 +424,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 /* ---------- fiche d'équipe (onglet Transferts) */
 .tm{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit}
 .tcard h3 .tm{display:inline}
-.sheet header.tm-head{grid-template-columns:1fr auto;align-items:start}
+.sheet header.tm-head{display:block}
 .sheet header.tm-head h2{overflow-wrap:anywhere}
 .sheet header.tm-head .meta{line-height:1.5}
 .split.tk{grid-template-columns:1fr 1fr}
@@ -387,7 +434,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 .tk-pair>div{min-width:0;flex:1 1 0;padding:0}
 .tk-pair small{line-height:1.25;min-height:2.5em}
 .tk-pair .num{font-size:58px;margin-top:6px}
-.tk-pair .num sup{font-size:.45em;vertical-align:top;margin-left:1px}
+.tk-pair .num sup{font-size:.45em;line-height:1;vertical-align:top;margin-left:1px}
 .tk-pair .arrow{color:var(--ink-3);font-size:22px;padding-bottom:6px;flex:none}
 .tk-d{margin-top:10px;font-weight:700;font-size:14px}
 .chg,.win{display:grid;gap:4px 10px;align-items:start;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
@@ -405,7 +452,6 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 @media (max-width:720px){
   .split.tk{grid-template-columns:1fr}
   .tk-pair .num{font-size:48px}
-  .sheet header.tm-head{grid-template-columns:1fr auto}
   .chg{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px;grid-template-areas:"role role role cg" "c cv n nv";padding:10px 0}
   .chg .role{grid-area:role;padding-top:0}
   .chg .cg{grid-area:cg}
@@ -424,6 +470,125 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 .row .marge{font-size:12px;line-height:1;color:var(--ink-3);white-space:nowrap}
 #rank-legend{margin:0;padding:10px 16px;border-bottom:1px solid var(--line-2)}
 #rank-legend[hidden]{display:none}
+
+/* ---------- téléphone : bandeau sur deux lignes, calcul de la note juste dessous */
+:root{--top-h:66px}
+.calcbar{display:none}
+@media (max-width:720px){
+  .top{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:6px 16px 0}
+  .top .spacer{display:none}
+  .tabs{grid-column:1/-1;order:3;margin:0 -16px;padding:0 10px;overflow-x:auto;scrollbar-width:none;position:relative}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;padding:8px 10px;border-radius:0;color:var(--ink-2)}
+  .tabs button[aria-selected="true"]{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--cobalt)}
+  .tabs button:focus-visible{outline-offset:-3px}
+  .calcbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .calcbar .seg button{padding:6px 9px}
+  .filters{padding:12px;gap:12px}
+  .roles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .roles.five-roles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .roles button{padding:6px 0;font-size:12.5px}
+  .f-pos>span,.f-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .five-head{gap:4px;margin-bottom:10px}
+  .five-head h1{font-size:28px}
+  .five-head p{font-size:13.5px}
+  .xtra{display:none}
+  #rank-filters{grid-template-columns:1.7fr 1fr}
+  #rank-filters .seg-wide button{padding:6px 4px;white-space:nowrap}
+  .five{margin-bottom:20px}
+  .five button{padding:8px 7px}
+  .five .role{font-size:12px}
+  .five .note{font-size:34px}
+  .five .team{display:none}
+  .lineup{grid-template-columns:minmax(0,1fr)}
+  .lineup button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:8px 12px}
+  .lineup .role,.lineup .name,.lineup small{grid-column:1}
+  .lineup .num{grid-column:2;grid-row:1/4;font-size:34px;margin:0}
+  .lineup button:first-child{border-radius:9px 9px 0 0}
+  .lineup button:last-child{border-radius:0 0 9px 9px}
+}
+@media (max-width:379px){.calcbar .seg button{padding:6px 6px}}
+.roles:not(#f-roles):not(#c-roles){grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* ---------- entre téléphone et grand écran : la largeur du tableau décide, pas celle de la fenêtre */
+@media (min-width:721px){
+  @container table (max-width:760px){
+    .thead,.row{grid-template-columns:34px 54px minmax(0,1fr) 60px 112px 58px 48px;gap:10px}
+    .ptable .thead,.prow{grid-template-columns:40px 56px minmax(0,1fr)}
+    .ptable .thead .prof{display:none}
+    .prow .lu{grid-column:3}
+  }
+  @container table (max-width:890px){
+    .scout-table .thead,.scout-table .row{grid-template-columns:32px 54px minmax(0,1fr) 56px 84px}
+    .scout-table .m-sim,.scout-table .prof{display:none}
+    .scout-table .row{padding-top:8px;padding-bottom:8px}
+    .scout-table .row .who .m-just{display:block;color:var(--ink);font-weight:600}
+    .row .who .m-prof{display:block}
+    .crack-table .thead,.crack-table .row{grid-template-columns:32px 50px minmax(0,1fr) 60px minmax(0,1.1fr) 52px}
+    .crack-table .prof{display:none}
+    .crack-table .row{padding-top:8px;padding-bottom:8px}
+  }
+}
+
+/* ---------- barre d'essai */
+.trybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:2px solid var(--ink);padding:10px 24px calc(10px + env(safe-area-inset-bottom))}
+.trybar[hidden]{display:none}
+.tb-in{max-width:1332px;margin:0 auto;display:flex;align-items:center;gap:12px 32px}
+.tb-who{flex:1;min-width:0;line-height:1.35}
+.tb-who small{display:block;color:var(--ink-2);font-size:13px}
+.trybar dl{display:flex;gap:28px;margin:0}
+.trybar dt{font-size:12.5px;color:var(--ink-2)}
+.trybar dd{margin:0;white-space:nowrap}
+.trybar dd .num{font-size:28px}
+.trybar em{font-style:normal;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.trybar .flat{font-weight:600}
+.trying .page{padding-bottom:120px}
+@media (max-width:1100px){
+  .tb-in{flex-wrap:wrap}
+  .tb-who{flex-basis:100%}
+  .trybar dl{flex:1}
+  .trying .page{padding-bottom:170px}
+}
+@media (max-width:720px){
+  .trybar{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+  .tb-in{gap:6px}
+  .trybar dl{flex-basis:100%;justify-content:space-between;gap:10px}
+  .trybar dd .num{font-size:24px}
+  .trybar em{font-size:13px}
+  .trybar .acts{width:100%;flex-wrap:nowrap}
+  .trybar .acts .cta:first-child{flex:1}
+  .trying .page{padding-bottom:200px}
+}
+
+/* ---------- explications repliées, sommaire */
+.how{margin-top:8px;color:var(--ink-2);max-width:80ch}
+.how summary{cursor:pointer;color:var(--cobalt);font-weight:600;width:fit-content}
+.how p{margin-top:8px;max-width:none}
+#p-how{margin-bottom:20px}
+.five-head+.how{margin:-4px 0 20px}
+.toc{position:sticky;top:calc(var(--top-h) + 14px);font-size:14px}
+.toc ul{list-style:none;margin:6px 0 0;padding:0}
+.toc a{display:block;padding:6px 0;color:var(--ink-2);text-decoration:none;border-top:1px solid var(--line)}
+.toc a:hover{color:var(--cobalt)}
+.prose{min-width:0}
+.prose a{color:var(--cobalt)}
+@media (max-width:980px){.toc{position:static}}
+@media (min-width:480px) and (max-width:980px){.toc ul{columns:2;column-gap:24px}}
+
+/* ---------- au doigt : cibles d'au moins 44 px */
+@media (pointer:coarse){
+  .tabs button,.seg button,.roles button,.close,.cta,.try,.f-toggle,.more,.reset,.pl,.suggest button,.simlist button,.hint button,.toc a,
+  .filters select,.filters input[type=search],.filters input[type=number],.pick input{min-height:44px}
+  .filters select,.filters input,.pick input{font-size:16px}
+  .toc a,.how summary,.filters label.check{display:flex;align-items:center;min-height:44px}
+  .how summary::before{content:"+";margin-right:6px} .how[open] summary::before{content:"−"}
+  .filters label.check input{margin-top:0;width:20px;height:20px;flex:none}
+  .pl2{padding:12px 0;margin:-12px 0}
+  .tline{padding:11px 0}
+}
+@media (min-width:721px){#c-roles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:721px) and (max-width:980px){#f-roles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:981px){.trying .filters{max-height:calc(100vh - var(--top-h) - 150px)}}
 </style>
 </head>
 <body>
@@ -446,40 +611,45 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     <button role="tab" data-view="method">Méthode</button>
   </div>
   <span class="spacer"></span>
-  <div class="seg" id="calc" aria-label="Calcul de la note"><button data-calc="rift" title="Note Rift Scout : niveau de l'équipe et statistiques individuelles">Rift Scout</button><button data-calc="mix" title="Moitié note Rift Scout, moitié note LoL Ratings (régression sur l'écart d'or)">Mixte</button><button data-calc="uni" title="Un seul modèle : les statistiques de chaque joueur donnent un point de départ, les résultats de ses parties le corrigent">Unifiée</button></div>
-  <div class="seg" id="season" aria-label="Saison"></div>
+  <div class="seg" id="calc" role="group" aria-label="Calcul de la note"><button data-calc="rift" title="Note Rift Scout : niveau de l'équipe et statistiques individuelles">Rift Scout</button><button data-calc="mix" title="Moitié note Rift Scout, moitié note LoL Ratings (régression sur l'écart d'or)">Mixte</button><button data-calc="uni" title="Un seul modèle : les statistiques de chaque joueur donnent un point de départ, les résultats de ses parties le corrigent">Unifiée</button></div>
+  <div class="seg" id="season" role="group" aria-label="Saison"></div>
 </div>
+<!-- au téléphone, le choix du calcul vient ici (app.js, place()) : en haut de page, mais il défile avec elle -->
+<div class="calcbar" id="calcbar"><span>Calcul de la note</span></div>
 
 <main class="page">
   <!-- ======================= classement -->
   <div class="view" id="view-rank">
-    <div class="five-head"><h1 id="five-title">Le meilleur cinq</h1><p id="five-sub"></p></div>
+    <div class="five-head" id="five-head"><h1 id="five-title">Le meilleur cinq</h1><p id="five-sub"></p></div>
     <div class="five" id="five"></div>
     <div class="work">
-      <aside class="filters" aria-label="Filtres">
-        <div class="wide"><span class="count" id="count"></span></div>
-        <div class="field wide" id="lg-mode"><span>Noter les joueurs sur</span>
-          <div class="seg seg-wide"><button data-lgmode="season">Toute la saison</button><button data-lgmode="recent" title="Dernier split de ligue de chaque joueur et tout ce qu'il a joué ensuite">Période récente</button><button data-lgmode="only" id="lg-mode-only" hidden>Cette ligue seulement</button></div></div>
-        <div class="field wide" id="sort-by"><span>Trier par</span>
-          <div class="seg seg-wide"><button data-sortby="note">Note</button><button data-sortby="prudent" title="La note moins sa marge due au nombre de parties : un joueur qui a peu joué descend">Note prudente</button></div></div>
-        <div class="field wide"><span>Poste</span>
+      <aside class="filters" id="rank-filters" aria-label="Filtres">
+        <div class="wide f-search"><label for="f-q">Joueur ou équipe</label><input id="f-q" type="search" placeholder="Chovy, G2, Solary…"></div>
+        <div class="wide f-head"><span class="count" id="count" role="status"></span><button class="reset" id="reset">Réinitialiser les filtres</button></div>
+        <div class="field wide f-pos"><span>Poste</span>
           <div class="roles" id="f-roles">
             <button data-role="">Tous</button><button data-role="Top">Top</button><button data-role="Jungle">Jungle</button>
             <button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
           </div></div>
-        <div><label for="f-tier">Niveau de ligue</label>
-          <select id="f-tier"><option value="">Tous</option><option value="0">Ligues majeures</option><option value="1">Deuxième niveau</option><option value="2">Troisième niveau</option></select></div>
-        <div><label for="f-region">Région</label><select id="f-region"></select></div>
-        <div><label for="f-league">Ligue</label><select id="f-league"></select></div>
-        <div><label for="f-event">Événement</label><select id="f-event"></select></div>
-        <div><label for="f-contract">Contrat</label><select id="f-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
-        <div><label for="f-min">Parties jouées, au moins</label><input id="f-min" type="number" min="0" max="200" step="5"></div>
-        <div><label for="f-q">Joueur ou équipe</label><input id="f-q" type="search" placeholder="Chovy, G2, Solary…"></div>
-        <div class="wide"><button class="reset" id="reset">Réinitialiser les filtres</button></div>
+        <div class="field f-sort" id="sort-by"><span>Trier par</span>
+          <div class="seg seg-wide"><button data-sortby="note">Note</button><button data-sortby="prudent" title="La note moins sa marge due au nombre de parties : un joueur qui a peu joué descend">Note prudente</button></div></div>
+        <button class="f-toggle" data-ftoggle aria-expanded="false" aria-controls="f-adv">Filtres</button>
+        <div class="adv" id="f-adv">
+          <div class="field wide" id="lg-mode"><span>Noter les joueurs sur</span>
+            <div class="seg seg-wide"><button data-lgmode="season">Toute la saison</button><button data-lgmode="recent" title="Dernier split de ligue de chaque joueur et tout ce qu'il a joué ensuite">Période récente</button><button data-lgmode="only" id="lg-mode-only" hidden>Cette ligue seulement</button></div></div>
+          <div><label for="f-tier">Niveau de ligue</label>
+            <select id="f-tier"><option value="">Tous</option><option value="0">Ligues majeures</option><option value="1">Deuxième niveau</option><option value="2">Troisième niveau</option></select></div>
+          <div><label for="f-region">Région</label><select id="f-region"></select></div>
+          <div><label for="f-league">Ligue</label><select id="f-league"></select></div>
+          <div><label for="f-event">Événement</label><select id="f-event"></select></div>
+          <div><label for="f-contract">Contrat</label><select id="f-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
+          <div><label for="f-min">Parties jouées, au moins</label><input id="f-min" type="number" min="0" max="200" step="5"></div>
+        </div>
       </aside>
       <div class="table">
         <div class="thead"><span>Rang</span><span>Note</span><span>Joueur</span><span>Poste</span>
-          <span class="strip-head" title="Lane, début de partie, teamfight, dégâts, farm et or, vision, survie, objectifs"><span>Lane</span><span>Déb.</span><span>TF</span><span>Dég.</span><span>Or</span><span>Vis.</span><span>Surv.</span><span>Obj.</span></span>
+          <span class="hint"><button data-hint aria-expanded="false" aria-controls="strip-legend">Profil <i aria-hidden="true">?</i></button>
+            <span class="hint-box" id="strip-legend" role="note" hidden><b>Profil par facette</b> Huit barres, de gauche à droite : lane, début de partie, teamfight, dégâts, farm et or, vision, survie, objectifs. Plus une barre est haute, plus la facette dépasse la note Rift Scout du joueur. Sa couleur donne le niveau de la facette. Les valeurs sont dans la fiche.</span></span>
           <span class="r" id="th-trend">Récent</span><span class="r">Parties</span></div>
         <p class="legend" id="rank-legend" hidden>Trié par note prudente : la note moins sa marge due au nombre de parties. Un joueur qui a peu joué descend ; entre deux joueurs à la marge comparable, l'ordre ne change pas.</p>
         <div id="rows"></div>
@@ -494,19 +664,23 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       <div class="scout-head">
         <div>
           <h1>Les cracks des ligues inférieures</h1>
-          <p>Les jeunes joueurs qui n'évoluent pas, ou pas encore durablement, en ligue majeure. Chacun est noté sur ses seules parties du niveau inférieur. Cette note est convertie en note estimée en ligue majeure, puis comparée aux titulaires de la ligue majeure de sa région, au même poste.</p>
+          <p>Les jeunes joueurs des ligues inférieures, comparés aux titulaires de la ligue majeure de leur région, au même poste. C'est une piste pour savoir qui regarder, pas une garantie.</p>
+          <details class="how"><summary>Comment lire ces estimations ?</summary>
+            <p>Chacun est noté sur ses seules parties du niveau inférieur. Cette note est convertie en note estimée en ligue majeure : à note égale, ce que les joueurs réellement montés ont valu la saison suivante, moins un point par prudence (erreur médiane d'environ 3,5 points sur les montées de 2023 à 2026). Les parties déjà jouées en ligue majeure cette saison comptent aussi.</p>
+            <p>« Niveau titulaire » : estimé devant au moins la moitié des titulaires de la ligue majeure de sa région. « Mérite un essai » : devant au moins un quart. Toutes les notes de l'onglet suivent le calcul choisi en haut de page.</p></details>
         </div>
         <div class="pick">
           <div class="field"><span>Poste</span>
-            <div class="roles" id="c-roles" style="grid-template-columns:repeat(6,1fr)">
+            <div class="roles" id="c-roles">
               <button data-role="">Tous</button><button data-role="Top">Top</button><button data-role="Jungle">Jungle</button><button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
             </div></div>
-          <p class="count">La note estimée vient des joueurs réellement montés : à note égale, ce qu'ils ont valu en ligue majeure la saison suivante, moins un point par prudence (erreur médiane d'environ 3,5 points sur les montées de 2023 à 2026). Les parties déjà jouées en ligue majeure cette saison comptent aussi. « Niveau titulaire » : estimé devant au moins la moitié des titulaires de la ligue majeure de sa région. « Mérite un essai » : devant au moins un quart. Toutes les notes de l'onglet suivent le calcul choisi en haut de page. C'est une piste pour savoir qui regarder, pas une garantie.</p>
         </div>
       </div>
       <div class="work">
         <aside class="filters" aria-label="Critères de recherche des jeunes joueurs">
-          <div class="wide"><span class="count" id="crack-count"></span></div>
+          <div class="wide"><span class="count" id="crack-count" role="status"></span></div>
+          <button class="f-toggle wide" data-ftoggle aria-expanded="false" aria-controls="c-adv">Filtres</button>
+          <div class="adv" id="c-adv">
           <div><label for="c-age">Âge maximum</label><select id="c-age"><option>18</option><option>19</option><option>20</option><option>21</option><option selected>22</option><option>23</option></select></div>
           <div><label for="c-min">Parties jouées, au moins</label><input id="c-min" type="number" min="5" max="150" step="5" value="15"></div>
           <div><label for="c-region">Région</label><select id="c-region"></select></div>
@@ -515,9 +689,10 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
           <label class="check wide"><input type="checkbox" id="c-fresh"> Seulement ceux qui n'ont jamais joué en ligue majeure cette saison</label>
           <label class="check wide"><input type="checkbox" id="c-noage"> Inclure les joueurs dont l'âge n'est pas connu</label>
           <label class="check wide"><input type="checkbox" id="c-all"> Afficher aussi ceux qui sont encore loin du niveau</label>
+          </div>
         </aside>
         <div class="table crack-table">
-          <div class="thead"><span>Rang</span><span title="Note sur ses seules parties du niveau inférieur">Note</span><span>Joueur</span><span>Poste</span><span>Estimation en ligue majeure</span><span>Profil et forces</span><span class="r">Parties</span></div>
+          <div class="thead"><span>Rang</span><span title="Note sur ses seules parties du niveau inférieur">Note</span><span>Joueur</span><span>Poste</span><span>Estimation en ligue majeure</span><span class="prof">Profil et forces</span><span class="r">Parties</span></div>
           <div id="crack-rows"></div>
         </div>
       </div>
@@ -533,20 +708,22 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
           <input id="team-input" type="search" placeholder="Nom de l'équipe" autocomplete="off" aria-controls="suggest">
           <div class="suggest" id="suggest" hidden></div></div>
         <div class="field"><span>Poste à pourvoir</span>
-          <div class="roles" id="s-roles" style="grid-template-columns:repeat(5,1fr)">
+          <div class="roles five-roles" id="s-roles">
             <button data-role="Top">Top</button><button data-role="Jungle">Jungle</button><button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
           </div></div>
         <button class="reset" id="clear-team">Chercher sans équipe</button>
       </div>
     </div>
     <div class="lineup" id="lineup" hidden></div>
-    <section class="cmp" id="compare" hidden aria-label="Comparaison de l'effectif avant et après"></section>
     <p class="brief" id="brief"></p>
+    <section class="cmp" id="compare" hidden tabindex="-1" aria-label="Comparaison de l'effectif avant et après"></section>
     <div class="work" style="margin-top:18px">
       <aside class="filters" aria-label="Critères de recherche">
-        <div class="wide"><span class="count" id="scout-count"></span></div>
+        <div class="wide"><span class="count" id="scout-count" role="status"></span></div>
         <div class="wide"><label for="s-sort">Trier par</label>
           <select id="s-sort"><option value="score">Recommandation (note, apport, style)</option><option value="note">Note</option><option value="comp">Apport à l'équipe</option><option value="sim">Style proche du titulaire</option><option value="end">Fin de contrat la plus proche</option></select></div>
+        <button class="f-toggle wide" data-ftoggle aria-expanded="false" aria-controls="s-adv">Filtres</button>
+        <div class="adv" id="s-adv">
         <div class="wide"><label for="s-contract">Contrat</label><select id="s-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
         <label class="check wide"><input type="checkbox" id="s-reach" checked> Seulement les joueurs d'équipes de niveau égal ou inférieur</label>
         <div><label for="s-tier">Niveau de ligue</label>
@@ -558,12 +735,13 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
         <div><label for="s-note">Note minimale</label><input id="s-note" type="number" min="0" max="99" step="1" value="0"></div>
         <div><label for="s-min">Parties jouées, au moins</label><input id="s-min" type="number" min="0" max="200" step="5" value="20"></div>
         <p class="count wide">Dates de fin de contrat : base publique de Riot. Une fin de contrat ne garantit pas que le joueur soit libre (prolongation possible).</p>
+        </div>
       </aside>
       <div class="table scout-table">
         <div class="thead" id="scout-head"><span>Rang</span><span>Note</span><span>Joueur</span><span class="r" title="Écart de note avec le joueur à remplacer">Écart</span>
-          <span title="Ressemblance du style de jeu avec le joueur à remplacer">Style proche</span>
-          <span title="Forces du candidat là où l'équipe est en retrait, et équilibre des ressources">Apport à l'équipe</span>
-          <span>Profil et forces</span><span></span></div>
+          <span class="m-sim" title="Ressemblance du style de jeu avec le joueur à remplacer">Style proche</span>
+          <span class="m-sim" title="Forces du candidat là où l'équipe est en retrait, et équilibre des ressources">Apport à l'équipe</span>
+          <span class="prof">Profil et forces</span><span></span></div>
         <div id="scout-rows"></div>
       </div>
     </div>
@@ -573,6 +751,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   <!-- ======================= power ranking -->
   <div class="view" id="view-power" hidden>
     <div class="five-head"><h1>Power ranking</h1><p id="p-sub"></p></div>
+    <details class="how"><summary>Comment lire ces estimations ?</summary><p id="p-how"></p></details>
     <div class="work">
       <aside class="filters" aria-label="Filtres du power ranking">
         <div class="wide"><span class="count" id="p-count"></span></div>
@@ -583,7 +762,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
         <div><label for="p-league">Ligue</label><select id="p-league"></select></div>
       </aside>
       <div class="table ptable">
-        <div class="thead"><span>Rang</span><span>Niveau</span><span>Équipe</span><span>Titulaires</span></div>
+        <div class="thead"><span>Rang</span><span>Niveau</span><span>Équipe</span><span class="prof">Titulaires</span></div>
         <div id="p-rows"></div>
       </div>
     </div>
@@ -593,6 +772,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   <div class="view" id="view-transfers" hidden>
     <div class="five-head"><h1>Transferts</h1><p id="t-sub"></p></div>
     <p class="brief" id="t-src"></p>
+    <details class="how"><summary>Comment lire ces estimations ?</summary><p id="t-how"></p></details>
     <p class="brief" id="t-warn" hidden></p>
     <div class="work" style="margin-top:18px">
       <aside class="filters" aria-label="Choix de la ligue">
@@ -611,6 +791,8 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 
   <!-- ======================= méthode -->
   <div class="view" id="view-method" hidden>
+    <div class="work">
+    <nav class="toc" aria-label="Sommaire de la méthode" id="toc"></nav>
     <div class="prose">
       <h1>Comment la note est calculée</h1>
       <p class="formula">Note = <em>niveau de l'équipe</em> + <em>écart individuel</em></p>
@@ -639,7 +821,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
         <li><b>Note prudente</b> : le réglage « Trier par » du classement permet de classer sur la note moins sa marge. La marge est de combien la note bougerait avec d'autres parties de la même saison (un écart-type) ; elle se mesure en refaisant tout le calcul sur deux moitiés de saison tirées au hasard. Pour la note Rift Scout, elle vaut 448 / √parties points avant conversion en note ; la marge d'une saison laisse 64 à 74 % des joueurs de l'autre saison dans la marge, pour 68 % attendus. Elle ne s'applique qu'à la note de saison. Idée reprise de PandaSkill, qui classe sur une note prudente.</li>
       </ul>
       <h2>Rift Scout, mixte ou unifiée</h2>
-      <p>Le bouton en haut de la page choisit le calcul de la note de saison et des notes par événement. Les facettes et les notes de ligue, de niveau et de période récente restent celles de Rift Scout. Pour un événement, la note mixte prend la moitié de la note Rift Scout de l'événement et la moitié de la note LoL Ratings de la même compétition (sa note de saison s'il n'en a pas). La note unifiée d'un événement part de la note unifiée de saison et s'en écarte selon les résultats et l'écart d'or des seules parties de l'événement. Le réglage de cet écart a été choisi en partageant les parties de chaque événement en deux moitiés : l'écart mesuré sur une moitié prédit mieux l'autre moitié que la note de saison seule, en 2025 et en 2026, à condition de le ramener vers la note de saison (au-delà, il ajoute surtout du bruit). Dans l'onglet Transferts, les droites de la note attendue ont été mesurées sur les notes Rift Scout ; en mode mixte ou unifié elles sont appliquées telles quelles.</p>
+      <p>Le bouton en haut de la page choisit le calcul de toutes les notes de joueur : saison, événement, ligue, niveau de ligue, équipe, période récente et forme. Deux choses n'en dépendent pas : le profil par facette, weakside et strongside compris, qui reste celui de Rift Scout, et le niveau d'équipe, donc le power ranking. Quand une note manque dans le calcul choisi, la note Rift Scout est affichée à la place. Pour un événement, la note mixte prend la moitié de la note Rift Scout de l'événement et la moitié de la note LoL Ratings de la même compétition (sa note de saison s'il n'en a pas). La note unifiée d'un événement part de la note unifiée de saison et s'en écarte selon les résultats et l'écart d'or des seules parties de l'événement. Le réglage de cet écart a été choisi en partageant les parties de chaque événement en deux moitiés : l'écart mesuré sur une moitié prédit mieux l'autre moitié que la note de saison seule, en 2025 et en 2026, à condition de le ramener vers la note de saison (au-delà, il ajoute surtout du bruit). Dans l'onglet Transferts, chaque calcul a ses propres droites de note attendue, mesurées sur ses propres notes.</p>
       <p><b>Mixte</b> : moitié note Rift Scout, moitié note de <a href="https://oradixx.github.io/LoL-ratings/">LoL Ratings</a>, qui part du résultat des parties (régression sur l'écart d'or, joueur par joueur) plutôt que des statistiques. Un joueur sans note LoL Ratings (petites ligues, peu de parties) garde sa note Rift Scout. Le mélange déplace les notes de 1 point en médiane ; les deux calculs rangent dans le même ordre 94 % des paires de joueurs d'un même poste en ligue majeure.</p>
       <p><b>Unifiée</b> : un seul modèle au lieu de deux qu'on moyenne. Chaque partie s'explique par la somme des niveaux des dix joueurs et le côté de la carte. Le niveau de départ d'un joueur vient de ses statistiques (les huit facettes, corrigées du champion et de la compétition) ; le résultat de ses parties et l'écart d'or en fin de partie le corrigent. Un joueur avec qui l'équipe gagne plus que ses statistiques ne l'annoncent monte, l'inverse baisse. Le poids des statistiques a été réglé sur les transferts, pas choisi à la main. Chaque joueur étant noté pour lui-même, une équipe qui aligne ses remplaçants est jugée sur ceux qui jouent vraiment. La fiche donne sa marge due au nombre de parties (« ± 2 » : un écart-type, de combien la note bougerait avec d'autres parties de la même saison ; plus large pour un joueur qui a peu joué). Mesurée sur deux moitiés de saison tirées au hasard, puis vérifiée d'une saison à l'autre, elle laisse 67 à 73 % des joueurs dans la marge, pour 68 % attendus. Elle ne couvre pas l'erreur du modèle lui-même, par exemple l'ordre entre cinq coéquipiers qui jouent toujours ensemble, que seules leurs statistiques départagent. La note unifiée range dans le même ordre que Rift Scout 92 % des paires de joueurs d'un même poste en ligue majeure et déplace les notes de 1,5 point en médiane.</p>
       <p><b>Lequel prédit le mieux ?</b> Le juge est le même pour tous : les notes d'une saison prédisent-elles les matchs de la saison suivante des effectifs remaniés (environ 5 500 parties par paire de saisons) ? Écart de log-loss avec la note Rift Scout, négatif quand le calcul fait mieux :</p>
@@ -670,8 +852,11 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       </ul>
       <p>Données : Oracle's Elixir, complété par Leaguepedia pour les ligues qu'Oracle's Elixir ne couvre pas (Prime League 2e division, Benelux, Arabian League 2e division, Islande, Nexus Tour) et pour les parties qu'il n'a pas encore publiées. Niveaux de ligue de départ repris de LoL Ratings 3.0.</p>
     </div>
+    </div>
   </div>
 </main>
+
+<div class="trybar" id="trybar" role="region" aria-live="polite" aria-label="Résultat de l'essai" hidden></div>
 
 <div class="sheet-wrap" id="sheet-wrap"><div class="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" tabindex="-1"></div></div>
 
@@ -729,7 +914,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   const state = { pw: { tier: '0', region: '', league: '', shown: 100, basis: 'season' }, tr: { league: '' }, calc: 'rift', season: Object.keys(D.seasons).sort().pop(), view: 'rank', role: '', tier: '0', region: '', league: '', event: '', contract: '', basis: 'season', sortBy: 'note', minG: 15, q: '', shown: 100,
     sc: { plan: {}, contract: '', maxAge: 0, res: '', tid: null, role: 'Mid', tier: '', region: '', league: '', minNote: 0, minG: 20, sort: 'score', shown: 60, ref: null, reach: true, mode: 'team',
       cr: { role: '', maxAge: 22, region: '', deep: false, minG: 15, contract: '', fresh: false, all: false, noAge: false, shown: 60 } } };
-  let S, byId, med;
+  let S, byId, med, lgCache = {};
 
   /* note affichée : Rift Scout, mixte (moitié Rift Scout, moitié LoL Ratings) ou unifiée (un seul modèle, champ nu). Toutes les
      notes de joueur suivent le bouton : saison, événements, niveau de ligue (tr), ligue (lg), équipe (tm), forme, période
@@ -768,7 +953,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     document.querySelectorAll('#calc button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.calc === state.calc));
   }
   function load() {
-    S = D.seasons[state.season];
+    S = D.seasons[state.season]; lgCache = {};   // références de ligue : propres à une saison et à un calcul
     byId = new Map(S.players.map((p) => [p.id, p]));
     med = {};
     for (const p of S.players) { const k = p.role + p.tier; (med[k] = med[k] || []).push(p); }
@@ -787,7 +972,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   function strip(p) {
     return '<span class="strip" aria-hidden="true">' + p.f.map((v, i) => {
       if (v == null) return '<i style="height:3px;background:var(--line)"></i>';
-      const hgt = Math.max(16, Math.min(100, 58 + (v - p.note) * 5.5)); // hauteur : écart à sa propre note, pour lire la forme du profil
+      const hgt = Math.max(16, Math.min(100, 58 + (v - p.note0) * 5.5)); // hauteur : écart à sa propre note Rift Scout (celle des facettes), pour lire la forme du profil
       return `<i title="${fLabel(FAC[i], p.role)} : ${nInt(v)}" style="height:${hgt}%;background:${noteVar(v)}"></i>`;
     }).join('') + '</span>';
   }
@@ -903,15 +1088,16 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   function renderFive() {
     const L = filtered(true);
     const el = $('#five'); let html = '';
+    el.hidden = $('#five-head').hidden = !!state.q.trim() || !L.length;   // recherche d'un nom : le meilleur cinq n'a pas de sens
     for (const r of ROLES) {
       const p = L.find((x) => x.role === r);
       if (!p) { html += `<button disabled><span class="role">${r}</span><span class="empty">Aucun joueur</span></button>`; continue; }
       const n = p._e ? p._e.note : p.note;
-      html += `<button data-p="${p.id}"><span class="role">${r}</span><span class="name">${h(p.name)}</span><span class="num note ${noteCls(n)}">${nInt(n)}</span><span class="team">${h(p._e ? p._e.team : p.team)}</span></button>`;
+      html += `<button data-p="${p.id}"><span class="role">${r}</span><span class="name" style="--len:${Math.max(5, p.name.length)}">${h(p.name)}</span><span class="num note ${noteCls(n)}">${nInt(n)}</span><span class="team">${h(p._e ? p._e.team : p.team)}</span></button>`;
     }
     el.innerHTML = html;
     $('#five-title').textContent = 'Le meilleur cinq, ' + scopeLabel();
-    $('#five-sub').textContent = `Saison ${state.season} : ${fmt(S.games)} parties, du ${frDate(S.from)} au ${frDate(S.to)}. Chaque joueur est noté de 1 à 100 sur la même échelle, quelle que soit sa ligue.`;
+    $('#five-sub').innerHTML = `Saison ${state.season} : ${fmt(S.games)} parties, du ${frDate(S.from)} au ${frDate(S.to)}.<span class="xtra"> Chaque joueur est noté de 1 à 100 sur la même échelle, quelle que soit sa ligue.</span>`;
   }
   function frDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }
   /* « Période récente » pour la saison en cours, « Fin de saison » pour une saison terminée (même calcul) */
@@ -925,7 +1111,23 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     return state.calc === 'uni' && p.nue != null ? p.nue : p.ne;
   }
   const prudentVal = (p) => { const m = margeOf(p); return (p._e ? p._e.note : p.note) - (m == null ? 0 : m); };
+  /* bouton « Filtres (N) » des petits écrans : N critères secondaires qui s'écartent du réglage de départ */
+  function badge(ctl, tests) {
+    const n = tests.filter(Boolean).length, b = document.querySelector(`[aria-controls=${ctl}]`);
+    b.textContent = n ? `Filtres (${n})` : 'Filtres'; b.classList.toggle('on', n > 0);
+  }
+  function syncRankControls() {
+    $('#f-contract').disabled = !hasCT(); $('#f-contract').value = hasCT() ? state.contract : '';
+    $('#th-trend').textContent = state.basis === 'recent' || ((state.event || state.league) && state.basis === 'only') ? 'Écart saison' : 'Récent';
+    const box = $('#lg-mode'), only = $('#lg-mode-only');
+    only.hidden = !state.league && !state.event;
+    if (!only.hidden) only.textContent = (state.event || lgName(state.league)) + ' seulement';
+    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lgmode === state.basis));
+    // un événement ou une ligue règle d'office le niveau et le minimum de parties : ces réglages-là ne comptent pas
+    badge('f-adv', [state.basis === 'recent' || (state.basis === 'only' && !state.event), state.tier !== '0' && !state.event && !state.league, state.region, state.league, state.event, hasCT() && state.contract, state.minG !== (state.event ? 0 : 15)]);
+  }
   function renderRank() {
+    syncRankControls();
     const rb = document.querySelector('[data-lgmode=recent]'); if (rb) rb.textContent = recentLbl();
     renderFive();
     const pru = prudentOn();
@@ -938,8 +1140,13 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     const who = state.event ? ` ayant joué ${state.event}` : state.league ? ` ayant joué en ${lgName(state.league)} cette saison` : '';
     const on = state.basis === 'recent' ? 'leur dernier split et ce qui a suivi' : state.basis === 'only' && state.event ? state.event : state.basis === 'only' && state.league ? 'leurs seules parties de ' + lgName(state.league) : 'toute la saison';
     const nPass = L.filter((p) => p._e && p._e.tierOnly).length;
-    $('#count').textContent = L.length ? `${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}${who}, notés sur ${on}` + (nPass ? `, dont ${nPass} de passage, noté${nPass > 1 ? 's' : ''} sur ${nPass > 1 ? 'leurs' : 'ses'} seules parties de ce niveau` : '') : '';
-    if (!L.length) { el.innerHTML = '<p class="none">Aucun joueur ne correspond à ces filtres. Élargissez le niveau de ligue ou baissez le nombre minimum de parties.</p>'; return; }
+    const q = state.q.trim();
+    $('#count').innerHTML = L.length ? `${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}<span class="${state.basis === 'season' && !q ? 'xtra' : ''}">${h(who)}, notés sur ${h(on)}` + (nPass ? `, dont ${nPass} de passage, noté${nPass > 1 ? 's' : ''} sur ${nPass > 1 ? 'leurs' : 'ses'} seules parties de ce niveau` : '') + (q ? '. Recherche dans tous les niveaux de ligue, sans minimum de parties' : '') + '</span>' : 'Aucun joueur';
+    if (!L.length) {
+      el.innerHTML = q ? `<div class="none"><p>Aucun joueur ni équipe ne correspond à « ${h(q)} » avec ces filtres.</p><p class="acts"><button class="cta" data-clearq>Effacer la recherche</button><button class="cta ghost" data-reset>Réinitialiser les filtres</button></p></div>`
+        : '<div class="none"><p>Aucun joueur ne correspond à ces filtres. Élargissez le niveau de ligue ou baissez le nombre minimum de parties.</p><p class="acts"><button class="cta" data-reset>Réinitialiser les filtres</button></p></div>';
+      return;
+    }
     let html = '';
     L.slice(0, state.shown).forEach((p, i) => {
       const n = p._e ? p._e.note : p.note;
@@ -950,19 +1157,14 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       const mg = pru ? margeOf(p) : null;
       const noteHtml = `<span class="num note ${noteCls(n)}">${nInt(n)}</span>`;
       html += `<button class="row" data-p="${p.id}"><span class="rank">${i + 1}</span>${mg == null ? noteHtml : `<span class="notecell">${noteHtml}<small class="marge" title="Marge due au nombre de parties : un écart-type, en points de note">± ${fmt(mg, 1)}</small></span>`}
-        <span class="who"><b>${h(p.name)}</b><small>${teamLine(p)}${ageTxt(p)} ${cShort(p)}</small></span>
+        <span class="who"><b>${h(p.name)}</b><small class="m-meta">${p.role} · ${p._e ? p._e.n : p.n} parties</small><small>${teamLine(p)}${ageTxt(p)} ${cShort(p)}</small></span>
         <span class="pos">${p.role}</span>${strip(p)}
         <span class="trend ${tc} r trend-cell" title="${p._e ? 'Écart avec sa note sur toute la saison' : recentLbl() + ' (dernier split et ce qui a suivi) par rapport à la saison'}">${!p._e && !p.rc ? '–' : (d > 0 ? '+' : '') + fmt(d, 1)}</span>
-        <span class="r games">${p._e ? p._e.n : p.n}</span></button>`;
+        <span class="r games">${p._e ? p._e.n : p.n}</span>
+        <span class="m-ind">${pru ? `<b>${fmt(prudentVal(p), 1)}</b><small>prudente</small>` : `<b class="${tc}">${!p._e && !p.rc ? '–' : (d > 0 ? '+' : '') + fmt(d, 1)}</b><small>${p._e ? 'écart saison' : state.season === Object.keys(D.seasons).sort().pop() ? 'récent' : 'fin de saison'}</small>`}</span></button>`;
     });
     if (L.length > state.shown) html += `<button class="more" id="more">Afficher 100 joueurs de plus</button>`;
     el.innerHTML = html;
-    $('#f-contract').disabled = !hasCT(); $('#f-contract').value = hasCT() ? state.contract : '';
-    $('#th-trend').textContent = state.basis === 'recent' || ((state.event || state.league) && state.basis === 'only') ? 'Écart saison' : 'Récent';
-    const box = $('#lg-mode'), only = $('#lg-mode-only');
-    only.hidden = !state.league && !state.event;
-    if (!only.hidden) only.textContent = (state.event || lgName(state.league)) + ' seulement';
-    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lgmode === state.basis));
   }
   function fillSelects() {
     const leagues = {}, regions = new Set(), events = {};
@@ -992,15 +1194,49 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     const x = (n) => Math.max(0, Math.min(100, (n - 30) / 69 * 100));
     return `<div class="rail"><span>${label}</span><span class="bar"><i style="width:${x(v)}%;background:${noteVar(v)}"></i>${ref != null ? `<u style="left:${x(ref)}%"></u>` : ''}${cmp != null ? `<s style="left:${x(cmp)}%"></s>` : ''}</span><b class="${noteCls(v)}">${nInt(v)}</b><small>${pc != null ? topTxt(pc) : ''}</small></div>`;
   }
-  function openSheet(id, cmpId) {
+  /* Contexte d'ouverture : la ligne cliquée montre une note partielle (événement, ligue, niveau, période récente), la fiche
+     celle de la saison. Les deux sont rappelées en tête de fiche. alt : note partielle dans le calcul choisi, si elle existe. */
+  function ctxOf(id) {
+    const p = byId.get(id), sc = state.sc; if (!p) return null;
+    const cap = (t) => t[0].toUpperCase() + t.slice(1);
+    const of = (v, label) => (v ? { label, n: v[1], note: v[0], rs: v._rs, alt: state.calc === 'mix' ? v[4] : v[5] } : null);
+    if (state.view === 'rank') {
+      if (state.event) {
+        const e = state.basis === 'only' && evNote(p, state.event);
+        return e ? { label: state.event, n: e.n, note: e.note, rs: e.note0, alt: state.calc === 'mix' ? e.nm : e.nu } : null;
+      }
+      if (state.basis === 'recent') return of(p.rc, recentLbl());
+      if (state.league) return state.basis === 'only' ? of(p.lg[state.league], lgName(state.league) + ' seulement') : null;
+      return !state.q.trim() && state.tier !== '' && p.tier !== +state.tier && p.tr ? of(p.tr[state.tier], cap(TIER_IN[+state.tier])) : null;
+    }
+    if (state.view !== 'scout') return null;
+    if (sc.mode === 'team') return sc.tier !== '' && !sc.league && p.tier !== +sc.tier && p.tr ? of(p.tr[sc.tier], cap(TIER_IN[+sc.tier])) : null;
+    const x = cracks().find((y) => y.p === p);
+    return x && x.n !== p.n ? of(p.tr[x.tier], cap(TIER_IN[x.tier])) : null;
+  }
+  /* jamais deux calculs côte à côte : si l'une des deux notes manque dans le calcul choisi, les deux sont données en Rift Scout */
+  function ctxHtml(p, c) {
+    if (!c) return '';
+    const s = state.calc === 'mix' ? p.nm : p.nu, same = state.calc !== 'rift' && s != null && c.alt != null;
+    const a = same || state.calc === 'rift' ? c.note : c.rs, b = same || state.calc === 'rift' ? p.note : p.note0;
+    const cell = (l, n, g) => `<span>${l} : <b class="num ${noteCls(n)}">${nInt(n)}</b> sur ${g} partie${g > 1 ? 's' : ''}</span>`;
+    return `<p class="ctx">${cell(h(c.label), a, c.n)}${cell('Saison ' + state.season, b, p.n)}<small>Deux périmètres, un même calcul : ${CALC_NAME[same ? state.calc : 'rift']}.</small></p>`;
+  }
+  /* barre du haut des fiches : reste visible pendant tout le défilement ; le nom y apparaît quand l'en-tête est passé */
+  const sheetBar = (name) => `<div class="sheet-bar"><b class="sb-name" aria-hidden="true">${h(name)}</b><button class="close" data-card>Télécharger l'image</button><button class="close" data-close>Fermer</button></div>`;
+  function openSheet(id, cmpId, ctx) {
     const p = byId.get(id); if (!p) return;
     const cmp = cmpId && cmpId !== id ? byId.get(cmpId) : null;
     const m = med[p.role + p.tier]; const ins = insights(p); const arch = archetype(p);
     const grp = ROLE_PL[p.role] + ' ' + TIER_OF[p.tier];
     const rankIn = S.players.filter((x) => x.role === p.role && x.tier === p.tier && x.n >= 15 && x.note > p.note).length + 1;
     const d = p.rc ? p.rc[0] - p.note : 0;
-    let html = `<header><span class="num note ${noteCls(p.note)}">${nInt(p.note)}</span><div><h2 id="sheet-name">${h(p.name)}</h2>
-      <p class="meta">${p.role}, ${h(p.team)}, ${h(lgName(p.league))} (${h(p.region)})<br>${(p.age || p.cty) ? [p.age ? p.age + ' ans' : null, p.cty ? h(pays(p.cty)) : null, p.res ? 'résidence ' + h(resid(p.res)) : null].filter(Boolean).join(', ') + '<br>' : ''}${rankIn}<sup>${rankIn === 1 ? 'er' : 'e'}</sup> des ${grp}, saison ${state.season}${(p.nm != null || p.nu != null) ? '<br>' + ['Note Rift Scout ' + nInt(p.note0), p.nm != null ? 'note mixte ' + nInt(p.nm) : null, p.nu != null ? 'note unifiée ' + nInt(p.nu) + (p.nue != null ? ' (± ' + nInt(p.nue) + ')' : '') : null].filter(Boolean).join(', ') : ''}${p.now ? `<br>A ensuite joué pour ${h(p.now)} (tournoi ou intersaison)` : ''}${hasCT() ? '<br>' + (p.c ? (isFree(p) ? `<b class="down">Fin de contrat le ${cDate(p.c, true)}</b>` : `Sous contrat jusqu'au ${cDate(p.c, true)}`) : 'Contrat non renseigné dans la base de Riot') : ''}</p></div><div class="hbtns"><button class="close" data-card>Télécharger l'image</button><button class="close" data-close>Fermer</button></div></header>`;
+    const line = (t) => (t ? `<span>${t}</span>` : ''), tb = tryBtn(p);
+    const calcs = p.nm != null || p.nu != null ? ['Rift Scout ' + nInt(p.note0), p.nm != null ? 'mixte ' + nInt(p.nm) : null, p.nu != null ? 'unifiée ' + nInt(p.nu) + (p.nue != null ? ' (± ' + nInt(p.nue) + ')' : '') : null].filter(Boolean).join(', ') : '';
+    let html = `${sheetBar(p.name)}${ctxHtml(p, ctx)}<header><span class="num note ${noteCls(p.note)}">${nInt(p.note)}</span>
+      <div class="id"><h2 id="sheet-name">${h(p.name)}</h2><p class="meta">${p.role}, ${h(p.team)}, ${h(lgName(p.league))} (${h(p.region)})</p></div>
+      <p class="meta more-meta">${line(`${rankIn}<sup>${rankIn === 1 ? 'er' : 'e'}</sup> des ${grp}, saison ${state.season}`)}${line([p.age ? p.age + ' ans' : null, p.cty ? h(pays(p.cty)) : null, p.res ? 'résidence ' + h(resid(p.res)) : null].filter(Boolean).join(', '))}${line(calcs && 'Notes : ' + calcs)}${line(p.now && `A ensuite joué pour ${h(p.now)} (tournoi ou intersaison)`)}${line(hasCT() && (p.c ? (isFree(p) ? `<b>Fin de contrat le ${cDate(p.c, true)}</b>` : `Sous contrat jusqu'au ${cDate(p.c, true)}`) : 'Contrat non renseigné dans la base de Riot'))}</p>
+      ${tb || p.s ? `<p class="acts">${tb}${p.s ? `<button class="cta${tb ? ' ghost' : ''}" data-scout="${p.id}">Chercher un remplaçant</button>` : ''}</p>` : ''}</header>`;
     html += `<section><div class="split">
       <div><small>Niveau de son équipe${p.tse ? ', à ± ' + fmt(p.tse, 1) + ' près' : ''}</small><span class="num">${nInt(p.team_lvl)}</span></div>
       <div><small>Écart individuel</small><span class="num ${gapInd(p) >= 0 ? 'up' : 'down'}">${gapInd(p) >= 0 ? '+' : ''}${fmt(p.note - p.team_lvl, 1)}</span></div>
@@ -1008,18 +1244,18 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       <div><small>Parties jouées, ${pctTxt(p.st.win)} de victoires</small><span class="num">${p.n}</span></div></div>
       <p class="legend" style="margin-top:10px">${p.rc ? `${recentLbl()} : ${h(p.rc[3])} et ce qui a suivi, depuis le ${frDate(p.rc[2])}. ` : ''}Sur ses 15 dernières parties : ${nInt(p.form)} (indicatif : sur 15 parties, la note varie beaucoup et prédit la suite moins bien que la note de saison).</p>
       ${p.tr && Object.keys(p.tr).length > 1 ? `<p class="legend" style="margin-top:10px">Par niveau de ligue : ${Object.keys(p.tr).sort().map((k) => `${TIER_IN[k]} <b class="${noteCls(p.tr[k][0])}">${nInt(p.tr[k][0])}</b> (${p.tr[k][1]} parties, ${h(p.tr[k][2])})`).join(' ; ')}</p>` : ''}
-      <div class="tags">${arch ? `<span class="tag gold">${arch}</span>` : ''}${styleTags(p).map((t) => `<span class="tag">${t}</span>`).join('')}</div></section>`;
+      <div class="tags">${arch ? `<span class="tag mute">${arch}</span>` : ''}${styleTags(p).map((t) => `<span class="tag">${t}</span>`).join('')}</div></section>`;
     if (ins.plus.length || ins.minus.length) html += `<section><div class="two"><div><h3>Forces</h3>${ins.plus.length ? `<ul class="say">${ins.plus.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p class="legend">Rien qui ressorte nettement par rapport à son poste.</p>'}</div>
       <div><h3>Points faibles</h3>${ins.minus.length ? `<ul class="say minus">${ins.minus.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p class="legend">Aucun point faible marqué par rapport à son poste.</p>'}</div></div></section>`;
     html += `<section><h3>Profil par facette</h3>` + FAC.map((f, i) => rail(fLabel(f, p.role), p.f[i], p.fp[i], m.f[i], cmp && cmp.role === p.role ? cmp.f[i] : null)).join('') +
       (p.weak != null ? rail('Weakside', p.weak, p.weak_pc, null, cmp ? cmp.weak : null) : '') + (p.strong != null ? rail('Strongside', p.strong, p.strong_pc, null, cmp ? cmp.strong : null) : '') +
-      `<p class="legend">Trait noir : médiane des ${grp}. ${cmp && cmp.role === p.role ? `Cadre rouge : ${h(cmp.name)} (${nInt(cmp.note)}). ` : ''}Le classement à droite compare aux ${grp}.</p></section>`;
+      `<p class="legend">Trait vertical : médiane des ${grp}. ${cmp && cmp.role === p.role ? `Cadre rouge : ${h(cmp.name)} (${nInt(cmp.note)}). ` : ''}Le classement à droite compare aux ${grp}.</p></section>`;
     if (p.tm) html += `<section><h3>Parcours cette saison</h3><div class="events">` + p.tm.map((t) =>
       `<div class="ev"><span>${h(t[0])}${t[1] ? ` <small style="text-align:left">${h(t[1].split(', ').map(lgName).join(', et quelques parties de '))}</small>` : ' <small style="text-align:left">tournois seulement</small>'}</span><span class="rail" style="display:block;padding:0"><span class="bar" style="display:block"><i style="width:${Math.max(0, (t[3] - 30) / 69 * 100)}%;background:${noteVar(t[3])}"></i><u style="left:${(p.note - 30) / 69 * 100}%"></u></span></span><b class="num ${noteCls(t[3])}" style="font-size:22px;text-align:right">${nInt(t[3])}</b><small>${t[2]} parties, ${frDate(t[4])} au ${frDate(t[5])}</small></div>`).join('') +
-      `</div><p class="legend">Note du joueur avec chaque équipe, toutes compétitions confondues. Trait noir : sa note sur la saison.</p></section>`;
+      `</div><p class="legend">Note du joueur avec chaque équipe, toutes compétitions confondues. Trait vertical : sa note sur la saison.</p></section>`;
     if (p.ev.length) html += `<section><h3>Note par événement</h3><div class="events">` + p.ev.map((e) =>
       `<div class="ev"><span>${h(e.e)}</span><span class="rail" style="display:block;padding:0"><span class="bar" style="display:block"><i style="width:${Math.max(0, (e.note - 30) / 69 * 100)}%;background:${noteVar(e.note)}"></i><u style="left:${(p.note - 30) / 69 * 100}%"></u></span></span><b class="num ${noteCls(e.note)}" style="font-size:22px;text-align:right">${nInt(e.note)}</b><small>${e.n} parties, ${pctTxt(e.w)} vict.</small></div>`).join('') +
-      `</div><p class="legend">Trait noir : sa note sur la saison. Avec peu de parties, la note d'un événement reste incertaine.</p></section>`;
+      `</div><p class="legend">Trait vertical : sa note sur la saison. Avec peu de parties, la note d'un événement reste incertaine.</p></section>`;
     const st = p.st;
     html += `<section><h3>Statistiques moyennes</h3><div class="stats">
       <div><small>KDA</small><b>${fmt(st.kda, 2)}</b></div><div><small>Participation aux kills</small><b>${pctTxt(st.kp)}</b></div>
@@ -1034,21 +1270,69 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     if (p.ch.length) html += `<section><h3>Champions les plus joués</h3><div class="champs">${p.ch.map((c) => `<span>${h(c[0])} <small>${c[1]} parties, ${pctTxt(c[2])}</small></span>`).join('')}</div></section>`;
     if (p.s) {
       const sims = S.players.filter((x) => x.role === p.role && x.id !== p.id && x.s && x.n >= 15 && x.note >= p.note - 20).map((x) => [similarity(p, x), x]).sort((a, b) => b[0] - a[0]).slice(0, 6);
-      html += `<section><h3>Joueurs au style le plus proche</h3><div class="simlist">${sims.map(([s, x]) => `<button data-p="${x.id}"><span class="num ${noteCls(x.note)}">${nInt(x.note)}</span><span>${h(x.name)} <small>${h(x.team)}, ${h(lgName(x.league))}</small></span><small>${fmt(s)} % de similarité</small></button>`).join('')}</div>
-        <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${tryBtn(p)}<button class="cta" data-scout="${p.id}">Chercher un remplaçant à ${h(p.name)}</button></p></section>`;
+      html += `<section><h3>Joueurs au style le plus proche</h3><div class="simlist">${sims.map(([s, x]) => `<button data-p="${x.id}"><span class="num ${noteCls(x.note)}">${nInt(x.note)}</span><span>${h(x.name)} <small>${h(x.team)}, ${h(lgName(x.league))}</small></span><small>${fmt(s)} % de similarité</small></button>`).join('')}</div></section>`;
     }
-    showSheet(html, { kind: 'player', p, rankIn, grp, m, season: state.season, file: cardFile(p.name, state.season) });
+    showSheet(html, { kind: 'player', p, rankIn, grp, m, season: state.season, file: cardFile(p.name, state.season) }, { p: id, cmp: cmpId, ctx });
   }
   let card = null;   // données de la carte image de la fiche ouverte (voir « carte image »)
-  function showSheet(html, c) {
+  let opener = null;   // d'où la fiche a été ouverte, pour y rendre le focus : { el, sel }
+  let replay = 0;      // fiche rouverte par le bouton retour ou suivant : sa profondeur dans l'historique
+  const BEHIND = ['.top', '#calcbar', 'main', '#trybar'];   // tout ce que la fiche recouvre
+  function showSheet(html, c, nav) {
+    const sh = $('#sheet'), wrap = $('#sheet-wrap');
     card = c || null;
-    $('#sheet').innerHTML = html; $('#sheet').scrollTop = 0;
-    $('#sheet-wrap').classList.add('open'); $('#sheet').focus();
+    if (replay) depth = replay; else if (pushNav({ sheet: nav, depth: depth + 1 })) depth++;
+    sh.innerHTML = html; sh.scrollTop = 0; sh.classList.remove('scrolled');
+    wrap.classList.add('open'); BEHIND.forEach((q) => { $(q).inert = true; });
+    $('[data-close]', sh).focus({ preventScroll: true });
+  }
+  function hideSheet() {
+    const wrap = $('#sheet-wrap'); if (!wrap.classList.contains('open')) return;
+    wrap.classList.remove('open'); BEHIND.forEach((q) => { $(q).inert = false; });
+    if (savedSeason) { state.season = savedSeason; savedSeason = null; load(); }
+    const o = opener; opener = null;
+    const el = o && (o.el.isConnected ? o.el : $(o.sel, $('#view-' + state.view)));
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  /* ------------------------------------------------------------ historique du navigateur
+     Une entrée par vue et par fiche : le geste retour ferme la fiche, ou revient à la fiche ou à la vue précédente. depth :
+     nombre de fiches empilées depuis la vue. Sans history.pushState (page intégrée), tout marche, sans retour. */
+  let depth = 0;
+  const navNow = () => ({ rs: 1, view: state.view, mode: state.sc.mode });
+  const histDo = (fn, s) => { try { history[fn](s, ''); return true; } catch (e) { return false; } };
+  function pushNav(extra) {
+    histDo('replaceState', Object.assign({}, history.state, { y: window.scrollY }));
+    return histDo('pushState', Object.assign(navNow(), extra));
+  }
+  function goView(view, mode) {
+    if (view === state.view && (!mode || mode === state.sc.mode)) return;
+    state.view = view; if (mode) state.sc.mode = mode;
+    pushNav(); render(); window.scrollTo(0, 0);
+  }
+  /* quitte la fiche pour une autre vue : l'entrée de la fiche devient celle de la vue, le retour ramène donc d'où l'on vient */
+  function leaveSheetTo(view, mode) {
+    hideSheet(); state.view = view; state.sc.mode = mode;
+    if (depth) { depth = 0; histDo('replaceState', navNow()); }
+  }
+  function closeSheet() {
+    if (!$('#sheet-wrap').classList.contains('open')) return;
+    hideSheet();
+    if (depth) { const n = depth; depth = 0; history.go(-n); }
+  }
+  function onPop(e) {
+    const s = e.state; if (!s || !s.rs) return;
+    const moved = s.view !== state.view || s.mode !== state.sc.mode;
+    if (moved || !s.sheet) { hideSheet(); depth = 0; }
+    if (moved) { state.view = s.view; state.sc.mode = s.mode; render(); window.scrollTo(0, s.y || 0); }
+    if (!s.sheet) return;
+    replay = s.depth;
+    try { if (s.sheet.tm != null) openTeamSheet(s.sheet.tm); else (state.view === 'transfers' ? openLast : openSheet)(s.sheet.p, s.sheet.cmp, s.sheet.ctx); } finally { replay = 0; }
   }
   function tryBtn(p) {
     const t = state.view === 'scout' && state.sc.tid ? team(state.sc.tid) : null;
     if (!t || p.tid === t.tid) return '';
-    return `<button class="cta" data-try="${p.id}" data-close>${state.sc.plan[p.role] === p.id ? 'Retirer de' : 'Essayer dans'} ${h(t.name)}</button>`;
+    return `<button class="cta" data-try="${p.id}">${state.sc.plan[p.role] === p.id ? 'Retirer de' : 'Essayer dans'} ${h(t.name)}</button>`;
   }
   function styleTags(p) {
     if (!p.s) return [];
@@ -1067,13 +1351,9 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
   /* Transferts : les joueurs sont ceux de la dernière saison. Si une saison plus ancienne est choisie, la fiche s'ouvre sur la dernière,
      puis la saison choisie est rétablie à la fermeture. */
   let savedSeason = null;
-  function openLast(id) {
+  function openLast(id, cmpId, ctx) {
     if (state.season !== LAST) { if (!savedSeason) savedSeason = state.season; state.season = LAST; load(); }
-    openSheet(id);
-  }
-  function closeSheet() {
-    $('#sheet-wrap').classList.remove('open');
-    if (savedSeason) { state.season = savedSeason; savedSeason = null; load(); }
+    openSheet(id, cmpId, ctx);
   }
 
   /* ------------------------------------------------------------ scouting */
@@ -1089,24 +1369,55 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     return { P, pts: mean(P.map((p) => p.pts)), fac: FAC.map((_, i) => mean(P.map((p) => p.f[i]).filter((v) => v != null))),
       gold: P.reduce((a, p) => a + (p.s ? p.s[0] : 0), 0), early: mean(P.map((p) => (p.s ? p.s[3] : 0))), risk: mean(P.map((p) => (p.s ? p.s[5] : 0))), vision: mean(P.map((p) => (p.s ? p.s[7] : 0))) };
   }
-  let lgCache = {};
   function leagueRef(lg) {
     if (lgCache[lg]) return lgCache[lg];
     const T = S.teams.filter((t) => t.league === lg).map((t) => ({ t, q: squad(lineupOf(t)) })).filter((x) => x.q);
     return (lgCache[lg] = { T, pts: mean(T.map((x) => x.q.pts)), fac: FAC.map((_, i) => median(T.map((x) => x.q.fac[i]).filter((v) => v != null))) });
   }
   const ord = (n) => (n === 1 ? '1<sup>er</sup>' : n + '<sup>e</sup>');
-  function renderCompare(t) {
-    const el = $('#compare'); if (!t) { el.hidden = true; el.innerHTML = ''; return; }
-    const plan = state.sc.plan, changes = ROLES.filter((r) => plan[r] && plan[r] !== t.roster[r]);
+  /* effectif actuel (A) et effectif simulé (B), avec niveau, chances de victoire et rang : lus par la comparaison et par la barre d'essai */
+  function simOf(t) {
+    const plan = state.sc.plan, changes = Object.keys(plan).filter((r) => plan[r] && plan[r] !== t.roster[r]);   // dans l'ordre des essais
     const A = squad(lineupOf(t)), B = changes.length ? squad(lineupOf(t, plan)) : null, ref = leagueRef(t.league);
-    if (!A) { el.hidden = true; return; }
-    el.hidden = false;
+    if (!A) return null;
     const win = (q) => 1 / (1 + Math.exp(-(q.pts - ref.pts) / 200));
     const rank = (q) => ref.T.filter((x) => x.t.tid !== t.tid && x.q.pts > q.pts).length + 1;
+    return { changes, A, B, ref, win, rank, nA: toNote(A.pts), nB: B ? toNote(B.pts) : null };
+  }
+  const dl = (d, unit) => (d == null ? '' : `<em class="${d > 0.05 ? 'up' : d < -0.05 ? 'down' : 'flat'}">${d > 0 ? '+' : ''}${fmt(d, 1)}${unit}</em>`);
+  /* barre du bas : le résultat de l'essai, sans quitter la liste des candidats */
+  function renderTryBar() {
+    const sc = state.sc, bar = $('#trybar'), t = state.view === 'scout' && sc.mode === 'team' && sc.tid ? team(sc.tid) : null;
+    const m = t && simOf(t), on = !!(m && m.B);
+    bar.hidden = !on; document.body.classList.toggle('trying', on);
+    if (!on) { bar.innerHTML = ''; return; }
+    const { A, B, win, rank, nA, nB, changes } = m, last = changes[changes.length - 1], p = byId.get(sc.plan[last]);
+    const v = levelNote(p), rA = rank(A), rB = rank(B);
+    bar.innerHTML = `<div class="tb-in"><p class="tb-who"><b>${h(p.name)}</b> essayé au poste de ${last}${changes.length > 1 ? `, ${changes.length} postes changés` : ''}${v ? `<small>Calcul avec sa note de saison (${nInt(p.note)}), pas sa note de ${TIER_IN[+sc.tier]} (${nInt(v[0])}).</small>` : `<small>${h(t.name)}</small>`}</p>
+      <dl><div><dt>Niveau</dt><dd><b class="num">${fmt(nB, 1)}</b> ${dl(nB - nA, '')}</dd></div>
+      <div><dt>Victoire</dt><dd><b class="num">${fmt(win(B) * 100)} %</b> ${dl((win(B) - win(A)) * 100, ' pts')}</dd></div>
+      <div><dt>Rang estimé</dt><dd><b class="num">${ord(rB)}</b> <em class="${rB < rA ? 'up' : rB > rA ? 'down' : 'flat'}">${rB === rA ? 'inchangé' : 'était ' + ord(rA)}</em></dd></div></dl>
+      <p class="acts"><button class="cta" data-tocmp>Voir la comparaison</button><button class="cta ghost" data-untry="${last}" aria-label="Annuler l'essai de ${h(p.name)}">Annuler${changes.length > 1 ? ' le dernier' : ''}</button></p></div>`;
+  }
+  /* niveau de ligue choisi dans la liste : note de ce niveau pour un joueur de passage, si elle ne s'affiche pas comme sa note de saison (celle de l'essai) */
+  function levelNote(p) {
+    const sc = state.sc, v = sc.tier !== '' && !sc.league && p.tier !== +sc.tier && p.tr && p.tr[sc.tier];
+    return v && nInt(v[0]) !== nInt(p.note) ? v : null;
+  }
+  /* refait la liste sans que le candidat bouge à l'écran, même si la comparaison change de hauteur au-dessus */
+  function keepPlace(id, fn) {
+    const q = () => $(`#scout-rows [data-p="${id}"]`), a = q(), y = a && a.getBoundingClientRect().top;
+    fn();
+    const b = q(); if (a && b) window.scrollBy(0, b.getBoundingClientRect().top - y);
+    const f = b && $('.try', b); if (f) f.focus({ preventScroll: true });
+  }
+  function renderCompare(t) {
+    const el = $('#compare'); if (!t) { el.hidden = true; el.innerHTML = ''; return; }
+    const m = simOf(t), plan = state.sc.plan;
+    if (!m) { el.hidden = true; return; }
+    el.hidden = false;
+    const { A, B, ref, win, rank, nA, nB } = m, changes = ROLES.filter((r) => m.changes.includes(r));
     const arrow = (a, b, f) => (b == null ? `<b class="num">${f(a)}</b>` : `<span class="was">${f(a)}</span><b class="num">${f(b)}</b>`);
-    const dl = (d, unit) => (d == null ? '' : `<em class="${d > 0.05 ? 'up' : d < -0.05 ? 'down' : 'flat'}">${d > 0 ? '+' : ''}${fmt(d, 1)}${unit}</em>`);
-    const nA = toNote(A.pts), nB = B ? toNote(B.pts) : null;
     let html = `<div class="cmp-kpis">
       <div><small>Niveau de l'effectif</small><p>${arrow(nA, nB, (v) => fmt(v, 1))} ${dl(B ? nB - nA : null, '')}</p></div>
       <div><small>Victoire contre une équipe moyenne de ${h(lgName(t.league))}</small><p>${arrow(win(A), B ? win(B) : null, (v) => fmt(v * 100) + ' %')} ${dl(B ? (win(B) - win(A)) * 100 : null, ' pts')}</p></div>
@@ -1163,7 +1474,8 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     const res = Math.exp(-Math.pow(c.s[0] + needs.gold, 2) / (2 * 1.6 * 1.6)); // équilibre des ressources (or)
     return 100 * (0.5 * res + 0.5 / (1 + Math.exp(-gain / 1.8)));
   }
-  function renderScout() {
+  function renderScout() { drawScout(); renderTryBar(); }
+  function drawScout() {
     const sc = state.sc; const t = sc.tid ? team(sc.tid) : null;
     $('#scout-mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.scmode === sc.mode));
     $('#scout-team').hidden = sc.mode !== 'team'; $('#scout-cracks').hidden = sc.mode !== 'cracks';
@@ -1176,7 +1488,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       const eff = lineupOf(t, sc.plan);
       lineup.innerHTML = ROLES.map((r) => {
         const p = byId.get(eff[r]), o = byId.get(t.roster[r]), sw = p && eff[r] !== t.roster[r];
-        return `<button data-role="${r}" aria-pressed="${r === sc.role}" class="${sw ? 'swapped' : ''}"><span class="role">${r}${sw ? ', essai' : ''}</span><span class="name">${p ? h(p.name) : 'Poste vacant'}</span><span class="num ${p ? noteCls(p.note) : 't-low'}">${p ? nInt(p.note) : '–'}</span><small>${sw ? (o ? 'à la place de ' + h(o.name) : 'poste vacant jusqu\'ici') : p ? archetype(p) || '' : 'aucun titulaire récent'}</small></button>`;
+        return `<button data-role="${r}" aria-pressed="${r === sc.role}" class="${sw ? 'swapped' : ''}"><span class="role">${r}${sw ? ', essai' : ''}${r === sc.role ? ' <b>Poste ciblé</b>' : ''}</span><span class="name" style="--len:${p ? Math.max(5, p.name.length) : 12}">${p ? h(p.name) : 'Poste vacant'}</span><span class="num ${p ? noteCls(p.note) : 't-low'}">${p ? nInt(p.note) : '–'}</span><small>${sw ? (o ? 'à la place de ' + h(o.name) : 'poste vacant jusqu\'ici') : p ? archetype(p) || '' : 'aucun titulaire récent'}</small></button>`;
       }).join('');
       lineup.hidden = false;
       inc = byId.get(t.roster[sc.role]) || null; needs = teamNeeds(eff, sc.role);
@@ -1190,9 +1502,11 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       const res = needs.gold >= 1 ? 'Les quatre autres joueurs consomment beaucoup d\'or : un profil peu gourmand s\'intègre mieux.' : needs.gold <= -1 ? 'Les quatre autres joueurs consomment peu d\'or : il y a de la place pour un carry.' : 'Les ressources sont réparties de façon classique entre les quatre autres joueurs.';
       txt = `<b>${h(t.name)}</b> (${h(lgName(t.league))}, niveau ${nInt(t.lvl)}${t.se ? ' ± ' + fmt(t.se, 1) : ''}) cherche un <b>${sc.role}</b>${inc ? `, à la place de ${h(inc.name)} (${nInt(inc.note)}, ${(archetype(inc) || '').toLowerCase()})` : ''}. ` +
         (weakest.length ? `Le reste de l'équipe est en retrait sur : <b>${weakest.join('</b> et <b>')}</b>. ` : 'Le reste de l\'équipe n\'a pas de facette nettement en retrait. ') + res;
-    } else if (inc) txt = `Joueurs au poste de <b>${sc.role}</b> comparés à <b>${h(inc.name)}</b> (${nInt(inc.note)}, ${(archetype(inc) || '').toLowerCase()}).`;
+    } else if (inc) txt = `Joueurs au poste de <b>${sc.role}</b>, comparés à <b>${h(inc.name)}</b> (${nInt(inc.note)}, ${(archetype(inc) || '').toLowerCase()}).`;
     else txt = `Choisissez une équipe pour chercher un renfort adapté à son effectif, ou parcourez directement les meilleurs <b>${ROLE_PL[sc.role]}</b>.`;
+    if (sc.ref && inc) txt = `Recherche de profils proches de <b>${h(inc.name)}</b>. ` + txt;
     brief.innerHTML = txt;
+    badge('s-adv', [hasCT() && sc.contract, t && !sc.reach, sc.tier !== '', sc.region, sc.league, sc.maxAge, hasMeta() && sc.res, sc.minNote, sc.minG !== 20]);
     // candidats
     // niveau de ligue choisi : un joueur qui y a joué sans que ce soit son niveau principal est proposé avec sa note sur ces seules parties
     const stint = (p) => { if (sc.tier === '' || sc.league || p.tier === +sc.tier) return p; const v = p.tr && p.tr[sc.tier]; return v ? Object.assign({}, p, { note: v[0], note0: v._rs ?? v[0], n: v[1], team: v[2], league: v[3], region: D.region[v[3]] || p.region, tier: +sc.tier, _tr: true }) : p; };   // note0 : la même note de niveau en Rift Scout, pour le profil par facette
@@ -1211,15 +1525,16 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     $('#s-age').disabled = !hasAge(); $('#s-res').disabled = !hasMeta(); $('#s-age').value = sc.maxAge || ''; $('#s-res').value = hasMeta() ? sc.res : '';
     $('#s-sort').value = sc.sort; $('#s-reach').checked = sc.reach; $('#s-reach').disabled = !t;
     $('#scout-count').textContent = `${fmt(C.length)} candidat${C.length > 1 ? 's' : ''}`;
-    if (!C.length) { rows.innerHTML = '<p class="none">Aucun candidat avec ces critères. Baissez la note minimale ou élargissez les ligues.</p>'; return; }
+    if (!C.length) { rows.innerHTML = '<div class="none"><p>Aucun candidat avec ces critères. Baissez la note minimale ou élargissez les ligues.</p><p class="acts"><button class="cta" data-screset>Réinitialiser les critères</button></p></div>'; return; }
     rows.innerHTML = C.slice(0, sc.shown).map((x, i) => {
       const p = x.p, ins = insights(p).plus.slice(0, 2).map((s) => s.replace(/<b>(.*?)<\/b>.*/, '$1'));
-      const dl = x.delta == null ? '' : `<span class="trend ${x.delta >= 1 ? 'up' : x.delta <= -1 ? 'down' : 'flat'}">${x.delta > 0 ? '+' : ''}${fmt(x.delta, 1)}</span>`;
+      const gapHtml = x.delta == null ? '' : `<span class="trend ${x.delta >= 1 ? 'up' : x.delta <= -1 ? 'down' : 'flat'}">${x.delta > 0 ? '+' : ''}${fmt(x.delta, 1)}</span>`;
       const meter = (v) => v == null ? '<span class="meter"><span></span><b>–</b></span>' : `<span class="meter"><span class="bar"><i style="width:${v}%"></i></span><b>${fmt(v)}</b></span>`;
-      const tried = t && sc.plan[sc.role] === p.id;
+      const tried = t && sc.plan[sc.role] === p.id, own = byId.get(p.id), arch = archetype(p) || '';
+      const why = [x.sim != null ? `Style ${fmt(x.sim)} %` : '', x.comp != null ? `Apport ${fmt(x.comp)}` : ''].filter(Boolean).join(' · ') || arch;   // écrans étroits : pourquoi ce candidat est là
       return `<div class="row" role="button" tabindex="0" data-p="${p.id}" data-cmp="${inc ? inc.id : ''}"><span class="rank">${i + 1}</span><span class="num note ${noteCls(p.note)}">${nInt(p.note)}</span>
-        <span class="who"><b>${h(p.name)}</b><small>${h(p.team)}, ${h(lgName(p.league))}${p._tr ? `<span class="moved">, noté sur ses seules parties de ${TIER_IN[p.tier]}</span>` : ''}${ageTxt(p)} ${cShort(p)}</small></span><span class="pos r">${dl}</span>
-        <span class="m-sim">${meter(x.sim)}</span><span class="m-sim">${meter(x.comp)}</span><span class="pos games"><small>${archetype(p) || ''}${ins.length ? '<br>' + ins.join(', ') : ''}</small></span>
+        <span class="who"><b>${h(p.name)}</b><small>${h(p.team)}, ${h(lgName(p.league))}${p._tr ? `<span class="moved">, noté sur ses seules parties de ${TIER_IN[p.tier]}</span>` : ''}${ageTxt(p)} ${cShort(p)}</small><small class="m-just">${why}</small><small class="m-prof">${[arch].concat(ins).filter(Boolean).join(', ')}</small>${t && p._tr && nInt(own.note) !== nInt(p.note) ? `<small class="gapnote">Essai calculé avec sa note de saison : ${nInt(own.note)}</small>` : ''}</span><span class="pos r">${gapHtml}</span>
+        <span class="m-sim">${meter(x.sim)}</span><span class="m-sim">${meter(x.comp)}</span><span class="pos prof"><small>${archetype(p) || ''}${ins.length ? '<br>' + ins.join(', ') : ''}</small></span>
         ${t ? `<button class="try" data-try="${p.id}" aria-pressed="${tried}">${tried ? 'Retirer' : 'Essayer'}</button>` : '<span></span>'}</div>`;
     }).join('') + (C.length > sc.shown ? '<button class="more" id="scout-more">Afficher 60 candidats de plus</button>' : '');
   }
@@ -1262,6 +1577,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     $('#c-contract').disabled = !hasCT(); $('#c-contract').value = hasCT() ? c.contract : '';
     const regions = [...new Set(S.players.filter((p) => p.tier > 0).map((p) => p.region))].sort();
     $('#c-region').innerHTML = '<option value="">Toutes</option>' + regions.map((r) => `<option${r === c.region ? ' selected' : ''}>${h(r)}</option>`).join('');
+    badge('c-adv', [c.maxAge !== 22, c.minG !== 15, c.region, hasCT() && c.contract, c.deep, c.fresh, c.noAge, c.all]);
     if (!hasAge()) { $('#crack-count').textContent = ''; rows.innerHTML = '<p class="none">Les âges ne sont pas disponibles pour cette saison : la recherche de jeunes joueurs ne peut pas se faire.</p>'; return; }
     const L = cracks();
     const hidden = c.noAge ? 0 : cracks({ noAge: true }).filter((x) => !x.p.age).length;
@@ -1272,11 +1588,11 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       const where = h(lgName(x.lgRef || ''));
       const face = (x.tier === 1 ? `Estimé à <b>${nInt(x.est)}</b> en ligue majeure la saison suivante : ` : 'Pas d\'estimation depuis le troisième niveau : ') + (!N ? '' : x.own.a === 0 ? `derrière les ${N} titulaires de ${where}` : x.own.a === N ? `devant les ${N} titulaires de ${where}` : `devant ${x.own.a} des ${N} titulaires de ${where}`) +
         (x.all.N ? `${N ? ', et ' : ''}${x.all.a} des ${x.all.N} de toutes les ligues majeures` : '');
-      const tag = x.verdict === 2 ? '<span class="tag gold">Niveau titulaire</span>' : x.verdict === 1 ? '<span class="tag">Mérite un essai</span>' : '<span class="tag mute">À suivre</span>';
+      const tag = x.verdict === 2 ? '<span class="tag strong">Niveau titulaire</span>' : x.verdict === 1 ? '<span class="tag">Mérite un essai</span>' : '<span class="tag mute">À suivre</span>';
       return `<button class="row" data-p="${p.id}"><span class="rank">${i + 1}</span><span class="num note ${noteCls(x.note)}">${nInt(x.note)}</span>
-        <span class="who"><b>${h(p.name)}</b><small>${h(x.team)}, ${h(lgName(x.lg))}, ${p.age ? p.age + ' ans' : 'âge inconnu'} ${cShort(p)}${x.maj ? `<span class="moved"><br>Déjà ${x.maj[1]} parties en ${h(lgName(x.maj[3]))}, note ${nInt(x.maj[0])}</span>` : ''}</small></span>
+        <span class="who"><b>${h(p.name)}</b><small>${h(x.team)}, ${h(lgName(x.lg))}, ${p.age ? p.age + ' ans' : 'âge inconnu'} ${cShort(p)}${x.maj ? `<span class="moved"><br>Déjà ${x.maj[1]} parties en ${h(lgName(x.maj[3]))}, note ${nInt(x.maj[0])}</span>` : ''}</small><small class="m-meta">${p.role} · ${x.n} parties</small><small class="m-prof">${[archetype(p)].concat(ins).filter(Boolean).join(', ')}</small></span>
         <span class="pos">${p.role}</span><span class="face">${tag}<small>${face}</small></span>
-        <span class="pos games"><small>${archetype(p) || ''}${ins.length ? '<br>' + ins.join(', ') : ''}</small></span><span class="r games">${x.n}</span></button>`;
+        <span class="pos prof"><small>${archetype(p) || ''}${ins.length ? '<br>' + ins.join(', ') : ''}</small></span><span class="r games">${x.n}</span></button>`;
     }).join('') + (L.length > c.shown ? '<button class="more" id="crack-more">Afficher 60 joueurs de plus</button>' : '');
   }
 
@@ -1300,10 +1616,13 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     const L = Lall.filter((t) => t.end !== false && lvOf(t) != null).sort((a, b) => lvOf(b) - lvOf(a));   // présentes au dernier segment de leur ligue
     const gone = Lall.filter((t) => t.end === false).length, few = Lall.filter((t) => t.end !== false && lvOf(t) == null).length;
     const inLg = {}; for (const t of S.teams) if (t.end !== false && lvOf(t) != null) (inLg[t.league] = inLg[t.league] || []).push(lvOf(t));
-    $('#p-sub').textContent = endB
-      ? `Niveau réestimé sur les parties jouées depuis le début du dernier split de chaque ligue (playoffs, qualifications et tournois qui ont suivi compris), le niveau de saison ne servant que de point de départ. C'est l'état des équipes en fin d'année, sur moins de parties : plus réactif, plus incertain, et il ne prédit pas mieux la suite que le niveau de saison. Ne dépend pas du choix Rift Scout, Mixte ou Unifiée.`
-      : `Le niveau d'une équipe vient du modèle de victoire de la saison ${state.season}, le même que le « niveau de l'équipe » de la fiche d'un joueur. Il est commun à toutes les ligues et ne dépend pas du choix Rift Scout, Mixte ou Unifiée.`;
-    $('#p-count').textContent = `${fmt(L.length)} équipe${L.length > 1 ? 's' : ''}, saison ${state.season}${gone ? `. ${fmt(gone)} autre${gone > 1 ? 's' : ''} absente${gone > 1 ? 's' : ''} du dernier segment de sa ligue (invitée ou partie en cours d'année), non classée${gone > 1 ? 's' : ''}` : ''}${few ? `. ${fmt(few)} avec moins de 8 parties en fin de saison, non classée${few > 1 ? 's' : ''}` : ''}. « Situé par sa ligue » : aucun match contre une équipe d'une autre ligue cette saison, son niveau face au reste du monde passe par celui de sa ligue.`;
+    $('#p-sub').textContent = endB ? 'Les équipes telles qu\'elles ont fini l\'année : plus réactif que la saison entière, mais plus incertain.'
+      : `Toutes les équipes de la saison ${state.season} sur une même échelle, quelle que soit leur ligue.`;
+    $('#p-how').textContent = (endB
+      ? 'Niveau réestimé sur les parties jouées depuis le début du dernier split de chaque ligue (playoffs, qualifications et tournois qui ont suivi compris), le niveau de saison ne servant que de point de départ. Il porte sur moins de parties et ne prédit pas mieux la suite que le niveau de saison.'
+      : 'Le niveau d\'une équipe vient du modèle de victoire de la saison, le même que le « niveau de l\'équipe » de la fiche d\'un joueur.') +
+      ' Il ne dépend pas du choix Rift Scout, Mixte ou Unifiée. « Situé par sa ligue » : aucun match contre une équipe d\'une autre ligue cette saison, son niveau face au reste du monde passe par celui de sa ligue.';
+    $('#p-count').textContent = `${fmt(L.length)} équipe${L.length > 1 ? 's' : ''}, saison ${state.season}${gone ? `. ${fmt(gone)} autre${gone > 1 ? 's' : ''} absente${gone > 1 ? 's' : ''} du dernier segment de sa ligue (invitée ou partie en cours d'année), non classée${gone > 1 ? 's' : ''}` : ''}${few ? `. ${fmt(few)} avec moins de 8 parties en fin de saison, non classée${few > 1 ? 's' : ''}` : ''}.`;
     const el = $('#p-rows');
     if (!L.length) { el.innerHTML = '<p class="none">Aucune équipe ne correspond à ces filtres.</p>'; return; }
     const late = Date.parse(S.to) - 180 * 864e5;
@@ -1380,11 +1699,12 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     warn.textContent = state.season === LAST ? '' : `Cet onglet porte toujours sur la dernière saison (${LAST}), quelle que soit la saison choisie en haut de la page : ${LAST} pour l'effectif actuel, ${N.season} pour l'effectif annoncé.`;
     const { LP, X, def } = transferModel(lg);
     $('#t-sub').textContent = `Effectif actuel et effectif annoncé pour la saison ${N.season}, ${lgName(lg)}. Le niveau d'un effectif est la moyenne des valeurs de ses cinq joueurs.`;
-    $('#t-count').innerHTML = `${X.length} équipes. Le chiffre à côté de chaque joueur est sa valeur attendue en ligue majeure la saison suivante, celle qui entre dans la moyenne : une estimation, juste à ± ${TV_ERR} points près deux fois sur trois. Sa note de saison est indiquée à côté (un joueur qui monte d'un niveau inférieur n'en garde qu'un peu plus de la moitié de l'écart à la moyenne), puis celle de la saison d'avant. ${tlines() && tlines().prev ? `Elle compte pour un joueur déjà en ligue majeure qui y jouait aussi la saison d'avant (15 parties ou plus) : sa valeur bouge de ${fmt(tlines().prev * 100, 0)} % de l'écart entre les deux saisons. Une saison d'avant jouée en ligue inférieure ne compte pas.` : 'Avec la note unifiée, elle ne compte pas : elle ne rend pas l\'estimation plus juste.'} Joueur sans note ou poste pas encore annoncé : ${fmt(def, 1)}, le 25<sup>e</sup> centile des titulaires actuels de ${h(lgName(lg))}.`;
+    $('#t-count').textContent = `${X.length} équipes`;
+    $('#t-how').innerHTML = `Le chiffre à côté de chaque joueur est sa valeur attendue en ligue majeure la saison suivante, celle qui entre dans la moyenne : une estimation, juste à ± ${TV_ERR} points près deux fois sur trois. Sa note de saison est indiquée à côté (un joueur qui monte d'un niveau inférieur n'en garde qu'un peu plus de la moitié de l'écart à la moyenne), puis celle de la saison d'avant. ${tlines() && tlines().prev ? `Elle compte pour un joueur déjà en ligue majeure qui y jouait aussi la saison d'avant (15 parties ou plus) : sa valeur bouge de ${fmt(tlines().prev * 100, 0)} % de l'écart entre les deux saisons. Une saison d'avant jouée en ligue inférieure ne compte pas.` : 'Avec la note unifiée, elle ne compte pas : elle ne rend pas l\'estimation plus juste.'} Joueur sans note ou poste pas encore annoncé : ${fmt(def, 1)}, le 25<sup>e</sup> centile des titulaires actuels de ${h(lgName(lg))}.`;
     $('#t-rank').innerHTML = X.map((x) => {
       const t = x.t, mv = x.rc == null ? '<span class="flat">nouvelle dans la ligue</span>' : `<span class="${x.re < x.rc ? 'up' : x.re > x.rc ? 'down' : 'flat'}">${ord(x.rc)} → ${ord(x.re)}</span>`;
       return `<div class="trow"><span class="rank">${x.re}</span><span class="who"><b><button class="pl2 tm" data-tm="${N.teams.indexOf(t)}">${h(t.name)}</button></b></span>
-        <span class="num note ${noteCls(x.exp)}">${fmt(x.exp, 1)}</span><span class="trend r ${x.d == null ? 'flat' : dCls(x.d)}">${x.d == null ? '–' : sgn(x.d)}</span>
+        <span class="cell"><span class="num note ${noteCls(x.exp)}">${fmt(x.exp, 1)}</span><small class="m-lbl">Prévision</small></span><span class="cell r"><span class="trend ${x.d == null ? 'flat' : dCls(x.d)}">${x.d == null ? '–' : sgn(x.d)}</span><small class="m-lbl">Écart</small></span>
         <span class="mv">${mv}</span><span class="st">${x.state}${t.nxt ? '' : '<small>effectif actuel conservé</small>'}</span></div>`;
     }).join('');
     const PY = String(+LAST - 1), PP = D.seasons[PY] ? new Map(D.seasons[PY].players.map((p) => [p.id, p])) : null;
@@ -1462,8 +1782,8 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     const [pl, pc] = gc != null ? places(gc, ge) : [null, 'flat'];
     const stateTxt = !t.tid ? 'nouvelle dans la ligue' : 'effectif ' + x.state;
     const mention = `Une partie, côté neutre, force des effectifs seulement : ni forme, ni entente, ni draft. Adversaires avec leur effectif ${N.season} annoncé (actuel s'il ne l'est pas). Rangs par poste parmi les titulaires actuels de la ligue.`;
-    showSheet(`<header class="tm-head"><div><h2 id="sheet-name">${h(t.name)}</h2>
-      <p class="meta">${h(LG)} (${h(t.region)}), ${stateTxt}<br>Effectif ${N.season} : ${ROLES.map((r) => h(t.nxt ? pseudo(t.nxt[r]) : '?')).join(' · ')}</p></div><div class="hbtns"><button class="close" data-card>Télécharger l'image</button><button class="close" data-close>Fermer</button></div></header>
+    showSheet(`${sheetBar(t.name)}<header class="tm-head"><div><h2 id="sheet-name">${h(t.name)}</h2>
+      <p class="meta">${h(LG)} (${h(t.region)}), ${stateTxt}<br>Effectif ${N.season} : ${ROLES.map((r) => h(t.nxt ? pseudo(t.nxt[r]) : '?')).join(' · ')}</p></div></header>
       <section><div class="split tk">
         <div>${pair(`Rang en ${h(LG)} ${LAST}`, x.rc != null ? ord(x.rc) : '–', `Rang attendu en ${N.season}`, ord(x.re))}${mv(x.rc, x.re)}</div>
         <div>${pair('Niveau actuel', x.cur != null ? fmt(x.cur, 1) : '–', 'Niveau attendu', fmt(x.exp, 1), noteCls(x.exp))}${x.d != null ? `<p class="tk-d ${dCls(x.d)}">${sgn(x.d)} point${Math.abs(x.d) >= 1.95 ? 's' : ''}</p>` : '<p class="tk-d flat">–</p>'}</div></div></section>
@@ -1477,7 +1797,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
         <div class="win win-h"><span class="pc">Contre</span><span class="wv">Effectif ${LAST}</span><span class="wv">Effectif ${N.season}</span><span class="wv">Écart</span></div>${chances}
         <p class="legend">Contre les trois meilleures autres équipes de ${h(LG)} en niveau attendu ${N.season}${x.re <= 3 ? ' (l\'équipe est dans le top 3 : la quatrième équipe complète la liste)' : ''}. « Effectif ${LAST} » : niveau actuel de l'équipe contre le niveau attendu de l'adversaire ; « effectif ${N.season} » : niveau attendu contre niveau attendu.</p></section>
       <section><p class="legend" style="margin-top:0">${mention} Effectifs annoncés : ${h(N.source)}.</p></section>`,
-      { kind: 'team', t, x, N, LG, LAST, stateTxt, cardRows, def: m.def, wins, gc, ge, nMaj: maj.length, inMaj, mention, pseudo, file: cardFile(t.name, N.season) });
+      { kind: 'team', t, x, N, LG, LAST, stateTxt, cardRows, def: m.def, wins, gc, ge, nMaj: maj.length, inMaj, mention, pseudo, file: cardFile(t.name, N.season) }, { tm: i });
   }
 
   /* ------------------------------------------------------------ carte image (bouton « Télécharger l'image » des fiches)
@@ -1734,6 +2054,9 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
 
   /* ------------------------------------------------------------ méthode */
   function renderMethod() {
+    if (!$('#toc').firstChild) {   // sommaire tiré des titres de la page
+      $('#toc').innerHTML = '<b>Sommaire</b><ul>' + [...document.querySelectorAll('.prose h2')].map((x, i) => { x.id = 'methode-' + (i + 1); x.tabIndex = -1; return `<li><a href="#${x.id}">${x.innerHTML}</a></li>`; }).join('') + '</ul>';
+    }
     const w = D.weights;
     $('#wtable').innerHTML = '<tr><th>Facette</th>' + ROLES.map((r) => `<th>${r}</th>`).join('') + '</tr>' +
       FAC.map((f) => `<tr><td>${FLABEL[f]}${f === 'lane' ? ' (jungle : avance à 15 min)' : ''}</td>${ROLES.map((r) => `<td>${w[r][f] ? fmt(w[r][f] * 100) + ' %' : '–'}</td>`).join('')}</tr>`).join('');
@@ -1750,26 +2073,68 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== 'view-' + state.view));
     document.querySelectorAll('#season button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.season === state.season));
     if (state.view === 'rank') renderRank(); else if (state.view === 'scout') renderScout(); else if (state.view === 'power') renderPower(); else if (state.view === 'transfers') renderTransfers(); else renderMethod();
+    if (state.view !== 'scout') renderTryBar();
+    const tabs = $('.tabs'), on = $('[aria-selected=true]', tabs);   // onglets défilants au téléphone : l'onglet actif reste visible
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+  }
+  /* Petits écrans : le choix du calcul sort du bandeau fixe, et les filtres du classement passent en tête de page. Les blocs sont
+     déplacés dans le document, pas seulement à l'écran : l'ordre de tabulation suit. */
+  const PHONE = window.matchMedia('(max-width:720px)'), NARROW = window.matchMedia('(max-width:980px)');
+  function place() {
+    if (PHONE.matches) $('#calcbar').append($('#calc')); else $('.top').insertBefore($('#calc'), $('#season'));
+    (NARROW.matches ? $('#view-rank') : $('#view-rank .work')).prepend($('#rank-filters'));
+  }
+  const smooth = () => (window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
+  function closeHints(but) { document.querySelectorAll('[data-hint][aria-expanded=true]').forEach((x) => { if (x !== but) { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.hidden = true; } }); }
+  function openFrom(el) {   // ouvre la fiche de l'élément cliqué
+    const id = el.dataset.p, listed = el.closest('#rows,#five,#scout-rows,#crack-rows');
+    if (!el.closest('#sheet')) opener = { el, sel: `[data-p="${id}"]` };
+    (state.view === 'transfers' ? openLast : openSheet)(id, el.dataset.cmp, listed ? ctxOf(id) : null);
+  }
+  function tryPlayer(b) {
+    const id = b.dataset.try, p = byId.get(id), pl = state.sc.plan, had = pl[p.role] === id, cracksTab = state.sc.mode === 'cracks';
+    delete pl[p.role]; if (!had) pl[p.role] = id;   // retiré puis remis : le dernier essai est toujours le dernier de la liste
+    state.sc.role = p.role;
+    if (cracksTab) { leaveSheetTo('scout', 'team'); render(); $('#lineup').scrollIntoView(); return; }
+    closeSheet(); keepPlace(id, renderScout);
   }
   function init() {
     $('#season').innerHTML = Object.keys(D.seasons).sort().map((y) => `<button data-season="${y}">${y}</button>`).join('');
     try { const c = localStorage.getItem('rs-calc'); if (c === 'mix' || c === 'rift' || c === 'uni') state.calc = c; } catch (e) { /* stockage indisponible */ }
     applyCalc();
     load(); fillSelects();
+    place(); PHONE.addEventListener('change', place); NARROW.addEventListener('change', place);
+    // hauteur du bandeau (une ou deux lignes selon la largeur) : tout ce qui se fixe dessous s'y cale
+    const top = $('.top'), setTop = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+    setTop(); new ResizeObserver(setTop).observe(top);
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* sans historique */ }
+    histDo('replaceState', navNow()); window.addEventListener('popstate', onPop);
+    $('#sheet').addEventListener('scroll', (e) => { e.currentTarget.classList.toggle('scrolled', e.currentTarget.scrollTop > 110); }, { passive: true });
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('button,[data-p]'); if (!b) { if (e.target.classList.contains('scrim')) closeSheet(); return; }
-      if (b.dataset.try) { const p = byId.get(b.dataset.try), pl = state.sc.plan; if (pl[p.role] === p.id) delete pl[p.role]; else pl[p.role] = p.id; state.sc.role = p.role; closeSheet(); renderScout(); return; }
-      if (b.dataset.untry) { if (b.dataset.untry === 'all') state.sc.plan = {}; else delete state.sc.plan[b.dataset.untry]; renderScout(); return; }
-      if (b.dataset.view) { state.view = b.dataset.view; render(); window.scrollTo(0, 0); }
+      const a = e.target.closest('.toc a'); if (a) { e.preventDefault(); const x = $(a.getAttribute('href')); x.scrollIntoView({ behavior: smooth() }); x.focus({ preventScroll: true }); return; }
+      const b = e.target.closest('button,[data-p]'); if (!e.target.closest('.hint')) closeHints();
+      if (!b) { if (e.target.classList.contains('scrim')) closeSheet(); return; }
+      if (b.dataset.hint !== undefined) { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); b.nextElementSibling.hidden = !open; return; }
+      if (b.dataset.ftoggle !== undefined) { const open = b.closest('.filters').classList.toggle('open'); b.setAttribute('aria-expanded', open); return; }
+      if (b.dataset.try) { tryPlayer(b); return; }
+      if (b.dataset.untry) {
+        const pl = state.sc.plan, id = pl[b.dataset.untry], go = () => { if (b.dataset.untry === 'all') state.sc.plan = {}; else delete pl[b.dataset.untry]; renderScout(); };
+        if (b.closest('#trybar')) keepPlace(id, go); else { go(); $('#compare').focus({ preventScroll: true }); }
+        return;
+      }
+      if (b.dataset.tocmp !== undefined) { const x = $('#compare'); x.scrollIntoView({ behavior: smooth() }); x.focus({ preventScroll: true }); return; }
+      if (b.dataset.clearq !== undefined) { state.q = ''; syncFilters(); renderRank(); $('#f-q').focus(); return; }
+      if (b.dataset.screset !== undefined) { Object.assign(state.sc, { contract: '', maxAge: 0, res: '', tier: '', region: '', league: '', minNote: 0, minG: 20, reach: true, shown: 60 }); ['tier', 'region', 'league'].forEach((k) => { $('#s-' + k).value = ''; }); $('#s-note').value = 0; $('#s-min').value = 20; renderScout(); return; }
+      if (b.dataset.view) goView(b.dataset.view);
       else if (b.dataset.calc) { state.calc = b.dataset.calc; try { localStorage.setItem('rs-calc', state.calc); } catch (e) { /* stockage indisponible */ } applyCalc(); load(); render(); }
       else if (b.dataset.season) { state.season = b.dataset.season; lgCache = {}; state.sc.plan = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; load(); fillSelects(); render(); }
-      else if (b.dataset.scout) { if (savedSeason) { savedSeason = null; lgCache = {}; fillSelects(); } const p = byId.get(b.dataset.scout); closeSheet(); state.view = 'scout'; state.sc.plan = {}; state.sc.role = p.role; state.sc.ref = p.id; const t = S.teams.find((x) => x.roster[p.role] === p.id); state.sc.tid = t ? t.tid : null; if (!t) $('#team-input').value = ''; render(); window.scrollTo(0, 0); }
+      else if (b.dataset.scout) { if (savedSeason) { savedSeason = null; lgCache = {}; fillSelects(); } const p = byId.get(b.dataset.scout); leaveSheetTo('scout', 'team'); state.sc.plan = {}; state.sc.role = p.role; state.sc.ref = p.id; const t = S.teams.find((x) => x.roster[p.role] === p.id); state.sc.tid = t ? t.tid : null; if (!t) $('#team-input').value = ''; render(); (t ? $('#lineup') : $('#brief')).scrollIntoView(); }
       else if (b.dataset.card !== undefined) downloadCard(b);
-      else if (b.dataset.tm !== undefined) openTeamSheet(+b.dataset.tm);
-      else if (b.dataset.p) { if (state.view === 'transfers') openLast(b.dataset.p); else openSheet(b.dataset.p, b.dataset.cmp); }
+      else if (b.dataset.tm !== undefined) { opener = { el: b, sel: `[data-tm="${b.dataset.tm}"]` }; openTeamSheet(+b.dataset.tm); }
+      else if (b.dataset.p) openFrom(b);
       else if (b.hasAttribute('data-close')) closeSheet();
       else if (b.dataset.tid) { $('#suggest').hidden = true; setTeam(b.dataset.tid); }
-      else if (b.dataset.scmode) { state.sc.mode = b.dataset.scmode; renderScout(); }
+      else if (b.dataset.scmode) goView('scout', b.dataset.scmode);
       else if (b.id === 'crack-more') { state.sc.cr.shown += 60; renderScout(); }
       else if (b.closest('#c-roles')) { state.sc.cr.role = b.dataset.role; state.sc.cr.shown = 60; renderScout(); }
       else if (b.dataset.sortby) { state.sortBy = b.dataset.sortby; state.shown = 100; renderRank(); }
@@ -1778,7 +2143,7 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
       else if (b.dataset.pbasis) { state.pw.basis = b.dataset.pbasis; state.pw.shown = 100; renderPower(); }
       else if (b.id === 'more') { state.shown += 100; renderRank(); }
       else if (b.id === 'scout-more') { state.sc.shown += 60; renderScout(); }
-      else if (b.id === 'reset') { Object.assign(state, { role: '', tier: '0', region: '', league: '', event: '', contract: '', basis: 'season', sortBy: 'note', minG: 15, q: '', shown: 100 }); syncFilters(); fillSelects(); renderRank(); }
+      else if (b.id === 'reset' || b.dataset.reset !== undefined) { Object.assign(state, { role: '', tier: '0', region: '', league: '', event: '', contract: '', basis: 'season', sortBy: 'note', minG: 15, q: '', shown: 100 }); syncFilters(); fillSelects(); renderRank(); }
       else if (b.id === 'clear-team') { state.sc.plan = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; renderScout(); }
       else if (b.closest('#f-roles')) { state.role = b.dataset.role; state.shown = 100; syncFilters(); renderRank(); }
       else if (b.closest('#s-roles') || b.closest('#lineup')) { state.sc.role = b.dataset.role; state.sc.ref = null; state.sc.shown = 60; renderScout(); }
@@ -1802,8 +2167,12 @@ button.pl:hover{background:var(--cobalt-soft);color:var(--cobalt)}
     [['#c-deep', 'deep'], ['#c-fresh', 'fresh'], ['#c-all', 'all'], ['#c-noage', 'noAge']].forEach(([id, k]) => $(id).addEventListener('change', (e) => { cr[k] = e.target.checked; cr.shown = 60; renderScout(); }));
     $('#team-input').addEventListener('input', (e) => suggest(e.target.value));
     $('#team-input').addEventListener('focus', (e) => { e.target.select(); });
-    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('div.row[data-p]')) { e.preventDefault(); openSheet(e.target.dataset.p, e.target.dataset.cmp); }
-      if (e.key === 'Escape') { closeSheet(); $('#suggest').hidden = true; } });
+    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('div.row[data-p]')) { e.preventDefault(); openFrom(e.target); }
+      if (e.key === 'Escape') { closeSheet(); closeHints(); $('#suggest').hidden = true; }
+      if (e.key === 'Tab' && $('#sheet-wrap').classList.contains('open')) {   // la tabulation tourne dans la fiche
+        const F = [...$('#sheet').querySelectorAll('button:not(:disabled),a[href],summary')], i = F.indexOf(document.activeElement);
+        if (e.shiftKey ? i <= 0 : i < 0 || i === F.length - 1) { e.preventDefault(); F[e.shiftKey ? F.length - 1 : 0].focus(); }
+      } });
     syncFilters(); render();
   }
   function syncFilters() {

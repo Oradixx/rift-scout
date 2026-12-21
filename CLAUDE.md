@@ -85,6 +85,9 @@ Les chronologies d'une saison complète se téléchargent avec le workflow « Ch
 - Texte en français, phrases en casse normale, libellés en langage courant. Un bouton dit ce qu'il fait.
 - Direction visuelle : feuille de match sportive. Notes en gros chiffres condensés (Big Shoulders Display), texte en Hanken Grotesk, fond brume, encre marine, cobalt pour l'interactif, or réservé aux notes de 90 et plus.
 - Couleurs uniquement par les variables CSS de `:root` (thèmes clair et sombre définis au même endroit).
+- Doré : `--gold` pour les grandes notes de 90 et plus, `--gold-text` pour les petits textes ; jamais pour un badge. En mixte, `--teal` (hausses) est un vert feuille, distinct de l'accent sapin.
+- Petits écrans : `place()` (`app.js`) déplace le choix du calcul sous le bandeau (720 px et moins) et les filtres du classement en tête de page (980 px et moins). La hauteur du bandeau est dans `--top-h`. Les colonnes des tableaux dépendent de la largeur du tableau (`@container table`), pas de la fenêtre.
+- Historique : une entrée par vue et par fiche (`pushNav()`, `onPop()`). Toute nouvelle vue passe par `goView()`, toute fiche par `showSheet()`.
 - Pas d'étiquettes en majuscules espacées, pas de police à chasse fixe pour les chiffres, pas de cartes décoratives. Une seule animation : l'ouverture de la fiche joueur.
 - Pour tout travail d'interface, utiliser le skill `frontend-design` s'il est disponible.
 - JavaScript sans dépendance ni étape de compilation.

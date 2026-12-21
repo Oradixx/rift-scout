@@ -31,40 +31,45 @@
     <button role="tab" data-view="method">Méthode</button>
   </div>
   <span class="spacer"></span>
-  <div class="seg" id="calc" aria-label="Calcul de la note"><button data-calc="rift" title="Note Rift Scout : niveau de l'équipe et statistiques individuelles">Rift Scout</button><button data-calc="mix" title="Moitié note Rift Scout, moitié note LoL Ratings (régression sur l'écart d'or)">Mixte</button><button data-calc="uni" title="Un seul modèle : les statistiques de chaque joueur donnent un point de départ, les résultats de ses parties le corrigent">Unifiée</button></div>
-  <div class="seg" id="season" aria-label="Saison"></div>
+  <div class="seg" id="calc" role="group" aria-label="Calcul de la note"><button data-calc="rift" title="Note Rift Scout : niveau de l'équipe et statistiques individuelles">Rift Scout</button><button data-calc="mix" title="Moitié note Rift Scout, moitié note LoL Ratings (régression sur l'écart d'or)">Mixte</button><button data-calc="uni" title="Un seul modèle : les statistiques de chaque joueur donnent un point de départ, les résultats de ses parties le corrigent">Unifiée</button></div>
+  <div class="seg" id="season" role="group" aria-label="Saison"></div>
 </div>
+<!-- au téléphone, le choix du calcul vient ici (app.js, place()) : en haut de page, mais il défile avec elle -->
+<div class="calcbar" id="calcbar"><span>Calcul de la note</span></div>
 
 <main class="page">
   <!-- ======================= classement -->
   <div class="view" id="view-rank">
-    <div class="five-head"><h1 id="five-title">Le meilleur cinq</h1><p id="five-sub"></p></div>
+    <div class="five-head" id="five-head"><h1 id="five-title">Le meilleur cinq</h1><p id="five-sub"></p></div>
     <div class="five" id="five"></div>
     <div class="work">
-      <aside class="filters" aria-label="Filtres">
-        <div class="wide"><span class="count" id="count"></span></div>
-        <div class="field wide" id="lg-mode"><span>Noter les joueurs sur</span>
-          <div class="seg seg-wide"><button data-lgmode="season">Toute la saison</button><button data-lgmode="recent" title="Dernier split de ligue de chaque joueur et tout ce qu'il a joué ensuite">Période récente</button><button data-lgmode="only" id="lg-mode-only" hidden>Cette ligue seulement</button></div></div>
-        <div class="field wide" id="sort-by"><span>Trier par</span>
-          <div class="seg seg-wide"><button data-sortby="note">Note</button><button data-sortby="prudent" title="La note moins sa marge due au nombre de parties : un joueur qui a peu joué descend">Note prudente</button></div></div>
-        <div class="field wide"><span>Poste</span>
+      <aside class="filters" id="rank-filters" aria-label="Filtres">
+        <div class="wide f-search"><label for="f-q">Joueur ou équipe</label><input id="f-q" type="search" placeholder="Chovy, G2, Solary…"></div>
+        <div class="wide f-head"><span class="count" id="count" role="status"></span><button class="reset" id="reset">Réinitialiser les filtres</button></div>
+        <div class="field wide f-pos"><span>Poste</span>
           <div class="roles" id="f-roles">
             <button data-role="">Tous</button><button data-role="Top">Top</button><button data-role="Jungle">Jungle</button>
             <button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
           </div></div>
-        <div><label for="f-tier">Niveau de ligue</label>
-          <select id="f-tier"><option value="">Tous</option><option value="0">Ligues majeures</option><option value="1">Deuxième niveau</option><option value="2">Troisième niveau</option></select></div>
-        <div><label for="f-region">Région</label><select id="f-region"></select></div>
-        <div><label for="f-league">Ligue</label><select id="f-league"></select></div>
-        <div><label for="f-event">Événement</label><select id="f-event"></select></div>
-        <div><label for="f-contract">Contrat</label><select id="f-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
-        <div><label for="f-min">Parties jouées, au moins</label><input id="f-min" type="number" min="0" max="200" step="5"></div>
-        <div><label for="f-q">Joueur ou équipe</label><input id="f-q" type="search" placeholder="Chovy, G2, Solary…"></div>
-        <div class="wide"><button class="reset" id="reset">Réinitialiser les filtres</button></div>
+        <div class="field f-sort" id="sort-by"><span>Trier par</span>
+          <div class="seg seg-wide"><button data-sortby="note">Note</button><button data-sortby="prudent" title="La note moins sa marge due au nombre de parties : un joueur qui a peu joué descend">Note prudente</button></div></div>
+        <button class="f-toggle" data-ftoggle aria-expanded="false" aria-controls="f-adv">Filtres</button>
+        <div class="adv" id="f-adv">
+          <div class="field wide" id="lg-mode"><span>Noter les joueurs sur</span>
+            <div class="seg seg-wide"><button data-lgmode="season">Toute la saison</button><button data-lgmode="recent" title="Dernier split de ligue de chaque joueur et tout ce qu'il a joué ensuite">Période récente</button><button data-lgmode="only" id="lg-mode-only" hidden>Cette ligue seulement</button></div></div>
+          <div><label for="f-tier">Niveau de ligue</label>
+            <select id="f-tier"><option value="">Tous</option><option value="0">Ligues majeures</option><option value="1">Deuxième niveau</option><option value="2">Troisième niveau</option></select></div>
+          <div><label for="f-region">Région</label><select id="f-region"></select></div>
+          <div><label for="f-league">Ligue</label><select id="f-league"></select></div>
+          <div><label for="f-event">Événement</label><select id="f-event"></select></div>
+          <div><label for="f-contract">Contrat</label><select id="f-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
+          <div><label for="f-min">Parties jouées, au moins</label><input id="f-min" type="number" min="0" max="200" step="5"></div>
+        </div>
       </aside>
       <div class="table">
         <div class="thead"><span>Rang</span><span>Note</span><span>Joueur</span><span>Poste</span>
-          <span class="strip-head" title="Lane, début de partie, teamfight, dégâts, farm et or, vision, survie, objectifs"><span>Lane</span><span>Déb.</span><span>TF</span><span>Dég.</span><span>Or</span><span>Vis.</span><span>Surv.</span><span>Obj.</span></span>
+          <span class="hint"><button data-hint aria-expanded="false" aria-controls="strip-legend">Profil <i aria-hidden="true">?</i></button>
+            <span class="hint-box" id="strip-legend" role="note" hidden><b>Profil par facette</b> Huit barres, de gauche à droite : lane, début de partie, teamfight, dégâts, farm et or, vision, survie, objectifs. Plus une barre est haute, plus la facette dépasse la note Rift Scout du joueur. Sa couleur donne le niveau de la facette. Les valeurs sont dans la fiche.</span></span>
           <span class="r" id="th-trend">Récent</span><span class="r">Parties</span></div>
         <p class="legend" id="rank-legend" hidden>Trié par note prudente : la note moins sa marge due au nombre de parties. Un joueur qui a peu joué descend ; entre deux joueurs à la marge comparable, l'ordre ne change pas.</p>
         <div id="rows"></div>
@@ -79,19 +84,23 @@
       <div class="scout-head">
         <div>
           <h1>Les cracks des ligues inférieures</h1>
-          <p>Les jeunes joueurs qui n'évoluent pas, ou pas encore durablement, en ligue majeure. Chacun est noté sur ses seules parties du niveau inférieur. Cette note est convertie en note estimée en ligue majeure, puis comparée aux titulaires de la ligue majeure de sa région, au même poste.</p>
+          <p>Les jeunes joueurs des ligues inférieures, comparés aux titulaires de la ligue majeure de leur région, au même poste. C'est une piste pour savoir qui regarder, pas une garantie.</p>
+          <details class="how"><summary>Comment lire ces estimations ?</summary>
+            <p>Chacun est noté sur ses seules parties du niveau inférieur. Cette note est convertie en note estimée en ligue majeure : à note égale, ce que les joueurs réellement montés ont valu la saison suivante, moins un point par prudence (erreur médiane d'environ 3,5 points sur les montées de 2023 à 2026). Les parties déjà jouées en ligue majeure cette saison comptent aussi.</p>
+            <p>« Niveau titulaire » : estimé devant au moins la moitié des titulaires de la ligue majeure de sa région. « Mérite un essai » : devant au moins un quart. Toutes les notes de l'onglet suivent le calcul choisi en haut de page.</p></details>
         </div>
         <div class="pick">
           <div class="field"><span>Poste</span>
-            <div class="roles" id="c-roles" style="grid-template-columns:repeat(6,1fr)">
+            <div class="roles" id="c-roles">
               <button data-role="">Tous</button><button data-role="Top">Top</button><button data-role="Jungle">Jungle</button><button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
             </div></div>
-          <p class="count">La note estimée vient des joueurs réellement montés : à note égale, ce qu'ils ont valu en ligue majeure la saison suivante, moins un point par prudence (erreur médiane d'environ 3,5 points sur les montées de 2023 à 2026). Les parties déjà jouées en ligue majeure cette saison comptent aussi. « Niveau titulaire » : estimé devant au moins la moitié des titulaires de la ligue majeure de sa région. « Mérite un essai » : devant au moins un quart. Toutes les notes de l'onglet suivent le calcul choisi en haut de page. C'est une piste pour savoir qui regarder, pas une garantie.</p>
         </div>
       </div>
       <div class="work">
         <aside class="filters" aria-label="Critères de recherche des jeunes joueurs">
-          <div class="wide"><span class="count" id="crack-count"></span></div>
+          <div class="wide"><span class="count" id="crack-count" role="status"></span></div>
+          <button class="f-toggle wide" data-ftoggle aria-expanded="false" aria-controls="c-adv">Filtres</button>
+          <div class="adv" id="c-adv">
           <div><label for="c-age">Âge maximum</label><select id="c-age"><option>18</option><option>19</option><option>20</option><option>21</option><option selected>22</option><option>23</option></select></div>
           <div><label for="c-min">Parties jouées, au moins</label><input id="c-min" type="number" min="5" max="150" step="5" value="15"></div>
           <div><label for="c-region">Région</label><select id="c-region"></select></div>
@@ -100,9 +109,10 @@
           <label class="check wide"><input type="checkbox" id="c-fresh"> Seulement ceux qui n'ont jamais joué en ligue majeure cette saison</label>
           <label class="check wide"><input type="checkbox" id="c-noage"> Inclure les joueurs dont l'âge n'est pas connu</label>
           <label class="check wide"><input type="checkbox" id="c-all"> Afficher aussi ceux qui sont encore loin du niveau</label>
+          </div>
         </aside>
         <div class="table crack-table">
-          <div class="thead"><span>Rang</span><span title="Note sur ses seules parties du niveau inférieur">Note</span><span>Joueur</span><span>Poste</span><span>Estimation en ligue majeure</span><span>Profil et forces</span><span class="r">Parties</span></div>
+          <div class="thead"><span>Rang</span><span title="Note sur ses seules parties du niveau inférieur">Note</span><span>Joueur</span><span>Poste</span><span>Estimation en ligue majeure</span><span class="prof">Profil et forces</span><span class="r">Parties</span></div>
           <div id="crack-rows"></div>
         </div>
       </div>
@@ -118,20 +128,22 @@
           <input id="team-input" type="search" placeholder="Nom de l'équipe" autocomplete="off" aria-controls="suggest">
           <div class="suggest" id="suggest" hidden></div></div>
         <div class="field"><span>Poste à pourvoir</span>
-          <div class="roles" id="s-roles" style="grid-template-columns:repeat(5,1fr)">
+          <div class="roles five-roles" id="s-roles">
             <button data-role="Top">Top</button><button data-role="Jungle">Jungle</button><button data-role="Mid">Mid</button><button data-role="ADC">ADC</button><button data-role="Support">Support</button>
           </div></div>
         <button class="reset" id="clear-team">Chercher sans équipe</button>
       </div>
     </div>
     <div class="lineup" id="lineup" hidden></div>
-    <section class="cmp" id="compare" hidden aria-label="Comparaison de l'effectif avant et après"></section>
     <p class="brief" id="brief"></p>
+    <section class="cmp" id="compare" hidden tabindex="-1" aria-label="Comparaison de l'effectif avant et après"></section>
     <div class="work" style="margin-top:18px">
       <aside class="filters" aria-label="Critères de recherche">
-        <div class="wide"><span class="count" id="scout-count"></span></div>
+        <div class="wide"><span class="count" id="scout-count" role="status"></span></div>
         <div class="wide"><label for="s-sort">Trier par</label>
           <select id="s-sort"><option value="score">Recommandation (note, apport, style)</option><option value="note">Note</option><option value="comp">Apport à l'équipe</option><option value="sim">Style proche du titulaire</option><option value="end">Fin de contrat la plus proche</option></select></div>
+        <button class="f-toggle wide" data-ftoggle aria-expanded="false" aria-controls="s-adv">Filtres</button>
+        <div class="adv" id="s-adv">
         <div class="wide"><label for="s-contract">Contrat</label><select id="s-contract"><option value="">Tous</option><option value="free">En fin de contrat</option><option value="signed">Sous contrat au-delà</option><option value="none">Non renseigné</option></select></div>
         <label class="check wide"><input type="checkbox" id="s-reach" checked> Seulement les joueurs d'équipes de niveau égal ou inférieur</label>
         <div><label for="s-tier">Niveau de ligue</label>
@@ -143,12 +155,13 @@
         <div><label for="s-note">Note minimale</label><input id="s-note" type="number" min="0" max="99" step="1" value="0"></div>
         <div><label for="s-min">Parties jouées, au moins</label><input id="s-min" type="number" min="0" max="200" step="5" value="20"></div>
         <p class="count wide">Dates de fin de contrat : base publique de Riot. Une fin de contrat ne garantit pas que le joueur soit libre (prolongation possible).</p>
+        </div>
       </aside>
       <div class="table scout-table">
         <div class="thead" id="scout-head"><span>Rang</span><span>Note</span><span>Joueur</span><span class="r" title="Écart de note avec le joueur à remplacer">Écart</span>
-          <span title="Ressemblance du style de jeu avec le joueur à remplacer">Style proche</span>
-          <span title="Forces du candidat là où l'équipe est en retrait, et équilibre des ressources">Apport à l'équipe</span>
-          <span>Profil et forces</span><span></span></div>
+          <span class="m-sim" title="Ressemblance du style de jeu avec le joueur à remplacer">Style proche</span>
+          <span class="m-sim" title="Forces du candidat là où l'équipe est en retrait, et équilibre des ressources">Apport à l'équipe</span>
+          <span class="prof">Profil et forces</span><span></span></div>
         <div id="scout-rows"></div>
       </div>
     </div>
@@ -158,6 +171,7 @@
   <!-- ======================= power ranking -->
   <div class="view" id="view-power" hidden>
     <div class="five-head"><h1>Power ranking</h1><p id="p-sub"></p></div>
+    <details class="how"><summary>Comment lire ces estimations ?</summary><p id="p-how"></p></details>
     <div class="work">
       <aside class="filters" aria-label="Filtres du power ranking">
         <div class="wide"><span class="count" id="p-count"></span></div>
@@ -168,7 +182,7 @@
         <div><label for="p-league">Ligue</label><select id="p-league"></select></div>
       </aside>
       <div class="table ptable">
-        <div class="thead"><span>Rang</span><span>Niveau</span><span>Équipe</span><span>Titulaires</span></div>
+        <div class="thead"><span>Rang</span><span>Niveau</span><span>Équipe</span><span class="prof">Titulaires</span></div>
         <div id="p-rows"></div>
       </div>
     </div>
@@ -178,6 +192,7 @@
   <div class="view" id="view-transfers" hidden>
     <div class="five-head"><h1>Transferts</h1><p id="t-sub"></p></div>
     <p class="brief" id="t-src"></p>
+    <details class="how"><summary>Comment lire ces estimations ?</summary><p id="t-how"></p></details>
     <p class="brief" id="t-warn" hidden></p>
     <div class="work" style="margin-top:18px">
       <aside class="filters" aria-label="Choix de la ligue">
@@ -196,6 +211,8 @@
 
   <!-- ======================= méthode -->
   <div class="view" id="view-method" hidden>
+    <div class="work">
+    <nav class="toc" aria-label="Sommaire de la méthode" id="toc"></nav>
     <div class="prose">
       <h1>Comment la note est calculée</h1>
       <p class="formula">Note = <em>niveau de l'équipe</em> + <em>écart individuel</em></p>
@@ -224,7 +241,7 @@
         <li><b>Note prudente</b> : le réglage « Trier par » du classement permet de classer sur la note moins sa marge. La marge est de combien la note bougerait avec d'autres parties de la même saison (un écart-type) ; elle se mesure en refaisant tout le calcul sur deux moitiés de saison tirées au hasard. Pour la note Rift Scout, elle vaut 448 / √parties points avant conversion en note ; la marge d'une saison laisse 64 à 74 % des joueurs de l'autre saison dans la marge, pour 68 % attendus. Elle ne s'applique qu'à la note de saison. Idée reprise de PandaSkill, qui classe sur une note prudente.</li>
       </ul>
       <h2>Rift Scout, mixte ou unifiée</h2>
-      <p>Le bouton en haut de la page choisit le calcul de la note de saison et des notes par événement. Les facettes et les notes de ligue, de niveau et de période récente restent celles de Rift Scout. Pour un événement, la note mixte prend la moitié de la note Rift Scout de l'événement et la moitié de la note LoL Ratings de la même compétition (sa note de saison s'il n'en a pas). La note unifiée d'un événement part de la note unifiée de saison et s'en écarte selon les résultats et l'écart d'or des seules parties de l'événement. Le réglage de cet écart a été choisi en partageant les parties de chaque événement en deux moitiés : l'écart mesuré sur une moitié prédit mieux l'autre moitié que la note de saison seule, en 2025 et en 2026, à condition de le ramener vers la note de saison (au-delà, il ajoute surtout du bruit). Dans l'onglet Transferts, les droites de la note attendue ont été mesurées sur les notes Rift Scout ; en mode mixte ou unifié elles sont appliquées telles quelles.</p>
+      <p>Le bouton en haut de la page choisit le calcul de toutes les notes de joueur : saison, événement, ligue, niveau de ligue, équipe, période récente et forme. Deux choses n'en dépendent pas : le profil par facette, weakside et strongside compris, qui reste celui de Rift Scout, et le niveau d'équipe, donc le power ranking. Quand une note manque dans le calcul choisi, la note Rift Scout est affichée à la place. Pour un événement, la note mixte prend la moitié de la note Rift Scout de l'événement et la moitié de la note LoL Ratings de la même compétition (sa note de saison s'il n'en a pas). La note unifiée d'un événement part de la note unifiée de saison et s'en écarte selon les résultats et l'écart d'or des seules parties de l'événement. Le réglage de cet écart a été choisi en partageant les parties de chaque événement en deux moitiés : l'écart mesuré sur une moitié prédit mieux l'autre moitié que la note de saison seule, en 2025 et en 2026, à condition de le ramener vers la note de saison (au-delà, il ajoute surtout du bruit). Dans l'onglet Transferts, chaque calcul a ses propres droites de note attendue, mesurées sur ses propres notes.</p>
       <p><b>Mixte</b> : moitié note Rift Scout, moitié note de <a href="https://oradixx.github.io/LoL-ratings/">LoL Ratings</a>, qui part du résultat des parties (régression sur l'écart d'or, joueur par joueur) plutôt que des statistiques. Un joueur sans note LoL Ratings (petites ligues, peu de parties) garde sa note Rift Scout. Le mélange déplace les notes de 1 point en médiane ; les deux calculs rangent dans le même ordre 94 % des paires de joueurs d'un même poste en ligue majeure.</p>
       <p><b>Unifiée</b> : un seul modèle au lieu de deux qu'on moyenne. Chaque partie s'explique par la somme des niveaux des dix joueurs et le côté de la carte. Le niveau de départ d'un joueur vient de ses statistiques (les huit facettes, corrigées du champion et de la compétition) ; le résultat de ses parties et l'écart d'or en fin de partie le corrigent. Un joueur avec qui l'équipe gagne plus que ses statistiques ne l'annoncent monte, l'inverse baisse. Le poids des statistiques a été réglé sur les transferts, pas choisi à la main. Chaque joueur étant noté pour lui-même, une équipe qui aligne ses remplaçants est jugée sur ceux qui jouent vraiment. La fiche donne sa marge due au nombre de parties (« ± 2 » : un écart-type, de combien la note bougerait avec d'autres parties de la même saison ; plus large pour un joueur qui a peu joué). Mesurée sur deux moitiés de saison tirées au hasard, puis vérifiée d'une saison à l'autre, elle laisse 67 à 73 % des joueurs dans la marge, pour 68 % attendus. Elle ne couvre pas l'erreur du modèle lui-même, par exemple l'ordre entre cinq coéquipiers qui jouent toujours ensemble, que seules leurs statistiques départagent. La note unifiée range dans le même ordre que Rift Scout 92 % des paires de joueurs d'un même poste en ligue majeure et déplace les notes de 1,5 point en médiane.</p>
       <p><b>Lequel prédit le mieux ?</b> Le juge est le même pour tous : les notes d'une saison prédisent-elles les matchs de la saison suivante des effectifs remaniés (environ 5 500 parties par paire de saisons) ? Écart de log-loss avec la note Rift Scout, négatif quand le calcul fait mieux :</p>
@@ -255,8 +272,11 @@
       </ul>
       <p>Données : Oracle's Elixir, complété par Leaguepedia pour les ligues qu'Oracle's Elixir ne couvre pas (Prime League 2e division, Benelux, Arabian League 2e division, Islande, Nexus Tour) et pour les parties qu'il n'a pas encore publiées. Niveaux de ligue de départ repris de LoL Ratings 3.0.</p>
     </div>
+    </div>
   </div>
 </main>
+
+<div class="trybar" id="trybar" role="region" aria-live="polite" aria-label="Résultat de l'essai" hidden></div>
 
 <div class="sheet-wrap" id="sheet-wrap"><div class="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" tabindex="-1"></div></div>
 
