@@ -411,6 +411,7 @@
     if (state.sortBy === 'end' && hasCT()) return by((p) => (p.c ? -Date.parse(p.c) / 864e5 : -1e9));
     return L;
   }
+  const RESET_LINK = '<button class="link" data-reset>Réinitialiser</button>';   // dans la ligne de compte, dès qu'un filtre s'écarte du départ
   function syncRankControls() {
     $('#f-contract').disabled = !hasCT(); $('#f-contract').value = hasCT() ? state.contract : '';
     $('#f-region').value = state.region; $('#f-league').value = state.league; $('#f-event').value = state.event; $('#f-min').value = state.minG;
@@ -431,6 +432,7 @@
     const who = state.event ? 'Participants de ' + state.event : state.league ? 'Passés par ' + lgName(state.league) : q ? 'Tous les niveaux de ligue' : state.region || cap(state.tier === '' ? 'toutes ligues' : TIER_ALL[+state.tier]);
     const on = state.basis === 'recent' ? recentLbl() + ' ' + state.season : state.basis === 'only' && (state.event || state.league) ? (state.event || lgName(state.league)) + ' seulement' : 'Saison ' + state.season;
     $('#count').innerHTML = `<b>${L.length ? `${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}` : 'Aucun joueur'}</b><span>${h(who)}</span><span class="xs">${h(on)}</span><span class="calc-tag xs">Calcul ${CALC_NAME[state.calc]}</span>${nPass ? `<span title="Noté${nPass > 1 ? 's' : ''} sur ${nPass > 1 ? 'leurs' : 'ses'} seules parties de ce niveau">dont ${nPass} de passage</span>` : ''}`;
+    if (state.role || state.tier !== '0' || state.region || state.league || state.event || (hasCT() && state.contract) || state.basis !== 'season' || state.sortBy !== 'note' || state.minG !== 15 || q) $('#count').insertAdjacentHTML('beforeend', RESET_LINK);
     $('#count-more').textContent = q ? 'La recherche porte sur tous les niveaux, sans minimum de parties.' : '';
     if (!L.length) {
       el.innerHTML = q ? `<div class="none"><p>Aucun joueur ni équipe ne correspond à « ${h(q)} » avec ces filtres.</p><p class="acts"><button class="btn solid" data-clearq>Effacer la recherche</button><button class="btn" data-reset>Réinitialiser les filtres</button></p></div>`
@@ -566,7 +568,7 @@
         <div class="sh-head"><p class="sh-role">${roleIc(p.role)}<span>${p.role}</span><span class="sh-tier">${TIERS[p.tier]}</span></p><h2 id="sheet-name">${h(p.name)}</h2><p class="sh-team">${flag(p)} <b>${h(tn(p.team))}</b>, ${h(lgName(p.league))} (${h(p.region)})</p></div>
         <div class="figure">${instrument(p)}<div class="fig-n">${num(p.note)}<small>${mg != null ? '± ' + fmt(mg, 1) : ''}</small></div></div>
         <p class="fig-cap" id="fig-cap" data-def="${rankIn}${rankIn === 1 ? 'er' : 'e'} sur ${peers.length + 1} ${grp}, top ${Math.max(1, Math.round(share * 100))} %">${ord(rankIn)} sur ${peers.length + 1} ${grp}, top ${Math.max(1, Math.round(share * 100))} %</p></div>
-      <div class="acts">${tryBtn(p)}${p.s ? `<button class="btn" data-scout="${p.id}">Chercher un remplaçant</button>` : ''}<button class="btn" data-card>${ic('image')}<span>Exporter en PNG</span></button></div>
+      <div class="acts">${tryBtn(p)}${p.s ? `<button class="btn" data-scout="${p.id}">Chercher un remplaçant</button>` : ''}</div>
       <dl class="facts">${fact('Âge', p.age ? p.age + ' ans' : '')}${fact('Pays', p.cty ? h(pays(p.cty)) : '')}${fact('Résidence', p.res ? h(resid(p.res)) : '')}${fact('Contrat', hasCT() ? (p.c ? (isFree(p) ? `Se termine le ${cDate(p.c, true)}` : `Jusqu'au ${cDate(p.c, true)}`) : 'Non renseigné') : '')}${fact('Ensuite', p.now ? h(tn(p.now)) + ' (tournoi ou intersaison)' : '')}</dl></aside>
       <div class="sh-main"><section><h3>Sa note dans les trois calculs</h3><div class="calcs">${calcs}</div></section>
       <section><h3>D'où vient sa note</h3>${origin(p, m)}
@@ -1006,6 +1008,7 @@
     if (!hasAge()) { $('#crack-count').textContent = ''; rows.innerHTML = '<p class="none">Les âges ne sont pas disponibles pour cette saison : la recherche de jeunes joueurs ne peut pas se faire.</p>'; return; }
     const L = cracks(), hidden = c.noAge ? 0 : cracks({ noAge: true }).filter((x) => !x.p.age).length;
     $('#crack-count').innerHTML = `<b>${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}</b><span>${c.maxAge} ans ou moins${c.noAge ? ' ou âge inconnu' : ''}</span><span>Saison ${state.season}</span><span class="calc-tag">Calcul ${CALC_NAME[state.calc]}</span>${hidden ? `<span>${hidden} autre${hidden > 1 ? 's' : ''} d'âge inconnu (voir Filtres)</span>` : ''}`;
+    if (c.role || c.maxAge !== 22 || c.region || (hasCT() && c.contract) || c.deep || c.minG !== 15 || c.fresh || c.all || c.noAge) $('#crack-count').insertAdjacentHTML('beforeend', RESET_LINK);
     if (!L.length) { rows.innerHTML = '<p class="none">Aucun joueur avec ces critères. Relevez l\'âge maximum ou affichez aussi ceux qui sont encore loin du niveau.</p>'; return; }
     const lo = 60, hi = 98, X = (v) => clamp((v - lo) / (hi - lo) * 100, 0, 100);
     rows.innerHTML = L.slice(0, c.shown).map((x, i) => {
@@ -1042,7 +1045,7 @@
     if (!L.length) { el.innerHTML = '<p class="none">Aucune équipe ne correspond à ces filtres.</p>'; return; }
     const late = Date.parse(S.to) - 180 * 864e5, vis = L.slice(0, f.shown), seOf = (t) => (endB ? 0 : t.se || 0);
     const lo = Math.floor(Math.min(...vis.map((t) => lvOf(t) - seOf(t))) - 1), hi = Math.ceil(Math.max(...vis.map((t) => lvOf(t) + seOf(t))) + 1), X = (v) => (v - lo) / (hi - lo) * 100;
-    el.innerHTML = `<div class="prow axis" aria-hidden="true"><span></span><span></span><span class="wh"><small>${lo}</small><small>${hi}</small></span><span></span><span></span></div>` + vis.map((t, i) => {
+    el.innerHTML = `<div class="prow axis" aria-hidden="true"><span>Rang</span><span>Niveau</span><span class="wh"><small>${lo}</small><small>${hi}</small></span><span>Équipe</span><span>Titulaires</span></div>` + vis.map((t, i) => {
       const lu = ROLES.map((r) => { const p = byId.get(t.roster[r]); return p ? `<button class="pl r-${r}" data-p="${p.id}" title="${r}, note ${nInt(p.note)}">${roleIc(r)}<span>${h(p.name)}</span><small>${nInt(p.note)}</small></button>` : `<span class="pl r-${r}">${roleIc(r)}<span>–</span></span>`; }).join('');
       const v = lvOf(t), rk = inLg[t.league].filter((x) => x > v).length + 1, se = seOf(t);
       const extra = endB ? `${fmt(t.rc[1])} parties depuis le ${frDate(t.rc[2])}, saison ${nInt(t.lvl)}` : `${fmt(t.n)} parties, ${pctTxt(t.win)} de victoires${Date.parse(t.last) < late ? `, dernière partie le ${frDate(t.last)}` : ''}`;
@@ -1579,7 +1582,7 @@
       if (b.closest('#trybar')) keepPlace(id, go); else { go(); const x = $(`#lineup [data-role="${r === 'all' ? sc.role : r}"]`); if (x) x.focus({ preventScroll: true }); }
     },
     tocmp: () => { const x = $('#compare'); x.open = true; x.scrollIntoView({ behavior: smooth(), block: 'start' }); $('summary', x).focus({ preventScroll: true }); },
-    clearq: () => { state.q = ''; render(); $('#f-q').focus(); }, reset: () => RESET[state.view](), screset: () => RESET.scout(),
+    clearq: () => { state.q = ''; render(); $('#f-q').focus(); }, reset: (b) => { const line = b.closest('.count'); RESET[state.view](); if (line) $(`#view-${state.view} .f-btn`).focus({ preventScroll: true }); }, screset: () => RESET.scout(),
     view: (b) => goView(b.dataset.view), calc: (b) => setCalc(b.dataset.calc), season: (b) => setSeason(b.dataset.season),
     card: downloadCard, copy: copyLink, close: closeSheet, pal: openPal,
     theme: () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'),

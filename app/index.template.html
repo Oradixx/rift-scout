@@ -113,7 +113,9 @@
       <label class="check wide"><input type="checkbox" id="c-fresh">Seulement ceux qui n'ont jamais joué en ligue majeure cette saison</label>
       <label class="check wide"><input type="checkbox" id="c-noage">Inclure les joueurs dont l'âge n'est pas connu</label>
     </div>
-    <div class="table t-crack"><div class="cap"><p class="count" id="crack-count" role="status"></p></div><div id="crack-rows"></div></div>
+    <div class="table t-crack"><div class="cap"><p class="count" id="crack-count" role="status"></p></div>
+      <div class="thead"><span>Rang</span><span></span><span>Joueur</span><span>Poste</span><span>Note</span><span>Estimation en ligue majeure</span><span>Verdict</span><span class="games">Parties</span></div>
+      <div id="crack-rows"></div></div>
   </div>
 
   <!-- ======================= équipes -->
@@ -138,7 +140,9 @@
     <p class="warn" id="t-warn" hidden></p>
     <div class="tools"><div class="seg" id="t-quick" role="group" aria-label="Ligues majeures"></div><label class="ins-s">Toutes les ligues<select id="t-league"></select></label></div>
     <div class="t-two"><section class="slope" id="t-slope" aria-label="Croisement des rangs"></section>
-      <div class="table t-tr"><div class="cap"><p class="count" id="t-count" role="status"></p></div><div id="t-rank"></div></div></div>
+      <div class="table t-tr"><div class="cap"><p class="count" id="t-count" role="status"></p></div>
+        <div class="thead"><span>Rang</span><span>Équipe</span><span>Attendu</span><span></span><span class="r">Écart</span><span>Évolution</span><span></span></div>
+        <div id="t-rank"></div></div></div>
     <h2 class="sec">Effectifs, poste par poste</h2>
     <p class="legend">Le chiffre à côté de chaque joueur est sa valeur attendue, celle qui entre dans la moyenne. Une ligne en couleur est un changement.</p>
     <div class="tcards" id="t-cards"></div>
