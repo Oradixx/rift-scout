@@ -127,7 +127,7 @@ sup{line-height:0}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .none .acts{margin-top:14px}
 .t-gold{color:var(--gold)} .t-cob{color:var(--cobalt)} .t-mid{color:var(--ink)} .t-low{color:var(--ink-3)}
-.pn.t-gold,.tlvl .t-gold,.legend .t-gold{color:var(--gold-text)}
+.pn.t-gold,.tlvl .t-gold,.legend .t-gold,.ctx .t-gold{color:var(--gold-text)}
 
 /* ---------- fiche joueur */
 .sheet-wrap{position:fixed;inset:0;z-index:50;display:none}

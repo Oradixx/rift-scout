@@ -190,8 +190,8 @@
     if (pass && L.some(trOf)) L = L.map((p) => { const v = trOf(p); return v ? Object.assign({ _e: { note: v[0], n: v[1], team: v[2], lg: v[3], tierOnly: true } }, p) : p; }).sort((a, b) => (b._e ? b._e.note : b.note) - (a._e ? a._e.note : a.note));
     if (state.event) {
       L = L.map((p) => ({ p, e: evNote(p, state.event) })).filter((x) => x.e);
-      if (!only) return L.map((x) => x.p);                 // les participants, avec leur note de toute la saison
-      return L.sort((a, b) => b.e.note - a.e.note).map((x) => Object.assign({ _e: x.e }, x.p));
+      if (only) return L.sort((a, b) => b.e.note - a.e.note).map((x) => Object.assign({ _e: x.e }, x.p));
+      L = L.map((x) => x.p);                 // les participants, avec leur note de saison ou de période récente
     }
     if (lgOnly) {
       L = L.filter((p) => p.lg[state.league]).map((p) => { const v = p.lg[state.league]; return Object.assign({ _e: { note: v[0], n: v[1], team: v[2], w: v[3] } }, p); });
@@ -336,23 +336,30 @@
   function ctxOf(id) {
     const p = byId.get(id), sc = state.sc; if (!p) return null;
     const cap = (t) => t[0].toUpperCase() + t.slice(1);
-    const of = (v, label) => (v ? { label, n: v[1], note: v[0], rs: v._rs, alt: state.calc === 'mix' ? v[4] : v[5] } : null);
+    const desc = (kind, key, label) => ({ kind, key, label, season: state.season });
     if (state.view === 'rank') {
-      if (state.event) {
-        const e = state.basis === 'only' && evNote(p, state.event);
-        return e ? { label: state.event, n: e.n, note: e.note, rs: e.note0, alt: state.calc === 'mix' ? e.nm : e.nu } : null;
-      }
-      if (state.basis === 'recent') return of(p.rc, recentLbl());
-      if (state.league) return state.basis === 'only' ? of(p.lg[state.league], lgName(state.league) + ' seulement') : null;
-      return !state.q.trim() && state.tier !== '' && p.tier !== +state.tier && p.tr ? of(p.tr[state.tier], cap(TIER_IN[+state.tier])) : null;
+      if (state.event && state.basis === 'only') return evNote(p, state.event) ? desc('ev', state.event, state.event) : null;
+      if (state.basis === 'recent') return p.rc ? desc('rc', null, recentLbl()) : null;
+      if (state.league) return state.basis === 'only' && p.lg[state.league] ? desc('lg', state.league, lgName(state.league) + ' seulement') : null;
+      return !state.q.trim() && state.tier !== '' && p.tier !== +state.tier && p.tr && p.tr[state.tier] ? desc('tr', state.tier, cap(TIER_IN[+state.tier])) : null;
     }
     if (state.view !== 'scout') return null;
-    if (sc.mode === 'team') return sc.tier !== '' && !sc.league && p.tier !== +sc.tier && p.tr ? of(p.tr[sc.tier], cap(TIER_IN[+sc.tier])) : null;
+    if (sc.mode === 'team') return sc.tier !== '' && !sc.league && p.tier !== +sc.tier && p.tr && p.tr[sc.tier] ? desc('tr', sc.tier, cap(TIER_IN[+sc.tier])) : null;
     const x = cracks().find((y) => y.p === p);
-    return x && x.n !== p.n ? of(p.tr[x.tier], cap(TIER_IN[x.tier])) : null;
+    return x && x.n !== p.n ? desc('tr', String(x.tier), cap(TIER_IN[x.tier])) : null;
+  }
+  function ctxResolve(p, c) {
+    if (!c || c.season !== state.season) return null;
+    const of = (v) => (v ? { label: c.label, n: v[1], note: v[0], rs: v._rs, alt: state.calc === 'mix' ? v[4] : v[5] } : null);
+    if (c.kind === 'ev') { const e = evNote(p, c.key); return e ? { label: c.label, n: e.n, note: e.note, rs: e.note0, alt: state.calc === 'mix' ? e.nm : e.nu } : null; }
+    if (c.kind === 'rc') return of(p.rc);
+    if (c.kind === 'lg') return of(p.lg && p.lg[c.key]);
+    if (c.kind === 'tr') return of(p.tr && p.tr[c.key]);
+    return null;
   }
   /* jamais deux calculs côte à côte : si l'une des deux notes manque dans le calcul choisi, les deux sont données en Rift Scout */
   function ctxHtml(p, c) {
+    c = ctxResolve(p, c);
     if (!c) return '';
     const s = state.calc === 'mix' ? p.nm : p.nu, same = state.calc !== 'rift' && s != null && c.alt != null;
     const a = same || state.calc === 'rift' ? c.note : c.rs, b = same || state.calc === 'rift' ? p.note : p.note0;
@@ -418,7 +425,7 @@
   function showSheet(html, c, nav) {
     const sh = $('#sheet'), wrap = $('#sheet-wrap');
     card = c || null;
-    if (replay) depth = replay; else if (pushNav({ sheet: nav, depth: depth + 1 })) depth++;
+    if (replay) depth = replay; else if (pushNav({ sheet: Object.assign({ sel: opener ? opener.sel : null }, nav), depth: depth + 1 })) depth++;
     sh.innerHTML = html; sh.scrollTop = 0; sh.classList.remove('scrolled');
     wrap.classList.add('open'); BEHIND.forEach((q) => { $(q).inert = true; });
     $('[data-close]', sh).focus({ preventScroll: true });
@@ -428,7 +435,7 @@
     wrap.classList.remove('open'); BEHIND.forEach((q) => { $(q).inert = false; });
     if (savedSeason) { state.season = savedSeason; savedSeason = null; load(); }
     const o = opener; opener = null;
-    const el = o && (o.el.isConnected ? o.el : $(o.sel, $('#view-' + state.view)));
+    const el = o && ((o.el && o.el.isConnected) ? o.el : o.sel && $(o.sel, $('#view-' + state.view)));
     if (el) el.focus({ preventScroll: true });
   }
 
@@ -463,6 +470,7 @@
     if (moved || !s.sheet) { hideSheet(); depth = 0; }
     if (moved) { state.view = s.view; state.sc.mode = s.mode; render(); window.scrollTo(0, s.y || 0); }
     if (!s.sheet) return;
+    if (s.sheet.sel) opener = { el: null, sel: s.sheet.sel };
     replay = s.depth;
     try { if (s.sheet.tm != null) openTeamSheet(s.sheet.tm); else (state.view === 'transfers' ? openLast : openSheet)(s.sheet.p, s.sheet.cmp, s.sheet.ctx); } finally { replay = 0; }
   }
@@ -495,7 +503,7 @@
 
   /* ------------------------------------------------------------ scouting */
   function team(tid) { return S.teams.find((t) => t.tid === tid); }
-  function setTeam(tid) { state.sc.tid = tid; state.sc.ref = null; state.sc.plan = {}; const t = team(tid); if (t && !t.roster[state.sc.role]) state.sc.role = ROLES.find((r) => t.roster[r]) || 'Mid'; state.sc.shown = 60; renderScout(); }
+  function setTeam(tid) { state.sc.tid = tid; state.sc.ref = null; state.sc.plan = {}; state.sc.tryTier = {}; const t = team(tid); if (t && !t.roster[state.sc.role]) state.sc.role = ROLES.find((r) => t.roster[r]) || 'Mid'; state.sc.shown = 60; renderScout(); }
   /* effectif simulé : l'effectif réel, avec les joueurs essayés à la place des titulaires */
   function lineupOf(t, plan) { const o = {}; ROLES.forEach((r) => { const id = (plan && plan[r]) || t.roster[r]; if (id && byId.get(id)) o[r] = id; }); return o; }
   function toNote(pts) { let x = D.scale.a + D.scale.b * pts; if (x > 88) x = 88 + 11 * Math.tanh((x - 88) / 11); return Math.max(1, Math.min(99, x)); }
@@ -530,16 +538,17 @@
     if (!on) { bar.innerHTML = ''; return; }
     const { A, B, win, rank, nA, nB, changes } = m, last = changes[changes.length - 1], p = byId.get(sc.plan[last]);
     const v = levelNote(p), rA = rank(A), rB = rank(B);
-    bar.innerHTML = `<div class="tb-in"><p class="tb-who"><b>${h(p.name)}</b> essayé au poste de ${last}${changes.length > 1 ? `, ${changes.length} postes changés` : ''}${v ? `<small>Calcul avec sa note de saison (${nInt(p.note)}), pas sa note de ${TIER_IN[+sc.tier]} (${nInt(v[0])}).</small>` : `<small>${h(t.name)}</small>`}</p>
+    bar.innerHTML = `<div class="tb-in"><p class="tb-who"><b>${h(p.name)}</b> essayé au poste de ${last}${changes.length > 1 ? `, ${changes.length} postes changés` : ''}${v ? `<small>Calcul avec sa note de saison (${nInt(p.note)}), pas sa note de ${TIER_IN[v.tier]} (${nInt(v.v[0])}).</small>` : `<small>${h(t.name)}</small>`}</p>
       <dl><div><dt>Niveau</dt><dd><b class="num">${fmt(nB, 1)}</b> ${dl(nB - nA, '')}</dd></div>
       <div><dt>Victoire</dt><dd><b class="num">${fmt(win(B) * 100)} %</b> ${dl((win(B) - win(A)) * 100, ' pts')}</dd></div>
       <div><dt>Rang estimé</dt><dd><b class="num">${ord(rB)}</b> <em class="${rB < rA ? 'up' : rB > rA ? 'down' : 'flat'}">${rB === rA ? 'inchangé' : 'était ' + ord(rA)}</em></dd></div></dl>
       <p class="acts"><button class="cta" data-tocmp>Voir la comparaison</button><button class="cta ghost" data-untry="${last}" aria-label="Annuler l'essai de ${h(p.name)}">Annuler${changes.length > 1 ? ' le dernier' : ''}</button></p></div>`;
   }
-  /* niveau de ligue choisi dans la liste : note de ce niveau pour un joueur de passage, si elle ne s'affiche pas comme sa note de saison (celle de l'essai) */
+  /* niveau de ligue choisi dans la liste ou onglet Cracks : note de ce niveau, si elle diffère de sa note de saison (celle de l'essai) */
   function levelNote(p) {
-    const sc = state.sc, v = sc.tier !== '' && !sc.league && p.tier !== +sc.tier && p.tr && p.tr[sc.tier];
-    return v && nInt(v[0]) !== nInt(p.note) ? v : null;
+    const sc = state.sc, tk = (sc.tryTier && sc.tryTier[p.role]) || (sc.tier !== '' && !sc.league && p.tier !== +sc.tier ? sc.tier : '');
+    const v = tk !== '' && p.tr && p.tr[tk];
+    return v && nInt(v[0]) !== nInt(p.note) ? { v, tier: +tk } : null;
   }
   /* refait la liste sans que le candidat bouge à l'écran, même si la comparaison change de hauteur au-dessus */
   function keepPlace(id, fn) {
@@ -1230,7 +1239,14 @@
   }
   function tryPlayer(b) {
     const id = b.dataset.try, p = byId.get(id), pl = state.sc.plan, had = pl[p.role] === id, cracksTab = state.sc.mode === 'cracks';
-    delete pl[p.role]; if (!had) pl[p.role] = id;   // retiré puis remis : le dernier essai est toujours le dernier de la liste
+    const tt = state.sc.tryTier || (state.sc.tryTier = {});
+    delete pl[p.role]; delete tt[p.role];
+    if (!had) {
+      pl[p.role] = id;   // retiré puis remis : le dernier essai est toujours le dernier de la liste
+      if (cracksTab) { const x = cracks().find((y) => y.p === p); if (x) tt[p.role] = String(x.tier); }
+      else if (state.sc.tier !== '' && !state.sc.league && p.tier !== +state.sc.tier) tt[p.role] = state.sc.tier;
+    }
+    if (cracksTab || p.role !== state.sc.role) state.sc.ref = null;
     state.sc.role = p.role;
     if (cracksTab) { leaveSheetTo('scout', 'team'); render(); $('#lineup').scrollIntoView(); return; }
     closeSheet(); keepPlace(id, renderScout);
@@ -1255,7 +1271,7 @@
       if (b.dataset.ftoggle !== undefined) { const open = b.closest('.filters').classList.toggle('open'); b.setAttribute('aria-expanded', open); return; }
       if (b.dataset.try) { tryPlayer(b); return; }
       if (b.dataset.untry) {
-        const pl = state.sc.plan, id = pl[b.dataset.untry], go = () => { if (b.dataset.untry === 'all') state.sc.plan = {}; else delete pl[b.dataset.untry]; renderScout(); };
+        const pl = state.sc.plan, tt = state.sc.tryTier || {}, id = pl[b.dataset.untry], go = () => { if (b.dataset.untry === 'all') { state.sc.plan = {}; state.sc.tryTier = {}; } else { delete pl[b.dataset.untry]; delete tt[b.dataset.untry]; } renderScout(); };
         if (b.closest('#trybar')) keepPlace(id, go); else { go(); $('#compare').focus({ preventScroll: true }); }
         return;
       }
@@ -1264,8 +1280,8 @@
       if (b.dataset.screset !== undefined) { Object.assign(state.sc, { contract: '', maxAge: 0, res: '', tier: '', region: '', league: '', minNote: 0, minG: 20, reach: true, shown: 60 }); ['tier', 'region', 'league'].forEach((k) => { $('#s-' + k).value = ''; }); $('#s-note').value = 0; $('#s-min').value = 20; renderScout(); return; }
       if (b.dataset.view) goView(b.dataset.view);
       else if (b.dataset.calc) { state.calc = b.dataset.calc; try { localStorage.setItem('rs-calc', state.calc); } catch (e) { /* stockage indisponible */ } applyCalc(); load(); render(); }
-      else if (b.dataset.season) { state.season = b.dataset.season; lgCache = {}; state.sc.plan = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; load(); fillSelects(); render(); }
-      else if (b.dataset.scout) { if (savedSeason) { savedSeason = null; lgCache = {}; fillSelects(); } const p = byId.get(b.dataset.scout); leaveSheetTo('scout', 'team'); state.sc.plan = {}; state.sc.role = p.role; state.sc.ref = p.id; const t = S.teams.find((x) => x.roster[p.role] === p.id); state.sc.tid = t ? t.tid : null; if (!t) $('#team-input').value = ''; render(); (t ? $('#lineup') : $('#brief')).scrollIntoView(); }
+      else if (b.dataset.season) { state.season = b.dataset.season; lgCache = {}; state.sc.plan = {}; state.sc.tryTier = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; load(); fillSelects(); render(); }
+      else if (b.dataset.scout) { if (savedSeason) { savedSeason = null; lgCache = {}; fillSelects(); } const p = byId.get(b.dataset.scout); leaveSheetTo('scout', 'team'); state.sc.plan = {}; state.sc.tryTier = {}; state.sc.role = p.role; state.sc.ref = p.id; const t = S.teams.find((x) => x.roster[p.role] === p.id); state.sc.tid = t ? t.tid : null; if (!t) $('#team-input').value = ''; render(); (t ? $('#lineup') : $('#brief')).scrollIntoView(); }
       else if (b.dataset.card !== undefined) downloadCard(b);
       else if (b.dataset.tm !== undefined) { opener = { el: b, sel: `[data-tm="${b.dataset.tm}"]` }; openTeamSheet(+b.dataset.tm); }
       else if (b.dataset.p) openFrom(b);
@@ -1281,7 +1297,7 @@
       else if (b.id === 'more') { state.shown += 100; renderRank(); }
       else if (b.id === 'scout-more') { state.sc.shown += 60; renderScout(); }
       else if (b.id === 'reset' || b.dataset.reset !== undefined) { Object.assign(state, { role: '', tier: '0', region: '', league: '', event: '', contract: '', basis: 'season', sortBy: 'note', minG: 15, q: '', shown: 100 }); syncFilters(); fillSelects(); renderRank(); }
-      else if (b.id === 'clear-team') { state.sc.plan = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; renderScout(); }
+      else if (b.id === 'clear-team') { state.sc.plan = {}; state.sc.tryTier = {}; state.sc.tid = null; state.sc.ref = null; $('#team-input').value = ''; renderScout(); }
       else if (b.closest('#f-roles')) { state.role = b.dataset.role; state.shown = 100; syncFilters(); renderRank(); }
       else if (b.closest('#s-roles') || b.closest('#lineup')) { state.sc.role = b.dataset.role; state.sc.ref = null; state.sc.shown = 60; renderScout(); }
     });
