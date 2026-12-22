@@ -510,7 +510,7 @@
     const cell = (l, n, g) => `<span>${l} : <b class="num ${noteCls(n)}">${nInt(n)}</b> sur ${g} partie${g > 1 ? 's' : ''}</span>`;
     return `<p class="ctx">${cell(h(c.label), a, c.n)}${cell('Saison ' + state.season, b, p.n)}<small>Deux périmètres, un même calcul : ${CALC_NAME[same ? state.calc : 'rift']}.</small></p>`;
   }
-  const sheetBar = (name) => `<div class="sheet-bar"><b class="sb-name" aria-hidden="true">${h(name)}</b><button class="btn" data-copy>${ic('link')}<span>Copier le lien</span></button><button class="btn" data-card>${ic('image')}<span>Exporter en PNG</span></button><button class="btn" data-close aria-label="Fermer la fiche">${ic('close')}<span>Fermer</span></button></div>`;
+  const sheetBar = (name) => `<div class="sheet-bar"><b class="sb-name" aria-hidden="true">${h(name)}</b><button class="btn" data-copy aria-label="Copier le lien">${ic('link')}<span>Copier le lien</span></button><button class="btn" data-card aria-label="Exporter en PNG">${ic('image')}<span>Exporter en PNG</span></button><button class="btn" data-close aria-label="Fermer la fiche">${ic('close')}<span>Fermer</span></button></div>`;
   /* barre d'une note : remplissage, repère vertical (médiane ou note de saison), et joueur comparé */
   const railBar = (v, ref, cmp, hi) => `<span class="bar${hi ? ' hi' : ''}"><i style="width:${X30(v)}%"></i>${ref != null ? `<u style="left:${X30(ref)}%"></u>` : ''}${cmp != null ? `<s style="left:${X30(cmp)}%"></s>` : ''}</span>`;
 
@@ -670,8 +670,9 @@
     if (se !== LAST) q.set('saison', se);
     if (state.view === 'scout') {
       if (sc.tid) q.set('equipe', sc.tid.replace('#', '~'));
-      const e = Object.entries(sc.plan).map(([r, id]) => r + ':' + id).join(','); if (sc.tid && e) q.set('essai', e);
+      const e = Object.entries(sc.plan).map(([r, id]) => r + ':' + id + (sc.tryTier[r] ? ':' + sc.tryTier[r] : '')).join(','); if (sc.tid && e) q.set('essai', e);
       if (sc.ref) q.set('proche', sc.ref);
+      if (sc.wait) q.set('attente', sc.wait + (sc.waitTier ? ':' + sc.waitTier : ''));
     }
     for (const [k, o, f, d] of PARAMS[state.view]) if (o[f] !== d) q.set(k, o[f] === '' ? 'tous' : typeof d === 'boolean' ? (o[f] ? 'oui' : 'non') : o[f]);
     if (sheet && sheet.tm != null) q.set('fiche', nextKey(D.next.teams[sheet.tm]));
@@ -700,9 +701,10 @@
       o[f] = v == null ? d : v === 'tous' ? '' : typeof d === 'boolean' ? v === 'oui' : typeof d === 'number' ? +v || 0 : v;
     }
     if (view === 'scout') {
-      const tid = (q.get('equipe') || '').replace('~', '#'); sc.tid = team(tid) ? tid : null; sc.plan = {};
-      if (sc.tid) for (const x of (q.get('essai') || '').split(',')) { const [r, id] = x.split(':'), p = byId.get(id); if (p && p.role === r) sc.plan[r] = id; }
-      sc.ref = byId.has(q.get('proche')) ? q.get('proche') : null; sc.wait = null;
+      const tid = (q.get('equipe') || '').replace('~', '#'); sc.tid = team(tid) ? tid : null; sc.plan = {}; sc.tryTier = {};
+      if (sc.tid) for (const x of (q.get('essai') || '').split(',')) { const [r, id, tr] = x.split(':'), p = byId.get(id); if (p && p.role === r) { sc.plan[r] = id; if (tr) sc.tryTier[r] = tr; } }
+      sc.ref = byId.has(q.get('proche')) ? q.get('proche') : null;
+      const [w, wt] = (q.get('attente') || '').split(':'); sc.wait = byId.has(w) ? w : null; sc.waitTier = sc.wait && wt ? wt : '';
     }
     sanitize();
     if (q.get('fiche')) { const i = D.next.teams.findIndex((t) => nextKey(t) === q.get('fiche')); return i < 0 ? null : { tm: i }; }
@@ -741,27 +743,27 @@
     hideSheet();
     if (depth) { const n = depth; depth = 0; closing = true; history.go(-n); }
   }
-  function openNav(s) {
+  function openNav(s, live) {
     if (s.sel) opener = { el: null, sel: s.sel };
-    if (s.tm != null) openTeamSheet(s.tm); else openAt(s.season || state.season, s.p, s.cmp, s.ctx);
+    if (s.tm != null) openTeamSheet(s.tm); else openAt(live && state.view !== 'transfers' ? state.season : (s.season || state.season), s.p, s.cmp, s.ctx);
   }
   function onPop(e) {
     if (closing) { closing = false; syncUrl(); return; }   // fiche fermée par la page : ses réglages actuels priment sur l'adresse de départ
-    const s = e.state, mine = s && s.rs, before = pageHash();
+    const s = e.state, mine = s && s.rs, before = pageHash(), beforeWait = state.sc.wait;
     if (!mine || !s.sheet) hideSheet();
     const want = readHash(!mine); depth = mine && s.sheet ? s.depth : 0;
-    if (!mine || pageHash() !== before) { fillSelects(); render(true); window.scrollTo(0, (s && s.y) || 0); }
-    if (mine && s.sheet) { replay = s.depth; try { openNav(s.sheet); } finally { replay = 0; } }
+    if (!mine || pageHash() !== before || state.sc.wait !== beforeWait) { fillSelects(); render(true); window.scrollTo(0, (s && s.y) || 0); }
+    if (mine && s.sheet) { replay = s.depth; try { openNav(s.sheet, true); } finally { replay = 0; } }
     syncUrl();
-    if (!mine && want) openNav(want);
+    if (!mine && want) openNav(want, false);
   }
 
   /* ============================================================ 6. scouting : poste de commande et candidats */
   function team(tid) { return tid ? S.teams.find((t) => t.tid === tid) : undefined; }
   function setTeam(tid) {
-    const sc = state.sc, w = sc.wait && byId.get(sc.wait); sc.tid = tid; sc.ref = null; sc.plan = {}; sc.tryTier = {}; sc.wait = null; sc.shown = 60;
+    const sc = state.sc, w = sc.wait && byId.get(sc.wait), wt = sc.waitTier; sc.tid = tid; sc.ref = null; sc.plan = {}; sc.tryTier = {}; sc.wait = null; sc.waitTier = ''; sc.shown = 60;
     const t = team(tid);
-    if (w && t && w.tid !== tid) { sc.plan[w.role] = w.id; sc.role = w.role; if (sc.waitTier) sc.tryTier[w.role] = sc.waitTier; }
+    if (w && t && w.tid !== tid) { sc.plan[w.role] = w.id; sc.role = w.role; if (wt) sc.tryTier[w.role] = wt; }
     else if (t && !t.roster[sc.role]) sc.role = ROLES.find((r) => t.roster[r]) || 'Mid';
     renderScout();
   }
@@ -1518,7 +1520,7 @@
     applyCalc(); load(); render(); redoSheet();
   }
   function setSeason(y) {
-    state.season = y; savedSeason = null; Object.assign(state.sc, { plan: {}, tryTier: {}, tid: null, ref: null, wait: null });
+    state.season = y; savedSeason = null; Object.assign(state.sc, { plan: {}, tryTier: {}, tid: null, ref: null, wait: null, waitTier: '' });
     load(); sanitize(); fillSelects(); render();
   }
   function setTheme(t) {
@@ -1552,14 +1554,14 @@
   function tryWait(id) {
     keepSeason();
     const p = byId.get(id), sc = state.sc, tier = state.view === 'cracks' ? cracks().find((y) => y.p === p) : null;
-    Object.assign(sc, { tid: null, plan: {}, tryTier: {}, ref: null, wait: id, role: p.role }); $('#team-input').value = '';
+    Object.assign(sc, { tid: null, plan: {}, tryTier: {}, ref: null, wait: id, waitTier: tier ? String(tier.tier) : '', role: p.role }); $('#team-input').value = '';
     if (sheetOpen()) leaveSheetTo('scout'); else if (state.view !== 'scout') { state.view = 'scout'; pushNav(); }
-    render(); sc.waitTier = tier ? String(tier.tier) : ''; window.scrollTo(0, 0); $('#team-input').focus({ preventScroll: true });
+    render(); window.scrollTo(0, 0); $('#team-input').focus({ preventScroll: true });
   }
   function replaceOf(id) {
     keepSeason();
     const p = byId.get(id), t = S.teams.find((x) => x.roster[p.role] === id);
-    Object.assign(state.sc, { plan: {}, tryTier: {}, wait: null, role: p.role, ref: id, tid: t ? t.tid : null }); $('#team-input').value = '';
+    Object.assign(state.sc, { plan: {}, tryTier: {}, wait: null, waitTier: '', role: p.role, ref: id, tid: t ? t.tid : null }); $('#team-input').value = '';
     leaveSheetTo('scout'); render(); window.scrollTo(0, 0);
   }
   const RESET = {
@@ -1602,7 +1604,7 @@
     const fx = e.target.closest('.fx'); if (fx) { const r = $(`[data-rail="${fx.dataset.fac}"]`); if (r) { r.scrollIntoView({ behavior: smooth(), block: 'center' }); } return; }
     const b = e.target.closest('button,[data-p]');
     if (!b) { if (e.target.classList.contains('scrim')) closeSheet(); return; }
-    if (b.id === 'clear-team') { Object.assign(state.sc, { plan: {}, tryTier: {}, tid: null, ref: null, wait: null }); $('#team-input').value = ''; return renderScout(); }
+    if (b.id === 'clear-team') { Object.assign(state.sc, { plan: {}, tryTier: {}, tid: null, ref: null, wait: null, waitTier: '' }); $('#team-input').value = ''; return renderScout(); }
     if (MORE[b.id]) { MORE[b.id](); return render(); }
     const k = ORDER.find((x) => b.dataset[x] !== undefined); if (k) ACT[k](b);
   }

@@ -135,7 +135,7 @@ kbd{font:500 11.5px var(--mono);padding:2px 6px;border:1px solid var(--line);bor
 .pk>*{position:relative}
 .pk-role{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px}
 .pk-role .ri{color:var(--ink)}
-.pk-note{position:absolute!important;left:0;right:0;top:43%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:clamp(76px,38cqi,108px);text-shadow:0 2px 22px var(--glow)}
+.pk-note{position:absolute!important;left:50%;top:43%;transform:translate(-50%,-50%);padding:4px 14px;border-radius:999px;background:var(--s1);box-shadow:0 0 22px 10px var(--s1);text-align:center;font-weight:900;font-size:clamp(76px,38cqi,108px);line-height:.88}
 .pk-id{display:grid;gap:1px;min-width:0}
 .pk-id b{font-family:var(--display);font-weight:900;font-size:clamp(14px,calc(100cqi/(var(--len)*.5)),36px);line-height:1;text-transform:uppercase;white-space:nowrap}
 .pk-team{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -231,9 +231,9 @@ kbd{font:500 11.5px var(--mono);padding:2px 6px;border:1px solid var(--line);bor
 .fx{cursor:pointer} .fx .hit{fill:transparent} .fx .sp{stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:1}
 .fx .nd{fill:var(--ink);stroke:var(--s1);stroke-width:2}
 .fx:hover text,.fx.lit text{fill:var(--ink)} .fx:hover .sp,.fx.lit .sp{stroke:var(--ink)}
-.fig-n{position:absolute;left:50%;top:49.4%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-.fig-n .num{display:block;font-weight:900;font-size:92px;text-shadow:0 2px 20px var(--glow)}
-.fig-n small{font:500 13px var(--mono);text-shadow:0 0 8px var(--glow),0 0 8px var(--glow)}
+.fig-n{position:absolute;left:50%;top:49.4%;transform:translate(-50%,-50%);padding:8px 16px 6px;border-radius:999px;background:var(--s1);box-shadow:0 0 24px 12px var(--s1);text-align:center;pointer-events:none}
+.fig-n .num{display:block;font-weight:900;font-size:92px}
+.fig-n small{font:500 13px var(--mono)}
 .fig-cap{position:relative;padding:6px 20px 14px;text-align:center;font-weight:600;font-size:13px;min-height:42px}
 .sh-id .acts{padding:14px 20px;border-top:1px solid var(--line)} .sh-id .acts .btn{flex:1 1 140px;padding:0 8px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:0 20px}
@@ -435,7 +435,7 @@ kbd{font:500 11.5px var(--mono);padding:2px 6px;border:1px solid var(--line);bor
   .dock{position:fixed;inset:auto 0 0;z-index:31;display:grid;grid-template-columns:repeat(6,1fr);height:var(--dock-h);padding-bottom:env(safe-area-inset-bottom);background:var(--s1);border-top:1px solid var(--line)}
   .dock button{display:grid;justify-items:center;align-content:center;gap:3px;color:var(--ink-3);font-size:10.5px;font-weight:600} .dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round} .dock button[aria-current]{color:var(--ink);box-shadow:inset 0 2px 0 var(--accent)} .dock button:focus-visible{outline-offset:-3px}
   .vh{margin-bottom:8px;gap:0 8px} .vh h1{font-size:27px} .vs{font-size:17px} .vx{display:none} .count .xs{display:none}
-  .five{height:134px;margin-bottom:10px;border-radius:12px} .pk{padding:6px 5px 7px;align-items:center;text-align:center} .pk-role>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .pk-role{align-self:flex-start} .pk-role .ri{width:15px;height:15px} .pk-note{font-size:44px;top:45%} .pk-id{width:100%} .pk-id b{font-size:clamp(11px,calc(100cqi/(var(--len)*.5)),20px)} .pk-team,.pk-meta{display:none}
+  .five{height:134px;margin-bottom:10px;border-radius:12px} .pk{padding:6px 5px 7px;align-items:center;text-align:center} .pk-role>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .pk-role{align-self:flex-start} .pk-role .ri{width:15px;height:15px} .pk-note{font-size:44px;top:45%;padding:2px 8px;box-shadow:0 0 12px 5px var(--s1)} .pk-id{width:100%} .pk-id b{font-size:clamp(11px,calc(100cqi/(var(--len)*.5)),20px)} .pk-team,.pk-meta{display:none}
   .tools{gap:7px;margin-bottom:8px} .tools .q{flex:1 1 60%} .tools>.f-btn{order:0;flex:none;margin-left:auto} .roles{order:1;width:100%} .roles button{flex:1;padding:0;min-height:34px} .roles .tx{display:none} .roles .ri{width:20px;height:20px} .tools>.seg:not(.roles){order:2;width:100%} .tools>.seg:not(.roles) button{flex:1;padding:0 4px} .tools>.q{order:0}
   .tools>.ins-s~.f-btn{order:3}
   #t-quick{flex-wrap:wrap} #t-quick button{flex:1 0 30%!important} .ins-s{order:3;flex:1 1 44%;min-width:0} .tools>.check{order:4;flex:1 1 100%} .ins-s select{flex:1;min-width:0;max-width:none}
