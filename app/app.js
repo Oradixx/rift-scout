@@ -747,7 +747,12 @@
   }
   function openNav(s, live) {
     if (s.sel) opener = { el: null, sel: s.sel };
-    if (s.tm != null) openTeamSheet(s.tm); else openAt(live && state.view !== 'transfers' ? state.season : (s.season || state.season), s.p, s.cmp, s.ctx);
+    if (s.tm != null) openTeamSheet(s.tm);
+    else {
+      const se = live && state.view !== 'transfers' ? state.season : (s.season || state.season);
+      const ctx = s.ctx && live && state.view !== 'transfers' ? ctxMake(s.ctx.kind, s.ctx.key) : s.ctx;
+      openAt(se, s.p, s.cmp, ctx);
+    }
   }
   function onPop(e) {
     if (closing) { closing = false; syncUrl(); return; }   // fiche fermée par la page : ses réglages actuels priment sur l'adresse de départ
