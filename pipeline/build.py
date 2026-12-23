@@ -861,11 +861,14 @@ def match_contracts(A):
 
 
 LP_ROLE = {'Top': 'Top', 'Jungle': 'Jungle', 'Mid': 'Mid', 'Bot': 'ADC', 'Support': 'Support'}
+LP_REGION = {'Korea': 'Corée', 'China': 'Chine', 'EMEA': 'EMEA', 'North America': 'Amérique du Nord',
+             'Brazil': 'Brésil & Amérique latine', 'Latin America': 'Brésil & Amérique latine',
+             'Asia Pacific': 'Asie-Pacifique', 'Vietnam': 'Asie-Pacifique'}
 
 
 def match_leaguepedia(A, today):
     """âge, pays, résidence et fin de contrat depuis Leaguepedia (pipeline/lp_players.json).
-    Même règle que pour les contrats : même pseudo et même équipe ; à défaut, un seul joueur de ce pseudo à ce poste."""
+    Même pseudo et même équipe ; à défaut, même pseudo et même poste (unique globalement, en ligue majeure ou dans la même région)."""
     path = os.path.join(HERE, 'lp_players.json')
     if not os.path.exists(path): return {}, None
     L = json.load(open(path, encoding='utf-8'))
@@ -878,7 +881,11 @@ def match_leaguepedia(A, today):
         if not cand: continue
         same_team = [c for c in cand if c['team'] for tm in {r.team, r.team_last} if team_tokens(tm) & team_tokens(c['team']) or norm(c['team']) in norm(tm) or norm(tm) in norm(c['team'])]
         same_role = [c for c in cand if LP_ROLE[c['role']] == r.role]
-        pick = same_team[0] if same_team else (same_role[0] if len(same_role) == 1 and len(cand) == 1 else None)
+        reg = META['region'].get(r.league)
+        same_reg = [c for c in same_role if LP_REGION.get(c['residency']) == reg or (r.league == 'LRN' and c['residency'] == 'North America')]
+        pick = (([c for c in same_team if LP_ROLE[c['role']] == r.role] or same_team)[0] if same_team
+                else same_role[0] if len(same_role) == 1 and (len(cand) == 1 or same_reg or r.tier == 0)
+                else same_reg[0] if len(same_reg) == 1 else None)
         if not pick: continue
         age = None
         if pick['birth']:
