@@ -1,6 +1,6 @@
 """Note attendue la saison suivante dans chacun des trois calculs de la note (Rift Scout, mixte, unifiée), novembre 2026.
 
-    python tools/bench_next_modes.py         # depuis la racine du dépôt, avec data/raw/ et LoL-ratings ; environ 4 minutes
+    python tools/bench_next_modes.py         # depuis la racine du dépôt, avec data/raw/ et LoL-ratings ; environ 5 minutes
 
 Pour chaque calcul, sur ses propres notes : droites « déjà en ligue majeure » et « montée » réglées sur une paire de saisons,
 poids de la saison d'avant (joueur déjà en ligue majeure dont la saison d'avant, 15 parties ou plus, s'est aussi jouée en
@@ -93,6 +93,37 @@ def main():
     for mode in ('rift', 'mix', 'uni'):
         F = [fit(mode, y) for y in (2024, 2025)]; r = pd.concat([f['r'] for f in F]); d = pd.concat([f['d'] for f in F])
         print(f"{mode} : poids de la saison d'avant, deux paires réunies {(r * d).sum() / (d * d).sum():.3f} ({len(r)} joueurs)")
+    win_slopes(SE, RA, NO, fit)
+
+
+def win_slopes(SE, RA, NO, fit):
+    """Pentes de victoire (WIN_NOTE et WIN_PTS de build.py) : P(bleu gagne) = sigmoïde(a + pente x écart entre les moyennes des
+    cinq joueurs), sur les parties du test des transferts (notes de N, matchs de N+1 des effectifs remaniés), selon le niveau de
+    ligue où se joue la partie. Trois mesures : par point de note de saison ; par point avant conversion en note (x 200 : 1 =
+    pente du modèle de niveau d'équipe) ; par point de note attendue (droites réglées sur l'autre paire), à comparer à la pente
+    par point de note divisée par la pente de la droite, « majeure » ou « montée », comme le fait la page."""
+    raw = lambda n: ((n if n <= 88 else 88 + 11 * np.arctanh(min((n - 88) / 11, 0.999))) - B.SCALE_A) / B.SCALE_B
+    keep = {}; rows = []
+    for y in (2024, 2025):
+        G = T.test_set(y); S1 = SE[y + 1]; T.setup_year(y + 1)
+        try: q = S1['p'].drop_duplicates('gameid').set_index('gameid'); tr = q.league.where(~q.league.isin(S1['cups'])).map(lambda l: B.tier_of(l) if isinstance(l, str) else -1).reindex(G.index)
+        finally: T.setup_year(None)
+        low = RA[y].tier > 0; o = 2025 if y == 2024 else 2024
+        for mode in ('rift', 'mix', 'uni'):
+            n = NO[(mode, y)].reindex(RA[y].index); F = fit(mode, o)
+            val = pd.Series(np.where(low, F['low'][0] + F['low'][1] * n, F['maj'][0] + F['maj'][1] * n), index=n.index)
+            X = {k: T.diff_of(G, v, f'{y} {mode}') / 5 for k, v in (('note', n), ('pts', n.map(raw)), ('val', val))}
+            for lab, m in (('toutes', tr.notna().values), ('ligues majeures', (tr == 0).values), ('ligues inférieures', (tr > 0).values)):
+                keep[(mode, y, lab)] = {k: (x[m], G.y.values[m]) for k, x in X.items()}
+                sl = {k: T.fit_ab(x[m], G.y.values[m])[1] for k, x in X.items()}
+                bl = F['low'][1] if lab == 'ligues inférieures' else F['maj'][1]
+                rows.append({'calcul': mode, 'paire': f'{y}->{y + 1}', 'parties': lab, 'n': int(m.sum()), 'par point de note': sl['note'], 'par point x 200': 200 * sl['pts'],
+                             'par point de note attendue': sl['val'], 'prévu (note / droite)': sl['note'] / bl})
+    print('pentes de victoire'); print(pd.DataFrame(rows).round(3).to_string(index=False))
+    for lab in ('toutes', 'ligues majeures', 'ligues inférieures'):
+        for mode in ('rift', 'mix', 'uni'):
+            f = lambda k: T.fit_ab(*[np.concatenate([keep[(mode, y, lab)][k][i] for y in (2024, 2025)]) for i in (0, 1)])[1]
+            print(f'{mode}, {lab}, deux paires réunies : {f("note"):.4f} par point de note, {f("pts"):.6f} par point (x 200 : {200 * f("pts"):.3f}), {f("val"):.4f} par point de note attendue')
 
 
 if __name__ == '__main__':

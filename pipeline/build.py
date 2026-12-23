@@ -12,7 +12,7 @@ La note d'un joueur (1-100) = niveau de son équipe + écart individuel.
      fait en plus ou en moins de ce qu'on attend à son poste dans ce contexte.
   4. Note = niveau d'équipe + écart individuel, convertie sur une échelle 1-100 commune à toutes les ligues.
 """
-import json, os, sys, math
+import hashlib, json, os, subprocess, sys, math
 import numpy as np, pandas as pd
 import unified
 
@@ -21,6 +21,10 @@ RAW = sys.argv[1] if len(sys.argv) > 1 else 'data/raw'
 OUT = os.path.join(HERE, '..', 'app', 'data.json')
 META = json.load(open(os.path.join(HERE, 'leagues.json'), encoding='utf-8'))
 SEASONS = [2025, 2026]
+# Une saison qui commence n'entre dans la page qu'avec assez de joueurs notés (MIN_GAMES parties ou plus), au total et en ligue
+# majeure : avant, le calcul n'a presque rien à comparer (au 20 janvier 2026 : 260 parties, aucun joueur à 10 parties).
+MIN_SEASON_PLAYERS, MIN_SEASON_MAJORS = 300, 100
+LINES = os.path.join(HERE, 'proj_lines.json')   # droites « saison suivante » figées, voir projection_lines()
 
 # ----------------------------------------------------------------------------- réglages
 PTS_PER_LOGIT = 200      # écart de niveau moyen par joueur qui donne 73 % de victoire
@@ -34,23 +38,43 @@ SD_TEAM_BY_LEAGUE = {'LCK': 250.0, 'LPL': 250.0}
 CROSS_WEIGHT = 1.0
 # Poids de l'écart d'or de fin de partie dans le niveau des équipes (0 = résultat seul). À 0,5, il améliore la prédiction
 # des parties cachées sur les deux saisons, surtout des matchs entre ligues majeures (banc tools/bench_team_levels.py).
+# À 1 (décembre 2026, parties cachées par match, 2026, 2025 puis 2024) : -0,0011, -0,0014 et -0,0007 de log-loss sur l'ensemble, mais
+# +0,0010, -0,0016 et +0,0005 entre ligues, rien sur les playoffs cachés, et sur les transferts -0,0001 [-0,0004 ; +0,0002] et
+# -0,0002 [-0,0005 ; 0,0000] : gain ni net ni régulier là où la note est jugée, laissé à 0,5.
 GOLD_WEIGHT = 0.5
+WARMUP = 5               # premiers tours du calcul sur les seules victoires : l'or n'entre qu'une fois les niveaux à peu près placés
+CG_MIN = 0.5             # borne basse du lien niveau -> or (milliers d'or par logit, 4 à 6 en pratique) : jamais nul ni négatif
+MAX_ITER, STEP_MAX = 100, 1e-3   # plafond d'itérations ; au-delà de STEP_MAX au dernier tour, le calcul s'arrête en erreur
+# Étalement des niveaux autour de leur moyenne, figé. Il était réglé à chaque calcul sur des parties cachées une par une : les
+# autres parties du même Bo3 ou Bo5 aidaient à les prédire, et il sortait trop grand (1,05 à 1,09 en fin de saison, contre 1,00 à
+# 1,04 en cachant des matchs entiers ; jusqu'à 1,49 en février 2026, médiane des ligues majeures vers 99). Figé à 1, il prédit
+# mieux les 45 jours suivants aux 12 dates essayées (2024 à 2026). Un étalement réglé sur la suite de 2024 et 2025 (0,85, ou 0,78 à
+# 0,94 selon la date) donne sur 2026 -0,0016 [-0,0035 ; +0,0002] et -0,0011 [-0,0032 ; +0,0008], moins bien en mars : pas retenu
+# (python tools/bench_team_levels.py etalement).
+SPREAD_K = 1.0
 K_SHRINK = 12            # parties « fictives » au niveau moyen ajoutées à chaque joueur
 SIGMA_IND = 85.0         # points : un écart-type d'écart individuel (remesuré avec l'écart d'or : 80 à 85, contre 100 avant)
 SIGMA_FACET = 157.0      # points : un écart-type sur une facette (même rapport qu'avant avec SIGMA_IND)
 MIN_GAMES = 10
 # Période récente, version prudente : le niveau de l'équipe s'écarte moins de sa saison (SD_RECENT) et l'écart individuel
 # est complété par plus de parties de saison (K_RECENT_IND) que pour une note d'événement.
+# L'écart d'or y compte aussi, comme pour un événement : -0,0016, -0,0024 et -0,0027 de log-loss par rapport à 125 sans or
+# (tools/check_event_levels.py, 2024 à 2026).
 SD_RECENT, K_RECENT_IND = 125.0, 15
+Z_OPP = 1.0              # note unifiée : part de la correction des statistiques de départ selon la force de l'adversaire (0 = aucune)
 ROSTER_MIN_STARTERS = 3  # en dessous de 3 titulaires habituels sur 5 dans une coupe ou un tournoi, l'équipe est traitée à part
 REMANIEE = '#remaniee'
 # Ligues jouées en groupes de niveau (LPL, fin de saison LCK) : comparer les stats au sein de chaque groupe plutôt qu'à
 # toute la ligue. Testé en novembre 2026 et laissé désactivé : comparés à toute la ligue, les groupes faibles n'ont pas
 # de stats gonflées de façon régulière (tantôt au-dessus, tantôt en dessous), et l'activer remonte leurs joueurs de 0,2.
 GROUP_CONTEXT = False
-SCALE_A, SCALE_B = 61.84595432416337, 0.033837381038415035   # note = A + B × points (recalée le 15 novembre 2026 avec l'écart d'or : 80 = médiane des ligues majeures)
+SCALE_A, SCALE_B = 63.573108970895674, 0.03504312067197828   # note = A + B × points (voir la ligne « échelle fixe » affichée par le calcul)
 QUALIF_GAP_DAYS = 21     # jours sans match au-delà desquels un tournoi est coupé en « qualifications » puis tournoi
-SD_EVENT = 250.0         # points : à quel point le niveau d'une équipe peut s'écarter de sa saison sur un événement
+# Niveau d'équipe sur un événement ou une période : victoire et écart d'or à demi-poids (GOLD_WEIGHT), ramené vers la saison.
+# tools/check_event_levels.py (niveaux estimés sur la moitié des matchs, l'autre moitié prédite), écart à l'ancien réglage (250, sans
+# or), 2024, 2025 puis 2026 : 125 et or -0,0201, -0,0286 et -0,0334 ; 75 et or -0,0227, -0,0330 et -0,0372. 75 prédit un peu mieux,
+# mais une note d'événement raconte aussi ce tournoi-là : 125 garde l'essentiel du gain et plus de réaction.
+SD_EVENT = 125.0         # points : à quel point le niveau d'une équipe peut s'écarter de sa saison sur un événement
 K_EVENT_IND = 5          # parties de saison ajoutées à l'écart individuel d'un événement
 GAP_SAT = 250.0          # points : au-delà, un écart de niveau plus grand ne change presque plus les stats attendues
 SLOPE_K = 1500           # parties : poids du niveau supérieur quand on estime le lien stats / écart de niveau d'une compétition
@@ -103,13 +127,13 @@ WEIGHTS = {r: {f: round(v / sum(w.values()), 4) for f, v in w.items()} for r, w 
 # -0,00021 [-0,00056 ; +0,00012] : rien de mesurable, laissé à 0.
 FREE_KILL_W = 0.0
 # Bruit de mesure de la note Rift Scout : NOISE_C_RS / racine(parties), en points (tools/check_margins.py : saison refaite
-# sur deux moitiés de matchs, C = 424 en 2025 et 472 en 2026 ; le C d'une saison laisse 74 % et 64 % des joueurs de l'autre
-# à moins d'une marge, pour 68 % attendus). Sert au tri prudent du classement (note moins une marge).
-NOISE_C_RS = 448.0
+# sur deux moitiés de matchs, C = 400 en 2025 et 446 en 2026, décembre 2026 ; le C d'une saison laisse 74 % et 66 % des joueurs de
+# l'autre à moins d'une marge, pour 68 % attendus). Sert au tri prudent du classement (note moins une marge).
+NOISE_C_RS = 423.0
 # Décalage de la droite « montée » (note attendue en ligue majeure d'un joueur qui monte, onglets Transferts et Cracks), en
 # points. Les équipes avec des joueurs montés finissent un peu sous leur niveau attendu (−0,4 point, −1,9 en LEC avec deux
 # montés) ; à −1 le power ranking attendu reste aussi bien rangé (tools/bench_rosters.py, corrélation de rang 0,746 contre
-# 0,746, erreur 2,791 contre 2,799), au-delà il range moins bien. Choisi à −1 sur demande (avis général : GIANTX trop haut).
+# 0,746, erreur 2,791 contre 2,799), au-delà il range moins bien. Revu en décembre 2026 : 0, -1 et -2 dans le bruit, inchangé. Choisi à −1 sur demande (avis général : GIANTX trop haut).
 LOW_SHIFT = -1.0
 # Poids de la saison d'avant dans la note attendue d'un joueur déjà en ligue majeure dont la saison d'avant (15 parties ou
 # plus) s'est aussi jouée en ligue majeure : valeur de la droite + poids × (note d'avant − note). Sans constante : les
@@ -119,8 +143,18 @@ LOW_SHIFT = -1.0
 # Mixte 4,92 -> 4,91 et 4,85 -> 4,57 ; power ranking attendu à peu près inchangé (corrélation de rang 0,784 -> 0,775 et
 # 0,757 -> 0,754, erreur 2,96 -> 2,95 et 2,91 -> 2,90). Unifiée : 5,11 -> 5,19 (moins bien) et 5,27 -> 5,01, power ranking
 # 0,738 -> 0,744 et 2,90 -> 2,90 ; appliqué aussi, sur demande (22 novembre 2026), malgré la paire 2024 -> 2025.
-# Poids retenu : celui des deux paires réunies (0,245, 0,226 et 0,240 ; réglé sur une seule paire, de 0,09 à 0,43).
+# Poids retenu : celui des deux paires réunies (0,245, 0,226 et 0,240 ; réglé sur une seule paire, de 0,09 à 0,43). Remesuré en
+# décembre 2026 (étalement figé, statistiques corrigées de l'adversaire) : 0,216, 0,198 et 0,218, dans ce même intervalle, inchangé.
 PREV_WEIGHT = {'note': 0.25, 'nm': 0.23, 'nu': 0.24}
+# Chances de victoire d'après la moyenne des notes de saison des cinq joueurs, par calcul de la note : log-odds par point de note
+# (WIN_NOTE) et par point avant conversion en note (WIN_PTS, x 200 : 0,76, 0,76 et 0,81, contre 1 pour le niveau d'une équipe
+# établie : les notes d'une saison annoncent moins bien la suivante). Réglées sur les parties de ligue majeure du test des
+# transferts, paires 2024 -> 2025 et 2025 -> 2026 réunies (tools/bench_next_modes.py, décembre 2026 ; de 0,092 à 0,130 selon la
+# paire). En ligue inférieure la pente mesurée est la même au bruit près (0,106, 0,104 et 0,105) : c'est la droite « montée » qui
+# change le point de note attendue. Pente par point de note attendue = WIN_NOTE / pente de la droite, vérifié sur les deux
+# niveaux de ligue (0,180 prévu pour 0,189 mesuré et 0,110 pour 0,112 en majeure, 0,138 pour 0,140 et 0,229 pour 0,223 dessous).
+WIN_NOTE = {'note': 0.110, 'nm': 0.111, 'nu': 0.116}
+WIN_PTS = {'note': 0.003808, 'nm': 0.003821, 'nu': 0.004038}
 if FREE_KILL_W: FACETS['fight'] = {**FACETS['fight'], 'free_kr': FREE_KILL_W}
 TL_STATS = {'nwd_pm', 'obj_part', 'free_kr'}
 CHAMP_ADJ = ['nwd_pm', 'obj_part', 'free_kr', 'dpm', 'damageshare', 'dmg_per_gold', 'kshare', 'cspm', 'earned gpm', 'earnedgoldshare', 'vspm', 'wcpm', 'cwpm', 'wpm',
@@ -143,6 +177,11 @@ def tier_of(lg):
     return 1
 
 
+def ranked(x):
+    """Effectifs par valeur, du plus au moins fréquent ; à égalité, ordre alphabétique (value_counts ne garantit rien)."""
+    return x.value_counts().sort_index(kind='stable').sort_values(ascending=False, kind='stable')
+
+
 # ----------------------------------------------------------------------------- chargement
 NEIGHBOR = {'PRM2': {'PRM'}, 'NXT': {'NL', 'LFL'}, 'AL2': {'AL'}, 'BAS': {'PRM', 'LFL', 'NL'}, 'IEL': set()}   # ligues voisines (voir add_lp_games)
 
@@ -159,7 +198,7 @@ def add_lp_games(d, year):
     if not len(L): return d
     # Parties récentes d'une ligue qu'Oracle's Elixir couvre : même segment et même indicateur de playoffs que ses dernières parties
     # dans cette ligue, pour qu'elles rejoignent le même événement (la finale des Worlds dans « Worlds », pas « Worlds Main Event »).
-    last = d.sort_values('date').groupby('league')[['split', 'playoffs']].last()
+    last = d.sort_values(['date', 'gameid'], kind='stable').groupby('league')[['split', 'playoffs']].last()
     known = L.league.isin(last.index)
     L.loc[known, 'split'] = L.loc[known, 'league'].map(last.split)
     L.loc[known, 'playoffs'] = L.loc[known, 'league'].map(last.playoffs)
@@ -174,7 +213,7 @@ def add_lp_games(d, year):
     # relier à la même équipe chez Oracle's Elixir ou dans une autre ligue
     L['teamname'] = L.teamname.str.replace(r'\s*\((?:\d{4} )?[^()]* Team\)$', '', regex=True)
     L['teamid'] = np.where(L.teamid.astype(str).str.startswith('lp:'), 'lp:' + L.teamname.astype(str), L.teamid)
-    tm = d[d.position == 'team'].assign(k=low(d.teamname)).groupby(['k', 'teamid']).gameid.nunique().reset_index().sort_values('gameid').drop_duplicates('k', keep='last')
+    tm = d[d.position == 'team'].assign(k=low(d.teamname)).groupby(['k', 'teamid']).gameid.nunique().reset_index().sort_values(['gameid', 'teamid'], kind='stable').drop_duplicates('k', keep='last')
     L['teamid'] = low(L.teamname).map(dict(zip(tm.k, tm.teamid))).fillna(L.teamid)
     # Joueurs : même pseudo et même poste, pseudo unique chez Oracle's Elixir. Pour une ligue que seul Leaguepedia couvre, il faut
     # en plus que le joueur d'Oracle's Elixir soit passé par une ligue voisine (NEIGHBOR) : sinon deux homonymes de pays
@@ -182,13 +221,30 @@ def add_lp_games(d, year):
     pl = d[d.position != 'team'].dropna(subset=['playerid']).assign(k=low(d.playername))
     one = pl.groupby(['k', 'position']).playerid.agg(lambda x: x.iloc[0] if x.nunique() == 1 else None).dropna()
     lgs = pl.groupby('playerid').league.agg(set)
-    def link(name, pos, lg, pid):
+    # Seul autre rapprochement sûr : même équipe, même poste, même pseudo, même saison. Une équipe qu'Oracle's Elixir connaît
+    # sans identifiant (« NEO ZEPHYR » en Nexus League 2025, « FUSE » en Road of Legends 2026) garde ici un identifiant « lp: » ;
+    # si au moins 3 de ses joueurs ont le même pseudo au même poste dans l'équipe de même nom, c'est la même équipe, et ces
+    # joueurs-là sont les mêmes (7 joueurs en 2025-2026). Tout autre pseudo partagé (environ 130 couples pseudo-poste en 2026,
+    # dont de vrais homonymes : « Fisher » en LCK et en Prime League 2) reste séparé : rien ne prouve que c'est la même personne.
+    noid = pl[pl.teamid.isna()].assign(tk=low(pl.teamname)).groupby(['tk', 'k', 'position']).playerid.agg(lambda x: x.iloc[0] if x.nunique() == 1 else None).dropna()
+    lpt = L[pl_ & L.teamid.astype(str).str.startswith('lp:')]
+    same = {key: noid[key] for key in sorted(set(zip(low(lpt.teamname), low(lpt.playername), lpt.position))) if key in noid.index}
+    n_same = pd.Series([key[0] for key in same], dtype=object).value_counts()
+    same = {key: v for key, v in same.items() if n_same[key[0]] >= 3}
+    stk = {key[0] for key in same}
+    names = {k: v for k, v in zip(low(d.teamname), d.teamname) if k in stk}   # nom exact chez Oracle's Elixir = identifiant de l'équipe (load)
+
+    def link(name, pos, lg, pid, team):
+        if (team, name, pos) in same: return same[(team, name, pos)]
         o = one.get((name, pos))
         if o is None: return f'{pid}@{lg}'
         if lg in NEIGHBOR and not (lgs.get(o, set()) & NEIGHBOR[lg]): return f'{pid}@{lg}'
         return o
-    L['playerid'] = [link(n, po, lg, pid) for n, po, lg, pid in zip(low(L.playername), L.position, L.league, L.playerid)]
+    L['playerid'] = [link(n, po, lg, pid, tm_) for n, po, lg, pid, tm_ in zip(low(L.playername), L.position, L.league, L.playerid, low(L.teamname))]
     L.loc[L.position == 'team', 'playerid'] = np.nan
+    if same:
+        m = L.teamid.astype(str).str.startswith('lp:') & low(L.teamname).isin(names); L.loc[m, 'teamid'] = low(L.teamname)[m].map(names)
+        print(f'{year} : joueurs reliés par leur équipe (même nom, même poste, même pseudo)', sorted({k[1] for k in same}))
     print(f'{year} : {L.gameid.nunique()} parties ajoutées depuis Leaguepedia', L.drop_duplicates('gameid').league.value_counts().to_dict())
     return pd.concat([d, L[[c for c in L.columns if c in d.columns]]], ignore_index=True)
 
@@ -199,14 +255,15 @@ def load(year):
     d = add_lp_games(d, year)
     d['league'] = d['league'].map(lambda x: META['canon'].get(x, x))
     d['date'] = pd.to_datetime(d['date'], errors='coerce')
-    d = d.drop_duplicates(['gameid', 'participantid']).dropna(subset=['result', 'date']).copy()
+    d = d.drop_duplicates(['gameid', 'participantid']).dropna(subset=['result', 'date'])
+    d = d.sort_values(['date', 'gameid', 'participantid'], kind='stable').reset_index(drop=True)   # ordre des lignes du fichier sans effet sur les notes
     d['tid'] = d.teamid.fillna(d.teamname)
     # Une même équipe enregistrée sous deux identifiants (même nom, même ligue) : on garde le plus fréquent.
     tn = d[d.position == 'team'].groupby(['teamname', 'league', 'tid']).gameid.nunique().reset_index()
     canon = {}
     for (name, lg), q in tn.groupby(['teamname', 'league']):
         if len(q) > 1:
-            keep = q.sort_values('gameid').tid.iloc[-1]
+            keep = q.sort_values(['gameid', 'tid'], kind='stable').tid.iloc[-1]
             for x in q.tid:
                 if x != keep: canon[x] = keep
     if canon: d['tid'] = d.tid.replace(canon)
@@ -221,7 +278,7 @@ def load(year):
     key = p.assign(low=p.playername.str.lower()).groupby(['low', 'tid', 'position']).pid
     multi = key.nunique(); canon = {}
     for (low, tid, pos) in multi[multi > 1].index:
-        ids = p[(p.playername.str.lower() == low) & (p.tid == tid) & (p.position == pos)].pid.value_counts()
+        ids = p[(p.playername.str.lower() == low) & (p.tid == tid) & (p.position == pos)].pid.pipe(ranked)
         for other in ids.index[1:]: canon[other] = ids.index[0]
     if canon: p['pid'] = p.pid.replace(canon)
     p['role'] = p.position.map(ROLE)
@@ -241,32 +298,17 @@ def load(year):
 
 
 def team_levels(t, cups, prior):
-    """Niveau des équipes. L'écart d'or resserre les niveaux : on les ré-étale d'un facteur unique, réglé sur des parties
-    cachées (5 parts), pour que les probabilités de victoire annoncées (écart de niveau / PTS_PER_LOGIT) restent justes."""
+    """Niveau des équipes : _levels_core, avec un étalement fixe SPREAD_K autour de la moyenne (voir en tête de fichier)."""
     R, home, lvl, side, se = _levels_core(t, cups, prior)
-    if not GOLD_WEIGHT: return R, home, lvl, side, se
-    b = t[t.side == 'Blue'].set_index('gameid'); r = t[t.side == 'Red'].set_index('gameid').reindex(b.index)
-    fold = pd.Series(np.random.default_rng(0).integers(0, 5, len(b)), index=b.index)
-    D, Y = [], []
-    for k_ in range(5):
-        Rk = _levels_core(t[t.gameid.map(fold) != k_], cups, prior)[0]
-        te = b[fold == k_]; rr = r.loc[te.index]; ok = te.tid.isin(Rk.index).values & rr.tid.isin(Rk.index).values
-        D.append((te.tid[ok].map(Rk).values - rr.tid[ok].map(Rk).values) / PTS_PER_LOGIT); Y.append(te.result.values[ok].astype(float))
-    d, y = np.concatenate(D), np.concatenate(Y); k, s0 = 1.0, side
-    for _ in range(30):
-        mu = 1 / (1 + np.exp(-(k * d + s0))); w1 = mu * (1 - mu)
-        g1 = np.array([np.dot(d, y - mu), np.sum(y - mu)])
-        H1 = np.array([[np.dot(w1 * d, d), np.dot(w1, d)], [np.dot(w1, d), w1.sum()]])
-        st = np.linalg.solve(H1, g1); k += st[0]; s0 += st[1]
-        if abs(st).max() < 1e-8: break
+    if SPREAD_K == 1.0: return R, home, lvl, side, se
     m0 = R.mean()
-    return m0 + k * (R - m0), home, {l: m0 + k * (v - m0) for l, v in lvl.items()}, float(s0), se * k
+    return m0 + SPREAD_K * (R - m0), home, {l: m0 + SPREAD_K * (v - m0) for l, v in lvl.items()}, side, se * SPREAD_K
 
 
 def detect_cups(t, min_teams=3, share=0.5):
     """Compétitions où la plupart des équipes jouent surtout ailleurs (Worlds, MSI, coupes...)."""
     g = t.groupby(['tid', 'league']).gameid.nunique().reset_index()
-    home = g.sort_values('gameid').groupby('tid').league.last()
+    home = g.sort_values(['gameid', 'league'], kind='stable').groupby('tid').league.last()
     q = t.drop_duplicates(['tid', 'league']).copy()
     q['foreign'] = q.tid.map(home) != q.league
     s = q.groupby('league').agg(n=('tid', 'size'), f=('foreign', 'mean'))
@@ -274,9 +316,15 @@ def detect_cups(t, min_teams=3, share=0.5):
 
 
 # ----------------------------------------------------------------------------- niveau des équipes
+def gold_link(eta, gd):
+    """Écart d'or attendu par unité d'écart de niveau (logit), et sa dispersion autour de cette attente."""
+    cg = max(CG_MIN, float(np.dot(eta, gd) / np.dot(eta, eta)))
+    return cg, float(np.std(gd - cg * eta))
+
+
 def _levels_core(t, cups, prior):
     dom = t[~t.league.isin(cups)]
-    home = dom.groupby(['tid', 'league']).gameid.nunique().reset_index().sort_values('gameid').groupby('tid').league.last()
+    home = dom.groupby(['tid', 'league']).gameid.nunique().reset_index().sort_values(['gameid', 'league'], kind='stable').groupby('tid').league.last()
     teams = sorted(t.tid.unique())
     home = home.reindex(teams)
     # une équipe remaniée est rattachée à la ligue de l'équipe dont elle porte le nom
@@ -309,16 +357,18 @@ def _levels_core(t, cups, prior):
     gd = ((b.totalgold.values - r.totalgold.values) / 1000.0).clip(-25, 25) if GOLD_WEIGHT else None
     okg = ~np.isnan(gd) if gd is not None else None
     beta = np.zeros(X.shape[1]); cg, sg = 1.0, 1.0
-    for it in range(40):
+    for it in range(MAX_ITER):
+        gold = gd is not None and it >= WARMUP
         eta = off + X @ beta; mu = 1 / (1 + np.exp(-eta)); w = gw * mu * (1 - mu)
         H = X.T @ (X * w[:, None]) + np.diag(pen); gr = X.T @ (gw * (y - mu)) - pen * beta
-        if gd is not None:
-            if it:      # lien entre écart de niveau et écart d'or, réestimé à chaque tour
-                e2 = eta[okg]; cg = float(np.dot(e2, gd[okg]) / np.dot(e2, e2)); sg = float(np.std(gd[okg] - cg * e2))
+        if gold:        # lien entre écart de niveau et écart d'or, réestimé à chaque tour
+            cg, sg = gold_link(eta[okg], gd[okg])
             lam = GOLD_WEIGHT * cg ** 2 / sg ** 2
             Xg = X[okg]; H += lam * Xg.T @ Xg; gr += lam * Xg.T @ (gd[okg] / cg - (off[okg] + Xg @ beta))
         step = np.linalg.solve(H, gr); beta += step
-        if np.abs(step).max() < 1e-6: break
+        if np.abs(step).max() < 1e-6 and (gold or gd is None): break
+    if not np.abs(step).max() <= STEP_MAX:
+        raise RuntimeError(f"niveau des équipes : pas de convergence après {it + 1} tours (dernier pas {np.abs(step).max():.3g} points)")
     # marge d'incertitude sur le niveau de chaque équipe (écart-type, en points) : plus large pour une équipe qui a peu
     # joué, ou jamais contre une autre ligue (son niveau dépend alors entièrement de celui, incertain, de sa ligue)
     cov = np.linalg.inv(H)
@@ -422,6 +472,12 @@ def to_note(pts, a, b):
     return float(np.clip(x, 1, 99))
 
 
+def half_margin(pts, se, a, b):
+    """Marge d'un niveau d'équipe en points de note : demi-écart entre les notes à une marge au-dessus et en dessous, donc tassée
+    comme la note au-dessus de 88."""
+    return float('nan') if pd.isna(pts) or pd.isna(se) else (to_note(pts + se, a, b) - to_note(pts - se, a, b)) / 2
+
+
 # ----------------------------------------------------------------------------- une saison
 def season(year, prior):
     p, t = load(year)
@@ -432,7 +488,7 @@ def season(year, prior):
     # aligne au plus ROSTER_MIN_STARTERS - 1 de ses 5 titulaires habituels, elle est traitée comme une équipe à part
     # (identifiant suffixé par REMANIEE), avec son propre niveau, rattachée à la même ligue.
     dom_ = p[~p.league.isin(cups)]
-    st_ = dom_.groupby(['tid', 'pid']).gameid.nunique().reset_index().sort_values('gameid', ascending=False)
+    st_ = dom_.groupby(['tid', 'pid']).gameid.nunique().reset_index().sort_values(['gameid', 'pid'], ascending=[False, True], kind='stable')
     st_ = st_[st_.groupby('tid').gameid.transform('max') >= 10].groupby('tid').head(5).groupby('tid').pid.agg(set)
     p['_st'] = [pid in st_.get(tid, ()) for pid, tid in zip(p.pid, p.tid)]
     n_st = p.groupby(['gameid', 'tid'])._st.transform('sum')
@@ -447,9 +503,12 @@ def season(year, prior):
     p = features(p, t)
     opp = t[['gameid', 'tid']].rename(columns={'tid': 'opp'})
     p = p.merge(opp, on='gameid'); p = p[p.tid != p.opp].reset_index(drop=True)
+    # écart d'or de l'équipe en fin de partie (milliers, borné comme dans _levels_core), du point de vue du joueur
+    gold = t.set_index(['gameid', 'tid']).totalgold; at = lambda c: gold.reindex(pd.MultiIndex.from_arrays([p.gameid, p[c]])).values
+    p['team_gd'] = ((at('tid') - at('opp')) / 1000.0).clip(-25, 25)
     p['R_own'] = p.tid.map(R); p['R_opp'] = p.opp.map(R); p['dR'] = p.R_own - p.R_opp
     # poste principal
-    main = p.groupby(['pid', 'role']).size().reset_index(name='n').sort_values('n').groupby('pid').role.last()
+    main = p.groupby(['pid', 'role']).size().reset_index(name='n').sort_values(['n', 'role'], kind='stable').groupby('pid').role.last()
     off_role = p[p.role != p.pid.map(main)].groupby('pid').size()
     # Les parties jouées à un autre poste comptent aussi : leurs stats sont comparées aux joueurs de CE poste (z-scores et
     # poids par poste), donc elles se mélangent sans biais à celles du poste principal. Le style de jeu et les stats
@@ -551,7 +610,7 @@ def season(year, prior):
     for ev in [e for e in p.event.unique() if ', qualifications ' in e]:
         m = p.event == ev
         homes = p.loc[m, 'own_home'].dropna()
-        if len(homes): p.loc[m, 'ctx'] = homes.value_counts().index[0]
+        if len(homes): p.loc[m, 'ctx'] = ranked(homes).index[0]
 
     F = zscores(p)
     facets = list(FACETS)
@@ -591,13 +650,21 @@ def season(year, prior):
     # unifiée (pipeline/unified.py), où ce sont les résultats des parties qui font la part du niveau d'équipe.
     zv = F[facets].values.astype(float); okz = ~np.isnan(zv); dz = np.where(okz, wmat, 0).sum(1)
     p['c_raw'] = np.where(dz >= 0.5, np.where(okz, zv * wmat, 0).sum(1) / dz.clip(min=1e-9), np.nan)
+    # L'indice compare le joueur à la moyenne de la compétition sans dire qui il affronte : dans une coupe, un joueur d'une
+    # ligue faible paraît moins bon que dans sa ligue, un joueur de LCK meilleur. On lui rend s_poste x (niveau de l'adversaire
+    # - niveau de sa ligue), s_poste étant la pente de l'indice selon l'écart de niveau entre les deux équipes.
+    if Z_OPP:
+        x_ = (p.R_opp - p.tid.str.replace(REMANIEE, '', regex=False).map(team_home).map(lg_lvl)).fillna(0.0)
+        for ro, q in p.groupby('role'):
+            b_, _ = fit(q.dR, q.c_raw)
+            if b_ is not None: p.loc[q.index, 'c_raw'] = q.c_raw + Z_OPP * b_ * x_.loc[q.index]
     # ligue et équipe actuelles du joueur
     # Équipe et ligue affichées = celles de ses dernières parties de LIGUE de la saison. Un joueur passé d'une ligue à une
     # autre en cours d'année est rangé avec sa dernière équipe de ligue. S'il a ensuite joué un tournoi ou une coupe avec
     # une autre équipe (équipe de tournoi, transfert d'intersaison), on le signale à part (team_last) sans changer sa ligue.
     mode = lambda x: x.mode().iloc[0]
-    dom = p[~p.league.isin(cups)].sort_values('date')
-    last = p.sort_values('date').groupby('pid').agg(name=('playername', 'last'), tid_last=('tid', 'last'), team_last=('teamname', 'last'),
+    dom = p[~p.league.isin(cups)].sort_values(['date', 'gameid'], kind='stable')
+    last = p.sort_values(['date', 'gameid'], kind='stable').groupby('pid').agg(name=('playername', 'last'), tid_last=('tid', 'last'), team_last=('teamname', 'last'),
                                                     last_date=('date', 'max'), role=('role', 'last'))
     dl = dom.groupby('pid').agg(tid=('tid', 'last'), team=('teamname', 'last'))
     last = last.join(dl)
@@ -617,6 +684,7 @@ def season(year, prior):
     n = g.size()
     A = pd.DataFrame({'n': n, 'T': g.R_own.mean(), 'Ropp': g.R_opp.mean(), 'c': g.c.mean(), 'c_raw': g.c_raw.mean()})
     shr = A.n / (A.n + K_SHRINK)
+    A['nl'] = (p.z_lane.isna() | p.z_early.isna()).groupby(p.pid).mean()   # part des parties sans stats de lane (LPL 2025, Demacia Cup 2026)
     A['c_s'] = A.c * shr
     for f in facets: A['r_' + f] = g['r_' + f].mean() * (g['r_' + f].count() / (g['r_' + f].count() + K_SHRINK))
     A['role'] = last.role; A = A.dropna(subset=['role'])
@@ -684,13 +752,25 @@ def season(year, prior):
     A['off_role'] = off_role.reindex(A.index).fillna(0).astype(int)
     A = A.dropna(subset=['league', 'pts'])
     A['tier'] = A.league.map(tier_of)
-    return dict(p=p, A=A, R=R, lvl=lg_lvl, cups=cups, Sz=Sz, team_home=team_home, team_recent=team_recent, R_se=R_se, sd_c=sd_c, t=t, slopes=slopes, side=side_adv)
+    return dict(p=p, A=A, R=R, lvl=lg_lvl, cups=cups, Sz=Sz, team_home=team_home, team_recent=team_recent, R_se=R_se, sd_c=sd_c, t=t, slopes=slopes, side=side_adv,
+                gold=season_gold(p, R, side_adv))
 
 
-def event_levels(p, R, side_adv):
-    """Niveau de chaque équipe sur chaque événement. Même modèle de victoire que sur la saison, relancé sur les seules
-    parties de l'événement : toutes les équipes sont estimées ensemble, donc battre une équipe compte selon ce que
-    cette équipe a fait dans ce même événement. Le niveau de saison ne sert que de point de départ, faible."""
+def season_gold(p, R, side_adv):
+    """Lien écart de niveau -> écart d'or mesuré sur toute la saison (gold_link), pour les niveaux d'événement et de période :
+    sur les seules parties d'un tournoi il serait trop incertain."""
+    b = p[p.side == 'Blue'].drop_duplicates('gameid')
+    eta = (b.tid.map(R).values - b.opp.map(R).values) / PTS_PER_LOGIT + side_adv; gd = b.team_gd.values.astype(float)
+    ok = ~np.isnan(eta) & ~np.isnan(gd)
+    return gold_link(eta[ok], gd[ok]) if ok.sum() > 50 else None
+
+
+def event_levels(p, R, side_adv, gold=None, sd=None, gw=None):
+    """Niveau de chaque équipe sur chaque événement. Même modèle que sur la saison (victoire, et écart d'or à demi-poids),
+    relancé sur les seules parties de l'événement : toutes les équipes sont estimées ensemble, donc battre une équipe compte
+    selon ce que cette équipe a fait dans ce même événement. Le niveau de saison sert de point de départ, et le niveau de
+    l'événement s'en écarte de SD_EVENT points environ. gold : lien niveau -> or de la saison (season_gold)."""
+    sd = SD_EVENT if sd is None else sd; gw = GOLD_WEIGHT if gw is None else gw
     out = {}
     g = p.drop_duplicates(['gameid', 'tid'])
     for ev, q in g.groupby('event'):
@@ -702,10 +782,12 @@ def event_levels(p, R, side_adv):
         X[rows, b.tid.map(ti).values] = 1 / PTS_PER_LOGIT; X[rows, r.tid.map(ti).values] = -1 / PTS_PER_LOGIT
         off = (b.tid.map(R).values - r.tid.map(R).values) / PTS_PER_LOGIT + side_adv
         y = b.result.values.astype(float); d = np.zeros(len(teams))
-        for _ in range(25):
-            mu = 1 / (1 + np.exp(-(off + X @ d))); w = mu * (1 - mu)
-            H = X.T @ (X * w[:, None]) + np.eye(len(teams)) / SD_EVENT ** 2
-            step = np.linalg.solve(H, X.T @ (y - mu) - d / SD_EVENT ** 2); d += step
+        gd = b.team_gd.values.astype(float); okg = ~np.isnan(gd); Xg = X[okg]
+        cg, lam = (gold[0], gw * gold[0] ** 2 / gold[1] ** 2) if gold and gw else (1.0, 0.0)
+        for _ in range(50):
+            eta = off + X @ d; mu = 1 / (1 + np.exp(-eta)); w = mu * (1 - mu)
+            H = X.T @ (X * w[:, None]) + np.eye(len(teams)) / sd ** 2 + lam * Xg.T @ Xg
+            step = np.linalg.solve(H, X.T @ (y - mu) - d / sd ** 2 + lam * Xg.T @ (gd[okg] / cg - eta[okg])); d += step
             if np.abs(step).max() < 1e-6: break
         for t, i in ti.items(): out[(ev, t)] = R[t] + d[i]
     return out
@@ -713,7 +795,7 @@ def event_levels(p, R, side_adv):
 
 def event_table(S):
     p, A, R = S['p'], S['A'], S['R']
-    lv = event_levels(p, R, S['side'])
+    lv = event_levels(p, R, S['side'], S['gold'])
     p = p.assign(R_ev=[lv.get(k, r) for k, r in zip(zip(p.event, p.tid), p.R_own)])
     g = p.groupby(['pid', 'event'])
     E = g.agg(n=('c', 'size'), csum=('c', 'sum'), cn=('c', 'count'), win=('result', 'mean'), wins=('result', 'sum'), Ropp=('R_opp', 'mean'),
@@ -738,10 +820,10 @@ def subset_rows(S, kind):
     if kind == 'league': return p[p.scope == 'ligue'].assign(key=lambda d: d.league)
     if kind == 'stint':
         p = p.assign(tid=p.tid.str.replace(REMANIEE, '', regex=False)); return p.assign(key=p.tid)
-    if kind == 'form': return p.sort_values('date').groupby('pid').tail(15).assign(key='form')
+    if kind == 'form': return p.sort_values(['date', 'gameid'], kind='stable').groupby('pid').tail(15).assign(key='form')
     if kind == 'recent':
         lg = p[p.scope == 'ligue']
-        last_ev = lg.sort_values('date').groupby('pid').event.last()
+        last_ev = lg.sort_values(['date', 'gameid'], kind='stable').groupby('pid').event.last()
         start = lg[lg.event == lg.pid.map(last_ev)].groupby('pid').date.min()
         q = p[p.date >= p.pid.map(start)]; n = q.groupby('pid').size()
         return q[q.pid.isin(n[n >= 8].index)].assign(key='recent')
@@ -756,7 +838,7 @@ def tier_table(S):
     g = q.groupby(['pid', 'tier'])
     T = g.agg(n=('c', 'size'), csum=('c', 'sum'), cn=('c', 'count'), T=('R_own', 'mean')).reset_index()
     # équipe et ligue affichées : le couple le plus joué à ce niveau (pas l'équipe de la dernière partie avec la ligue la plus fréquente)
-    main = q.groupby(['pid', 'tier', 'teamname', 'league']).size().rename('k').reset_index().sort_values('k').drop_duplicates(['pid', 'tier'], keep='last')
+    main = q.groupby(['pid', 'tier', 'teamname', 'league']).size().rename('k').reset_index().sort_values(['k', 'teamname', 'league'], kind='stable').drop_duplicates(['pid', 'tier'], keep='last')
     T = T.merge(main.rename(columns={'teamname': 'team'})[['pid', 'tier', 'team', 'league']], on=['pid', 'tier'])
     T = T[(T.n >= 5) & T.pid.isin(A.index)]
     T['I'] = (T.csum / (T.cn + K_SHRINK)) / S['sd_c'].reindex(A.role.reindex(T.pid).values).values
@@ -781,33 +863,44 @@ def stint_table(S):
     """note d'un joueur avec chacune de ses équipes de la saison (toutes compétitions) : même calcul que la note de saison."""
     A = S['A']
     p = subset_rows(S, 'stint'); dom = p[p.scope == 'ligue']   # une équipe et sa version remaniée = un seul passage
-    lg = dom.groupby(['pid', 'tid']).league.agg(lambda x: ', '.join(x.value_counts().index)).rename('lg')   # ses ligues avec cette équipe, la principale d'abord
+    lg = dom.groupby(['pid', 'tid']).league.agg(lambda x: ', '.join(ranked(x).index)).rename('lg')   # ses ligues avec cette équipe, la principale d'abord
     g = p.groupby(['pid', 'tid'])
     T = g.agg(n=('c', 'size'), csum=('c', 'sum'), cn=('c', 'count'), T=('R_own', 'mean'), win=('result', 'mean'), team=('teamname', 'last'),
               start=('date', 'min'), end=('date', 'max')).join(lg).reset_index()
     T = T[(T.n >= 3) & T.pid.isin(A.index)]
     T['I'] = (T.csum / (T.cn + K_SHRINK)) / S['sd_c'].reindex(A.role.reindex(T.pid).values).values
     T['pts'] = T['T'] + SIGMA_IND * T.I
-    return T.sort_values('start')
+    return T.sort_values(['start', 'tid'], kind='stable')
+
+
+def window_deltas(q, side_adv, sd, gold=None, gw=None):
+    """Écart du niveau de l'équipe à sa saison sur les seules parties q de chaque joueur (adversaires à leur niveau de saison),
+    ramené vers 0 avec l'écart-type sd : victoire, et écart d'or à demi-poids, comme event_levels."""
+    gw = GOLD_WEIGHT if gw is None else gw
+    cg, lam = (gold[0], gw * gold[0] ** 2 / gold[1] ** 2) if gold and gw else (1.0, 0.0)
+    out = {}
+    for pid, g in q.groupby('pid'):
+        off = (g.R_own.values - g.R_opp.values) / PTS_PER_LOGIT + np.where(g.side.values == 'Blue', side_adv, -side_adv)
+        y = g.result.values.astype(float); gd = g.team_gd.values.astype(float); okg = ~np.isnan(gd); d = 0.0
+        for _ in range(50):
+            eta = off + d / PTS_PER_LOGIT; mu = 1 / (1 + np.exp(-eta))
+            grad = ((y - mu).sum() + lam * (gd[okg] / cg - eta[okg]).sum()) / PTS_PER_LOGIT - d / sd ** 2
+            hess = ((mu * (1 - mu)).sum() + lam * okg.sum()) / PTS_PER_LOGIT ** 2 + 1 / sd ** 2
+            step = grad / hess; d += step
+            if abs(step) < 1e-6: break
+        out[pid] = d
+    return out
 
 
 def window_notes(S, q, sd=None, k_ind=None):
     """Note sur un sous-ensemble de parties de chaque joueur, avec la même logique que les notes d'événement : niveau de
-    l'équipe réestimé sur ces parties (adversaires à leur niveau de saison, a priori faible SD_EVENT), écart individuel
-    complété par K_EVENT_IND parties de saison."""
-    A = S['A']; sd = sd or SD_EVENT; k_ind = K_EVENT_IND if k_ind is None else k_ind
+    l'équipe réestimé sur ces parties (window_deltas), écart individuel complété par K_EVENT_IND parties de saison."""
+    A = S['A']; k_ind = K_EVENT_IND if k_ind is None else k_ind
+    q = q[q.pid.isin(A.index)]; D = window_deltas(q, S['side'], sd or SD_EVENT, S['gold'])
     out = {}
-    for pid, g in q[q.pid.isin(A.index)].groupby('pid'):
-        off = (g.R_own.values - g.R_opp.values) / PTS_PER_LOGIT + np.where(g.side.values == 'Blue', S['side'], -S['side'])
-        y = g.result.values.astype(float); d = 0.0
-        for _ in range(20):
-            mu = 1 / (1 + np.exp(-(off + d / PTS_PER_LOGIT)))
-            grad = (y - mu).sum() / PTS_PER_LOGIT - d / sd ** 2
-            hess = (mu * (1 - mu)).sum() / PTS_PER_LOGIT ** 2 + 1 / sd ** 2
-            step = grad / hess; d += step
-            if abs(step) < 1e-4: break
+    for pid, g in q.groupby('pid'):
         ind = (g.c.sum() + k_ind * A.c_s[pid]) / (g.c.count() + k_ind) / S['sd_c'][A.role[pid]]
-        out[pid] = g.R_own.mean() + d + SIGMA_IND * ind
+        out[pid] = g.R_own.mean() + D[pid] + SIGMA_IND * ind
     return pd.Series(out, dtype=float)
 
 
@@ -822,7 +915,7 @@ def recent_table(S):
     et le nom du split."""
     p = S['p']
     lg = p[p.scope == 'ligue']
-    last_ev = lg.sort_values('date').groupby('pid').event.last()
+    last_ev = lg.sort_values(['date', 'gameid'], kind='stable').groupby('pid').event.last()
     start = lg[lg.event == lg.pid.map(last_ev)].groupby('pid').date.min()
     q = subset_rows(S, 'recent'); n = q.groupby('pid').size()
     pts = window_notes(S, q, sd=SD_RECENT, k_ind=K_RECENT_IND)
@@ -903,10 +996,11 @@ def lr_event_notes(y, A, p, lr_note, lr_k):
     (competition_points - season_points) × même facteur d'échelle. Compétitions de LoL Ratings (\"LEC Versus · saison
     régulière\", \"LEC Versus · playoffs\") réunies par nom et reliées à un événement Rift Scout par sa ligue et son segment ;
     joueurs reliés par le pseudo et le poste (un seul joueur de ce pseudo à ce poste)."""
-    lr_dir = os.environ.get('LOL_RATINGS', os.path.join(HERE, '..', '..', 'LoL-ratings'))
-    f = os.path.join(lr_dir, 'results', f'competitions_{y}.csv')
-    if not os.path.exists(f): f = os.path.join(HERE, f'lr_competitions_{y}.csv')
-    if not os.path.exists(f): return {}
+    f = os.path.join(HERE, f'lr_competitions_{y}.csv')      # versionné : même résultat en local et en mise à jour automatique
+    if not os.path.exists(f):
+        f = os.path.join(os.environ.get('LOL_RATINGS', os.path.join(HERE, '..', '..', 'LoL-ratings')), 'results', f'competitions_{y}.csv')
+        if not os.path.exists(f): return {}
+        print(f'{y} : pipeline/lr_competitions_{y}.csv absent, notes par compétition lues dans {f}')
     C = pd.read_csv(f)
     C['base'] = C.competition.str.split(' · ').str[0].map(lambda x: LR_ALIAS.get(x, x))
     C['dw'] = (C.competition_points - C.season_points) * C.games
@@ -1004,18 +1098,107 @@ def r1(x, k=1):
     return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), k)
 
 
+CALCS = {'rift': 'note', 'mix': 'nm', 'uni': 'nu'}
+
+
+def season_ready(y):
+    """La saison a-t-elle assez de joueurs notés pour entrer dans la page ? (MIN_SEASON_PLAYERS, MIN_SEASON_MAJORS)"""
+    if not os.path.exists(os.path.join(RAW, f'{y}_LoL_esports_match_data_from_OraclesElixir.csv')):
+        print(f'{y} : pas encore de fichier de matchs, saison laissée de côté'); return False
+    p, _ = load(y); g = p.groupby('pid').gameid.nunique(); g = g[g >= MIN_GAMES]
+    maj = p[p.pid.isin(g.index) & (p.league.map(tier_of) == 0)].pid.nunique()
+    ok = len(g) >= MIN_SEASON_PLAYERS and maj >= MIN_SEASON_MAJORS
+    if not ok: print(f'{y} : {len(g)} joueurs à {MIN_GAMES} parties ou plus dont {maj} en ligue majeure ({MIN_SEASON_PLAYERS} et {MIN_SEASON_MAJORS} demandés), saison laissée de côté')
+    return ok
+
+
+def finished(S, y):
+    """Saison terminée : Worlds joués (60 parties ou plus ; 96 à 137 de 2023 à 2026) et parties connues jusqu'en décembre."""
+    t = S['t']; return t[t.league == 'WLDs'].gameid.nunique() >= 60 and t.date.max() >= pd.Timestamp(year=y, month=12, day=1)
+
+
+def fit_line(x, z, shift=0.0):
+    """Droite z = a + b x et de quoi en afficher l'incertitude. Intervalle à 95 % de la valeur attendue pour une note x :
+    a + b x ± t x racine(se² + (sb x (x - x0))²) (x0 : note moyenne des joueurs de réglage, se : erreur type en x0, sb : erreur type de
+    la pente, t : quantile de Student) ; ci80 : cet intervalle pour une note de 80. sd : écart-type d'un joueur autour de la droite."""
+    from scipy.stats import t as student
+    x, z = np.asarray(x, float), np.asarray(z, float); n = len(x); b_, a_ = np.polyfit(x, z, 1)
+    sd = float(np.sqrt(np.sum((z - a_ - b_ * x) ** 2) / (n - 2))); x0 = float(x.mean()); se = sd / math.sqrt(n); sb = sd / math.sqrt(np.sum((x - x0) ** 2))
+    q = float(student.ppf(0.975, n - 2)); v80 = a_ + shift + 80 * b_; h = q * math.sqrt(se ** 2 + (sb * (80 - x0)) ** 2)
+    return {'a': r1(a_ + shift, 2), 'b': r1(b_, 3), 'n': n, 'x0': r1(x0, 2), 'se': r1(se, 3), 'sb': r1(sb, 4), 't': r1(q, 3), 'sd': r1(sd, 2), 'ci80': [r1(v80 - h), r1(v80 + h)]}
+
+
+def projection_lines(runs, finals):
+    """Note attendue en ligue majeure la saison suivante, d'après la note de saison. Une droite pour les joueurs déjà en ligue
+    majeure, une pour ceux qui montent (au moins 15 parties de chaque côté), réglées sur la dernière paire de saisons terminées,
+    pour chacun des trois calculs de la note (Rift Scout, mixte, unifiée : chacun sur ses propres notes ; droites propres à
+    chaque calcul contre droites Rift Scout appliquées aux autres notes, tools/bench_next_modes.py : corrélation de rang
+    0,754 -> 0,757 en mixte, 0,729 -> 0,738 en unifiée, erreur 2,93 -> 2,91 et 2,90 -> 2,90). Droite des montées abaissée de
+    LOW_SHIFT, poids de la saison d'avant PREV_WEIGHT.
+    Onglet Transferts (tools/bench_rosters.py : power ranking attendu mieux ordonné qu'avec les notes brutes ou l'ancienne
+    conversion des Cracks, sur 2024 -> 2025 et 2025 -> 2026, droites réglées sur l'autre paire). La droite « montée » Rift
+    Scout sert aussi à l'onglet Cracks (`proj`, une droite par calcul, comme ici) : jugée sur les joueurs montés de 2023 -> 2024,
+    2024 -> 2025 et 2025 -> 2026 (droite réglée sur les deux autres paires), elle se trompe moins sur les trois paires (écart
+    quadratique 4,5, 6,1 et 4,8 points) que l'ancienne droite des joueurs ayant joué aux deux niveaux la même saison (5,9,
+    6,3 et 5,1). Cette dernière surestimait les mieux notés : +4,5, +1,9 et +3,0 points de trop à partir de 75.
+    Réglées seulement sur des saisons terminées (finished) : quand la dernière saison de la page l'est, la droite est réglée et
+    écrite dans proj_lines.json (versionné) ; dès qu'une nouvelle saison est en cours, c'est ce fichier qui sert, inchangé (sauf
+    échelle recalée entre-temps : droite refaite sur la même paire, si elle est encore dans SEASONS). Au 10
+    février 2026, un réglage sur la saison commencée (18 joueurs montés) aurait fait passer un joueur noté 75 de 76,9 à 87,7."""
+    F = json.load(open(LINES, encoding='utf-8')) if os.path.exists(LINES) else None
+    done = [y for y in runs if finished(runs[y], y)]; pairs = [(y - 1, y) for y in done if y - 1 in done]
+    if pairs and (pairs[-1][1] == max(runs) or F is None or F['scale'] != [SCALE_A, SCALE_B]):
+        y0, y1 = pairs[-1]
+        A0, A1 = finals[y0], finals[y1]
+        j = A0[A0.n >= 15].join(A1[A1.n >= 15][['note', 'nm', 'nu', 'league']], rsuffix='_1', how='inner')
+        j = j[j.league_1.map(tier_of) == 0]; maj = j.league.map(tier_of) == 0
+        lines = {}
+        for calc, col in CALCS.items():
+            x, z = j[col].fillna(j.note), j[col + '_1'].fillna(j.note_1)   # sans note mixte ou unifiée, la page affiche la note
+            lines[calc] = {'maj': fit_line(x[maj], z[maj]), 'low': fit_line(x[~maj], z[~maj], LOW_SHIFT)}
+        with open(LINES, 'w', encoding='utf-8') as f: json.dump({'pair': [y0, y1], 'to': str(runs[y1]['t'].date.max().date()), 'scale': [SCALE_A, SCALE_B], 'lines': lines}, f, ensure_ascii=False, indent=1); f.write('\n')
+        print(f'droites réglées sur {y0} -> {y1}, écrites dans {os.path.basename(LINES)}')
+        return lines
+    if F is None: print('pas de droites « saison suivante » : aucune paire de saisons terminées'); return None
+    if F['scale'] != [SCALE_A, SCALE_B]: raise RuntimeError(f"{os.path.basename(LINES)} a été réglé avec une autre échelle : remettre les saisons {F['pair']} dans SEASONS pour refaire les droites")
+    print(f"droites figées ({F['pair'][0]} -> {F['pair'][1]}, données au {F['to']}) : saison {max(runs)} en cours")
+    return F['lines']
+
+
+def provenance(ys):
+    """De quoi refaire exactement cette page : empreinte de chaque fichier lu, version du code, versions des bibliothèques."""
+    names = [os.path.join(RAW, f'{y}_LoL_esports_match_data_from_OraclesElixir.csv') for y in ys]
+    names += [os.path.join(HERE, f'{k}_{y}.{e}') for y in ys for k, e in (('lp_games', 'csv.gz'), ('lp_timeline', 'csv.gz'), ('lr_ratings', 'csv'), ('lr_competitions', 'csv'))]
+    names += [os.path.join(HERE, f) for f in ('leagues.json', 'lp_players.json', 'contracts.json', 'rosters_next.json', 'proj_lines.json')]
+    sha = {}
+    for f in names:
+        if os.path.exists(f):
+            with open(f, 'rb') as fh: sha[os.path.basename(f)] = hashlib.file_digest(fh, 'sha256').hexdigest()
+
+    def git(*c):
+        try: return subprocess.run(['git', '-C', HERE, *c], capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError): return None
+    # code modifié depuis le commit : les données du dépôt (json, csv), elles, sont décrites par leur empreinte
+    dirty = git('status', '--porcelain', '--', '*.py')
+    return {'commit': git('rev-parse', 'HEAD'), 'dirty': bool(dirty), 'pandas': pd.__version__, 'numpy': np.__version__, 'sources': sha}
+
+
 def main():
     out = {'seasons': {}, 'facets': list(FACETS), 'style': STYLE, 'weights': WEIGHTS, 'tiers': TIER_NAMES,
            'region': META['region'], 'desc': META['desc'], 'pretty': PRETTY, 'source_note': META['source']}
-    runs = {y: season(y, META['prior'][str(y)]) for y in SEASONS}
-    # échelle 1-100 commune : calée sur la saison la plus récente
-    ref = runs[SEASONS[-1]]['A']; ref = ref[ref.n >= 20]
-    top = ref.pts.quantile(0.999); med = ref[ref.tier == 0].pts.median()
+    ys = [y for y in SEASONS if y != SEASONS[-1] or season_ready(y)]; LAST = ys[-1]
+    runs = {y: season(y, META['prior'][str(y)]) for y in ys}
     # Échelle fixe : la conversion des points en note ne bouge pas d'une mise à jour à l'autre, sinon toutes les notes
-    # glisseraient dès qu'un joueur change de ligue ou qu'un tournoi s'ajoute. On affiche l'écart avec l'échelle qui
-    # serait recalculée aujourd'hui ; à recaler à la main (SCALE_A, SCALE_B) en début de saison ou s'il dépasse 1 point.
+    # glisseraient dès qu'un joueur change de ligue ou qu'un tournoi s'ajoute. On affiche ce que donne chaque saison : médiane
+    # des ligues majeures (cible 80) et sommet (99,9e centile, cible 97,5 ; avant tassement). À recaler à la main (SCALE_A, SCALE_B) sur
+    # la dernière saison entièrement jouée si le modèle change ou si l'écart dépasse 1 point. Recalée en décembre 2026
+    # (étalement figé à 1) sur 2025 : médiane 80,0 et sommet 97,5.
     a, b = SCALE_A, SCALE_B
-    print(f'échelle fixe ; recalculée aujourd\'hui, la médiane des ligues majeures vaudrait {a + b * med:.1f} (cible 80) et le sommet {a + b * top:.1f} (cible 97,5)')
+    for y, S in runs.items():
+        ref = S['A'][S['A'].n >= 20]; maj = ref[ref.tier == 0].pts
+        if not len(maj): continue
+        med, top = maj.median(), ref.pts.quantile(0.999); b_ = 17.5 / (top - med)
+        print(f'{y} : échelle fixe, médiane des ligues majeures {a + b * med:.1f} (cible 80), écart-type {b * maj.std():.1f}, sommet {a + b * top:.1f} (cible 97,5) ; recalée sur cette saison : SCALE_A {80 - b_ * med:.4f}, SCALE_B {b_:.6f}')
     out['scale'] = {'a': a, 'b': b}
     finals = {}   # notes finales de chaque saison (Rift Scout, mixte, unifiée), pour les droites de la saison suivante
     for y, S in runs.items():
@@ -1079,7 +1262,7 @@ def main():
         M = lambda kd, key, pid: [r1(v) if v is not None else None for v in sub[kd].get((key, pid), (None, None))]
         print(f'{y} : notes partielles mixte et unifiée', {kd: sum(v[1] is not None for v in d_.values()) for kd, d_ in sub.items()})
         champs = p.groupby(['pid', 'champion']).agg(n=('result', 'size'), w=('result', 'mean')).reset_index()
-        ch_by = {k: v.sort_values('n', ascending=False).head(6) for k, v in champs.groupby('pid')}
+        ch_by = {k: v.sort_values(['n', 'champion'], ascending=[False, True], kind='stable').head(6) for k, v in champs.groupby('pid')}
         fac = list(FACETS)
         # centiles par poste et par niveau de ligue
         for f in fac + ['weak', 'strong']:
@@ -1093,15 +1276,15 @@ def main():
         for nm in ('weak', 'strong'): A['pi_' + nm] = A.groupby(['role', 'tier'])[nm].rank(pct=True)
         A['pc_sd'] = 1 - A[A.n >= 15].groupby(['role', 'tier']).c_sd.rank(pct=True).reindex(A.index)
         A['pc_pool'] = A[A.n >= 15].groupby(['role', 'tier']).pool_eff.rank(pct=True).reindex(A.index)
-        contracts, cmeta = match_contracts(A) if y == SEASONS[-1] else ({}, None)
+        contracts, cmeta = match_contracts(A) if y == LAST else ({}, None)
         if cmeta:
             out['contracts'] = {'source': cmeta['source'], 'fetched': cmeta['fetched'], 'season': str(y), 'matched': len(contracts),
                                 'free_until': str((p.date.max() + pd.Timedelta(days=75)).date())}
             print('contrats reliés :', len(contracts), 'sur', len(cmeta['contracts']))
         # âge : pour toutes les saisons (âge à la fin de la saison) ; pays, résidence et contrat seulement pour la saison en cours
-        meta, lmeta = match_leaguepedia(A, pd.Timestamp.today() if y == SEASONS[-1] else p.date.max())
+        meta, lmeta = match_leaguepedia(A, pd.Timestamp.today() if y == LAST else p.date.max())
         ages = {k: v['age'] for k, v in meta.items()}
-        if y != SEASONS[-1]: meta, lmeta = {}, None
+        if y != LAST: meta, lmeta = {}, None
         if lmeta:
             out['meta'] = {'season': str(y), 'fetched': lmeta['fetched'], 'matched': len(meta)}
             extra = {k: v['contract'] for k, v in meta.items() if v['contract'] and k not in contracts}
@@ -1109,10 +1292,10 @@ def main():
             if 'contracts' in out: out['contracts']['matched'] = len(contracts); out['contracts']['from_leaguepedia'] = len(extra)
             print('fiches Leaguepedia reliées :', len(meta), '| contrats ajoutés :', len(extra))
         players = []
-        for pid, r in A.sort_values('pts', ascending=False).iterrows():
+        for pid, r in A.rename_axis('pid').sort_values(['pts', 'pid'], ascending=[False, True], kind='stable').iterrows():
             evs = []
             if pid in ev_by:
-                for _, e in ev_by[pid].sort_values('start').iterrows():
+                for _, e in ev_by[pid].sort_values(['start', 'event'], kind='stable').iterrows():
                     evs.append({'e': e.event, 'n': int(e.n), 'w': r1(e.win, 3), 'kda': r1((e.k + e.a) / max(e.d, 1), 2),
                                 'note': r1(to_note(e.pts, a, b)), 'team': e.team, 'd': str(e.end.date()),
                                 'sc': e.scope})
@@ -1122,6 +1305,7 @@ def main():
                     if lr_note is not None and not pd.isna(lr_note.get(pid, np.nan)):
                         evs[-1]['nm'] = r1(min(99, max(1, (to_note(e.pts, a, b) + lr_ev.get((e.event, pid), lr_note[pid])) / 2)))
             sz = S['Sz'].loc[pid] if pid in S['Sz'].index else None
+            nl = r1(r.nl, 2)
             players.append({
                 'id': pid.replace('oe:player:', ''), 'name': r['name'], 'team': r.team, 'tid': str(r.tid).replace('oe:team:', ''), 'league': r.league,
                 'region': META['region'].get(r.league, 'Autre'), 'tier': int(r.tier), 'role': r.role, 'n': int(r.n),
@@ -1144,23 +1328,24 @@ def main():
                 'tm': [[t_.team, t_.lg if isinstance(t_.lg, str) else None, int(t_.n), r1(to_note(t_.pts, a, b)), str(t_.start.date()), str(t_.end.date()), r1(t_.win, 3), *M('stint', t_.tid, pid)]
                        for t_ in st_by[pid].itertuples()] if pid in st_by else None,
                 'tr': {str(int(x.tier)): [r1(to_note(x.pts, a, b)), int(x.n), x.team, x.league, *M('tier', x.tier, pid)] for x in tr_by[pid].itertuples()} if pid in tr_by else {},
-                'tse': r1(float(S['R_se'].get(r.tid, np.nan)) * b),
+                'tse': r1(half_margin(S['R'].get(r.tid, np.nan), S['R_se'].get(r.tid, np.nan), a, b)),
                 'lg': {l.league: [r1(to_note(l.pts, a, b)), int(l.n), l.team, r1(l.win, 3), *M('league', l.league, pid)] for l in lg_by[pid].itertuples()} if pid in lg_by else {},
                 'c': contracts.get(pid), 'age': ages.get(pid), 'cty': meta.get(pid, {}).get('cty'), 'res': meta.get(pid, {}).get('res'), 'ev': evs,
                 'ch': [[c.champion, int(c.n), r1(c.w, 2)] for _, c in ch_by.get(pid, pd.DataFrame()).iterrows()],
+                **({'nl': nl} if nl else {}),
             })
         # équipes : effectif des 12 dernières parties
         t = S['t']; teams = []
-        tl = t.sort_values('date').groupby('tid').agg(name=('teamname', 'last'), last=('date', 'max'), n=('gameid', 'nunique'), win=('result', 'mean'))
+        tl = t.sort_values(['date', 'gameid'], kind='stable').groupby('tid').agg(name=('teamname', 'last'), last=('date', 'max'), n=('gameid', 'nunique'), win=('result', 'mean'))
         for tid, tr in tl.iterrows():
             if str(tid).endswith(REMANIEE): continue
             lg = S['team_recent'].get(tid, S['team_home'].get(tid))
             if not isinstance(lg, str) or tr.n < 8: continue
-            gids = t[t.tid == tid].sort_values('date').gameid.tail(12)
+            gids = t[t.tid == tid].sort_values(['date', 'gameid'], kind='stable').gameid.tail(12)
             q = p[(p.tid == tid) & p.gameid.isin(gids)]
-            ros = q.groupby(['role', 'pid']).size().reset_index(name='k').sort_values('k').groupby('role').pid.last()
+            ros = q.groupby(['role', 'pid']).size().reset_index(name='k').sort_values(['k', 'pid'], kind='stable').groupby('role').pid.last()
             teams.append({'tid': str(tid).replace('oe:team:', ''), 'name': tr['name'], 'league': lg, 'tier': tier_of(lg),
-                          'region': META['region'].get(lg, 'Autre'), 'lvl': r1(to_note(S['R'][tid], a, b)), 'se': r1(float(S['R_se'][tid]) * b), 'n': int(tr.n), 'win': r1(tr.win, 3),
+                          'region': META['region'].get(lg, 'Autre'), 'lvl': r1(to_note(S['R'][tid], a, b)), 'se': r1(half_margin(S['R'][tid], S['R_se'][tid], a, b)), 'n': int(tr.n), 'win': r1(tr.win, 3),
                           'last': str(tr['last'].date()),
                           'roster': {ro: ros[ro].replace('oe:player:', '') for ro in ROLES if ro in ros.index and ros[ro] in A.index}})
         # équipe présente au dernier segment de sa ligue (sinon : invitée sur un seul segment ou reléguée en cours d'année,
@@ -1170,7 +1355,7 @@ def main():
         lg_q = p[p.scope == 'ligue']
         evs_ = lg_q.groupby(['league', 'event']).agg(start=('date', 'min'), teams=('tid', 'nunique')).reset_index()
         evs_['all'] = evs_.league.map(lg_q.groupby('league').tid.nunique())
-        last_ev = evs_[evs_.teams >= 0.5 * evs_['all']].sort_values('start').groupby('league').event.last()
+        last_ev = evs_[evs_.teams >= 0.5 * evs_['all']].sort_values(['start', 'event'], kind='stable').groupby('league').event.last()
         fin = lg_q[lg_q.event == lg_q.league.map(last_ev)].groupby('league').tid.agg(lambda x: {str(v).replace('oe:team:', '') for v in x})
         for t_ in teams: t_['end'] = t_['tid'] in fin.get(t_['league'], set())
         # Power ranking « fin de saison » : niveau réestimé sur les parties jouées depuis le début du dernier segment de sa
@@ -1179,11 +1364,11 @@ def main():
         # prédiction : un niveau par trimestre ou la période récente des joueurs ne prédisent pas mieux la suite (PRODUCT.md).
         # Et nombre de parties contre une équipe d'une autre ligue (0 : niveau situé par sa ligue seulement).
         cut = evs_[evs_.event.isin(set(last_ev.values))].set_index('league').start
-        g_ = p.drop_duplicates(['gameid', 'tid'])[['gameid', 'tid', 'opp', 'date', 'side', 'result']].copy()
+        g_ = p.drop_duplicates(['gameid', 'tid'])[['gameid', 'tid', 'opp', 'date', 'side', 'result', 'team_gd']].copy()
         team_home = S["team_home"]; c_own = g_.tid.map(team_home).map(cut); c_opp = g_.opp.map(team_home).map(cut)
         lim = pd.concat([c_own, c_opp], axis=1).max(axis=1)
         g_['event'] = np.where(lim.notna() & (g_.date >= lim), 'fin', 'avant')
-        lv_ = event_levels(g_, R_full := S['R'], S['side'])
+        lv_ = event_levels(g_, R_full := S['R'], S['side'], S['gold'])
         n_fin = g_[g_.event == 'fin'].groupby('tid').gameid.nunique()
         h_ = g_.tid.map(team_home); ho_ = g_.opp.map(team_home)
         n_x = g_[h_.notna() & ho_.notna() & (h_ != ho_)].groupby('tid').gameid.nunique()
@@ -1198,38 +1383,21 @@ def main():
             'games': int(p.gameid.nunique()), 'from': str(p.date.min().date()), 'to': str(p.date.max().date()),
         }
         print(y, 'joueurs', len(players), 'équipes', len(teams), 'parties', p.gameid.nunique(), 'avantage côté bleu', round(S['side'], 3))
-        if y == SEASONS[-1]:
+        if y == LAST:
             nx = next_rosters(S, A, teams)
             if nx: out['next'] = nx
-    # Note attendue en ligue majeure la saison suivante, d'après la note de saison. Une droite pour les joueurs déjà en ligue
-    # majeure, une pour ceux qui montent (au moins 15 parties de chaque côté), réglées sur la dernière paire de saisons calculée,
-    # pour chacun des trois calculs de la note (Rift Scout, mixte, unifiée : chacun sur ses propres notes ; droites propres à
-    # chaque calcul contre droites Rift Scout appliquées aux autres notes, tools/bench_next_modes.py : corrélation de rang
-    # 0,754 -> 0,757 en mixte, 0,729 -> 0,738 en unifiée, erreur 2,93 -> 2,91 et 2,90 -> 2,90). Droite des montées abaissée de
-    # LOW_SHIFT, poids de la saison d'avant PREV_WEIGHT.
-    # Onglet Transferts (tools/bench_rosters.py : power ranking attendu mieux ordonné qu'avec les notes brutes ou l'ancienne
-    # conversion des Cracks, sur 2024 -> 2025 et 2025 -> 2026, droites réglées sur l'autre paire). La droite « montée » Rift
-    # Scout sert aussi à l'onglet Cracks (`proj`, une droite par calcul, comme ici) : jugée sur les joueurs montés de 2023 -> 2024,
-    # 2024 -> 2025 et 2025 -> 2026 (droite réglée sur les deux autres paires), elle se trompe moins sur les trois paires (écart
-    # quadratique 4,5, 6,1 et 4,8 points) que l'ancienne droite des joueurs ayant joué aux deux niveaux la même saison (5,9,
-    # 6,3 et 5,1). Cette dernière surestimait les mieux notés : +4,5, +1,9 et +3,0 points de trop à partir de 75.
-    if len(SEASONS) >= 2:
-        A0, A1 = finals[SEASONS[-2]], finals[SEASONS[-1]]
-        j = A0[A0.n >= 15].join(A1[A1.n >= 15][['note', 'nm', 'nu', 'league']], rsuffix='_1', how='inner')
-        j = j[j.league_1.map(tier_of) == 0]
-        lines = {}
-        for calc, col in (('rift', 'note'), ('mix', 'nm'), ('uni', 'nu')):
-            x, z = j[col].fillna(j.note), j[col + '_1'].fillna(j.note_1)   # sans note mixte ou unifiée, la page affiche la note
-            L = {}
-            for k, m in (('maj', j.league.map(tier_of) == 0), ('low', j.league.map(tier_of) > 0)):
-                sl_, ic_ = np.polyfit(x[m], z[m], 1)
-                L[k] = {'a': r1(ic_ + (LOW_SHIFT if k == 'low' else 0), 2), 'b': r1(sl_, 3), 'n': int(m.sum())}
-            L['prev'] = PREV_WEIGHT[col]
-            lines[calc] = L
+    lines = projection_lines(runs, finals)
+    if lines:
+        for calc, L in lines.items():
+            col = CALCS[calc]; L['prev'] = PREV_WEIGHT[col]
+            L['win'] = {'note': WIN_NOTE[col], 'pts': WIN_PTS[col], 'maj': r1(WIN_NOTE[col] / L['maj']['b'], 4), 'low': r1(WIN_NOTE[col] / L['low']['b'], 4)}
+            print(f'note attendue la saison suivante ({calc}) : majeure', L['maj'], '| montée', L['low'], '| saison d\'avant', L['prev'], '| victoire', L['win'])
         out['proj'] = {calc: L['low'] for calc, L in lines.items()}   # onglet Cracks : droite « montée » de chaque calcul
+        out['win'] = {calc: L['win'] for calc, L in lines.items()}    # pentes de victoire, aussi pour le Scouting (sans effectifs annoncés)
         if 'next' in out: out['next']['lines'] = lines
-        for calc, L in lines.items(): print(f'note attendue la saison suivante ({calc}) : majeure', L['maj'], '| montée', L['low'], '| saison d\'avant', L['prev'])
-    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    out.setdefault('meta', {}).update(provenance(ys))
+    txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)   # un NaN arrête le calcul ici
+    with open(OUT, 'w', encoding='utf-8') as f: f.write(txt)
     print('écrit', OUT, os.path.getsize(OUT) // 1000, 'Ko')
     return runs, out
 

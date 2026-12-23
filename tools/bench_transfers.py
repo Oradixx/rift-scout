@@ -166,9 +166,17 @@ def side_sum(pids, r):
     return 5 * v.mean() if len(v) else np.nan
 
 
-def diff_of(G, r):
-    """Somme bleue - somme rouge ; 0 si un côté n'a aucun joueur noté dans cette méthode (rare : LoL Ratings seul)."""
-    return np.nan_to_num(np.array([side_sum(b, r) - side_sum(rr, r) for b, rr in zip(G.blue, G.red)]))
+MAX_EMPTY = 0.10      # au-delà, une méthode ne couvre pas assez de parties pour être jugée
+
+
+def diff_of(G, r, name='méthode'):
+    """Somme bleue - somme rouge. Un côté sans aucun joueur noté dans cette méthode (rare : LoL Ratings seul) compte pour 0,
+    c'est-à-dire sans avis, et le nombre de ces parties est affiché. Au-delà de MAX_EMPTY, la méthode est refusée : une colonne
+    vide passerait sinon pour une prédiction neutre."""
+    x = np.array([side_sum(b, r) - side_sum(rr, r) for b, rr in zip(G.blue, G.red)], dtype=float); bad = ~np.isfinite(x)
+    if bad.mean() > MAX_EMPTY: raise ValueError(f'{name} : pas de note pour un des deux côtés dans {bad.sum()} parties sur {len(x)}, méthode non jugeable')
+    if bad.any(): print(f'   {name} : {bad.sum()} parties sur {len(x)} sans note d\'un côté, comptées sans avis')
+    return np.where(bad, 0.0, x)
 
 
 def fit_ab(x, y):
@@ -194,7 +202,7 @@ def run(years=(2024, 2025), methods=None, ref='Rift Scout', verbose=True):
         S = season(y)
         R = {k: f(S, y) for k, f in methods.items()}
         G = test_set(y, R)
-        data[y] = (G, {k: diff_of(G, r) for k, r in R.items()})
+        data[y] = (G, {k: diff_of(G, r, f'{y} {k}') for k, r in R.items()})
         if verbose: print(f'{y} -> {y + 1} : {len(G)} parties jugées sur {len(games(y + 1))} ({G.match.nunique()} matchs)')
     rows = []
     rng = np.random.default_rng(0)

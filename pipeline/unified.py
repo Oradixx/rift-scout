@@ -17,15 +17,18 @@ from scipy import sparse
 import scipy.linalg as sl
 
 PTS_PER_LOGIT = 200.0
-# Réglage retenu (novembre 2026, tools/bench_transfers.py, grille fixée d'avance puis prolongée au bord) : départ sur
-# l'indice Z, KAPPA 2, TAU 100. Les options (OMEGA, LANE_WEIGHT, HALF_LIFE) n'ont pas gagné sur les deux paires : éteintes.
-DEFAULT = dict(tau=100.0, kappa=2.0, omega=0.0, lane_weight=0.0, half_life=None, sigma_ind=85.0, sd_league=90.0,
-               gold_weight=0.5, iters=40, with_se=True)
+# Réglage (tools/bench_transfers.py, grille fixée d'avance puis prolongée au bord). Novembre 2026 : départ sur l'indice Z, KAPPA 2,
+# TAU 100. Décembre 2026, Z corrigé de la force des adversaires (Z_OPP dans build.py ; à lui seul -0,0012 [-0,0021 ; -0,0003] en
+# 2024 -> 2025 et -0,0025 [-0,0035 ; -0,0015] en 2025 -> 2026) : KAPPA 2,5, TAU 75, encore -0,0004 [-0,0014 ; +0,0005] et -0,0010
+# [-0,0018 ; -0,0003]. Le creux est plat (TAU 35 à 75 et KAPPA 2,25 à 2,75 à 0,0003 près) : on garde le point le plus proche de
+# l'ancien réglage, qui laisse le plus de place aux résultats. Les options (OMEGA, LANE_WEIGHT, HALF_LIFE) n'ont pas gagné sur les deux paires : éteintes.
+DEFAULT = dict(tau=75.0, kappa=2.5, omega=0.0, lane_weight=0.0, half_life=None, sigma_ind=85.0, sd_league=90.0,
+               gold_weight=0.5, warmup=5, cg_min=0.5, iters=100, step_max=1e-3, with_se=True)
 # Bruit de mesure du niveau : NOISE_C / racine(parties), un écart-type, en points. Mesuré par tools/check_margins.py
-# (deux moitiés de saison, C = 577 en 2025 et 547 en 2026 ; le C d'une saison laisse 67 % et 73 % des joueurs de l'autre
-# dans la marge, pour 68 % attendus). C'est la marge affichée. L'écart-type a posteriori (`se`) ne l'est pas : il ignore
+# (deux moitiés de saison, C = 588 en 2025 et 602 en 2026, décembre 2026 ; le C d'une saison laisse 70 % et 69 % des joueurs de
+# l'autre dans la marge, pour 68 % attendus). C'est la marge affichée. L'écart-type a posteriori (`se`) ne l'est pas : il ignore
 # le bruit des statistiques de départ et repose surtout sur TAU, ce que deux moitiés de saison ne peuvent pas juger.
-NOISE_C = 562.0
+NOISE_C = 595.0
 # Écart propre à un événement (points) : tools/check_event_unified.py, parties de chaque événement partagées en deux moitiés,
 # saison refaite sur la moitié A seule, prédiction de la moitié B. Log-loss 2025 puis 2026 : sans écart 0,6221 et 0,6124 ;
 # 35 : 0,6215 et 0,6118 ; 100 : 0,6195 et 0,6095 ; 150 : 0,6194 et 0,6085 ; 250 : 0,6229 et 0,6098. On garde 150.
@@ -61,7 +64,7 @@ def event_deltas(S, theta, side, tau, games=None, gold_weight=0.5, iters=25):
             H = (X.T @ X.multiply((m * (1 - m))[:, None])).toarray() + pen * np.eye(len(pl)); gr = X.T @ (y - m) - pen * d
             if gold_weight and okg.sum() > 5:
                 e2 = eta[okg]
-                if it: cg = float(np.dot(e2, gd[okg]) / np.dot(e2, e2)); s_ = float(np.std(gd[okg] - cg * e2)) or 1.0
+                if it: cg = max(DEFAULT['cg_min'], float(np.dot(e2, gd[okg]) / np.dot(e2, e2))); s_ = float(np.std(gd[okg] - cg * e2)) or 1.0
                 lam = gold_weight * cg ** 2 / s_ ** 2; Xg = X[okg]
                 H += lam * (Xg.T @ Xg).toarray(); gr += lam * (Xg.T @ (gd[okg] / cg - e2))
             st = np.linalg.lstsq(H, gr, rcond=None)[0]; d += st
@@ -181,12 +184,12 @@ def fit(S, prior, tier_of, cfg=None, ind=None, base=None):
 
     beta = np.zeros(X.shape[1]); cg, sg = 1.0, 1.0; cl = [(1.0, 1.0)] * len(lanes)
     for it in range(c['iters']):
+        gold = bool(c['gold_weight']) and it >= c['warmup']   # premiers tours sur les seules victoires (comme build.py)
         eta = off + X @ beta; m = 1 / (1 + np.exp(-eta)); wt = gw * m * (1 - m)
         Hs = (X.T @ X.multiply(wt[:, None])).toarray() + np.diag(pen)
         gr = X.T @ (gw * (y - m)) - pen * beta
-        if c['gold_weight']:
-            if it:      # lien entre écart de niveau et écart d'or, réestimé à chaque tour (comme build.py)
-                e2 = eta[okg]; cg = float(np.dot(e2, gd[okg]) / np.dot(e2, e2)); sg = float(np.std(gd[okg] - cg * e2))
+        if gold:        # lien entre écart de niveau et écart d'or, réestimé à chaque tour (comme build.py)
+            e2 = eta[okg]; cg = max(c['cg_min'], float(np.dot(e2, gd[okg]) / np.dot(e2, e2))); sg = float(np.std(gd[okg] - cg * e2))
             lam = c['gold_weight'] * cg ** 2 / sg ** 2
             Hs += lam * (Xg.T @ Xg.multiply(gwg[:, None])).toarray(); gr += lam * (Xg.T @ (gwg * (gd[okg] / cg - (off[okg] + Xg @ beta))))
         for k_, (Xl, ofl, yl, wl) in enumerate(lanes):
@@ -196,7 +199,9 @@ def fit(S, prior, tier_of, cfg=None, ind=None, base=None):
             Hs += lam * (Xl.T @ Xl.multiply(wl[:, None])).toarray(); gr += lam * (Xl.T @ (wl * (yl / a_ - z)))
         cho = sl.cho_factor(Hs)
         step = sl.cho_solve(cho, gr); beta += step
-        if np.abs(step).max() < 1e-6: break
+        if np.abs(step).max() < 1e-6 and (gold or not c['gold_weight']): break
+    if not np.abs(step).max() <= c['step_max']:
+        raise RuntimeError(f"note unifiée : pas de convergence après {it + 1} tours (dernier pas {np.abs(step).max():.3g} points)")
     v, dL, ct, side = beta[:nP], beta[nP:nP + nL], beta[nP + nL:nP + nL + nT], beta[-1]
     L = pri_L + dL
     theta = Hm @ L + mu + v
