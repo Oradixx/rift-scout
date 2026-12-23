@@ -996,7 +996,7 @@
       if (maj) est = (est * v[1] + maj[0] * maj[1]) / (v[1] + maj[1]);
       const cmp = (L) => { L = L.filter((x) => x.id !== p.id); const a = L.filter((x) => x.note < est).length; return { a, N: L.length, share: L.length ? a / L.length : 0, notes: L.map((x) => x.note) }; };
       const own = cmp(ref.own), all = cmp(ref.all);
-      const verdict = own.share >= 0.5 ? 2 : own.share >= 0.25 ? 1 : 0;
+      const verdict = own.share >= 0.5 ? 2 : own.share >= 0.25 || all.share >= 0.4 ? 1 : 0;
       if (!c.all && !verdict) continue;
       out.push({ p, note: v[0], est, n: v[1], team: v[2], lg: v[3], tier: +cand[0], region, maj, lgRef: ref.lg, own, all, verdict });
     }
@@ -1012,13 +1012,17 @@
     badge('c-adv', [c.minG !== 15, c.region, hasCT() && c.contract, c.deep, c.fresh, c.noAge]);
     if (!hasAge()) { $('#crack-count').textContent = ''; rows.innerHTML = '<p class="none">Les âges ne sont pas disponibles pour cette saison : la recherche de jeunes joueurs ne peut pas se faire.</p>'; return; }
     const L = cracks(), hidden = c.noAge ? 0 : cracks({ noAge: true }).filter((x) => !x.p.age).length;
-    $('#crack-count').innerHTML = `<b>${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}</b><span>${c.maxAge} ans ou moins${c.noAge ? ' ou âge inconnu' : ''}</span><span>Saison ${state.season}</span><span class="calc-tag">Calcul ${CALC_NAME[state.calc]}</span>${hidden ? `<span>${hidden} autre${hidden > 1 ? 's' : ''} d'âge inconnu (voir Filtres)</span>` : ''}`;
+    $('#crack-count').innerHTML = `<b>${fmt(L.length)} joueur${L.length > 1 ? 's' : ''}</b><span>${c.maxAge} ans ou moins${c.noAge ? ' ou âge inconnu' : ''}</span><span>Saison ${state.season}</span><span class="calc-tag">Calcul ${CALC_NAME[state.calc]}</span>${hidden ? `<button class="link" data-crnoage>+ ${hidden} d'âge inconnu</button>` : ''}`;
     if (c.role || c.maxAge !== 22 || c.region || (hasCT() && c.contract) || c.deep || c.minG !== 15 || c.fresh || c.all || c.noAge) $('#crack-count').insertAdjacentHTML('beforeend', RESET_LINK);
-    if (!L.length) { rows.innerHTML = '<p class="none">Aucun joueur avec ces critères. Relevez l\'âge maximum ou affichez aussi ceux qui sont encore loin du niveau.</p>'; return; }
+    if (!L.length) {
+      const extra = c.all ? 0 : cracks({ all: true }).length;
+      rows.innerHTML = `<div class="none"><p>${extra ? `Aucun joueur ne passe les seuils avec ces critères, mais ${fmt(extra)} autre${extra > 1 ? 's' : ''} joueur${extra > 1 ? 's' : ''} « À suivre » correspondent.` : 'Aucun joueur avec ces critères. Relevez l\'âge maximum ou élargissez les filtres.'}</p><div class="acts">${extra ? `<button class="btn solid" data-crall>Afficher les ${fmt(extra)} « À suivre »</button>` : ''}<button class="btn" data-reset>Réinitialiser les filtres</button></div></div>`;
+      return;
+    }
     const lo = 60, hi = 98, X = (v) => clamp((v - lo) / (hi - lo) * 100, 0, 100);
     rows.innerHTML = L.slice(0, c.shown).map((x, i) => {
       const p = x.p, N = x.own.N, where = h(lgName(x.lgRef || '')), ins = insights(p).plus.slice(0, 2).map((s) => s.replace(/<b>(.*?)<\/b>.*/, '$1').toLowerCase());
-      const face = (!N ? '' : x.own.a === 0 ? `Derrière les ${N} titulaires de ${where}` : x.own.a === N ? `Devant les ${N} titulaires de ${where}` : `Devant ${x.own.a} des ${N} titulaires de ${where}`) + (x.all.N ? `${N ? ', et ' : 'Devant '}${x.all.a} des ${x.all.N} de toutes les ligues majeures` : '');
+      const face = (!N ? '' : x.own.a === 0 ? `Derrière les ${N} titulaires de ${where}` : x.own.a === N ? `Devant les ${N} titulaires de ${where}` : `Devant ${x.own.a} des ${N} titulaires de ${where}`) + (x.all.N ? `${N ? (x.own.a === 0 && x.all.a > 0 ? ', mais devant ' : ', et ') : 'Devant '}${x.all.a} des ${x.all.N} de toutes les ligues majeures` : '');
       const tag = ['<span class="vd v0">À suivre</span>', '<span class="vd v1">Mérite un essai</span>', '<span class="vd v2">Niveau titulaire</span>'][x.verdict];
       return `<button class="row r-${p.role}" data-p="${p.id}"><span class="rank">${i + 1}</span>${mini(p, x.note)}
         <span class="who"><b>${flag(p)}<span>${h(p.name)}</span></b><small class="m-meta">${roleIc(p.role)}${p.role}, ${x.n} parties</small><small>${h(tn(x.team))}, ${h(lgName(x.lg))}, ${p.age ? p.age + ' ans' : 'âge inconnu'} ${cShort(p)}</small>${x.maj ? `<small class="moved">Déjà ${x.maj[1]} parties en ${h(lgName(x.maj[3]))}, note ${nInt(x.maj[0])}</small>` : ''}<small class="m-prof">${[archetype(p), ...ins].filter(Boolean).join(', ')}</small></span>
@@ -1587,7 +1591,7 @@
       if (b.closest('#trybar')) keepPlace(id, go); else { go(); const x = $(`#lineup [data-role="${r === 'all' ? sc.role : r}"]`); if (x) x.focus({ preventScroll: true }); }
     },
     tocmp: () => { const x = $('#compare'); x.open = true; x.scrollIntoView({ behavior: smooth(), block: 'start' }); $('summary', x).focus({ preventScroll: true }); },
-    clearq: () => { state.q = ''; render(); $('#f-q').focus(); }, reset: (b) => { const line = b.closest('.count'); RESET[state.view](); if (line) $(`#view-${state.view} .f-btn`).focus({ preventScroll: true }); }, screset: () => RESET.scout(),
+    clearq: () => { state.q = ''; render(); $('#f-q').focus(); }, crall: () => { state.sc.cr.all = true; state.sc.cr.shown = 60; render(); }, crnoage: () => { state.sc.cr.noAge = true; state.sc.cr.shown = 60; render(); }, reset: (b) => { const line = b.closest('.count'); RESET[state.view](); if (line) $(`#view-${state.view} .f-btn`).focus({ preventScroll: true }); }, screset: () => RESET.scout(),
     view: (b) => goView(b.dataset.view), calc: (b) => setCalc(b.dataset.calc), season: (b) => setSeason(b.dataset.season),
     card: downloadCard, copy: copyLink, close: closeSheet, pal: openPal,
     theme: () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'),
@@ -1601,7 +1605,7 @@
       render(); if (b.closest('#lineup') || !b.isConnected) { const x = $(`#lineup [data-role="${state.sc.role}"]`); if (x) x.focus({ preventScroll: true }); }
     }
   };
-  const ORDER = ['hint', 'ftoggle', 'trywait', 'try', 'untry', 'tocmp', 'clearq', 'screset', 'reset', 'view', 'calc', 'season', 'scout', 'card', 'copy', 'close', 'pal', 'theme', 'tm', 'p', 'tid', 'tier', 'ptier', 'pbasis', 'tlg', 'role'];
+  const ORDER = ['hint', 'ftoggle', 'trywait', 'try', 'untry', 'tocmp', 'clearq', 'crall', 'crnoage', 'screset', 'reset', 'view', 'calc', 'season', 'scout', 'card', 'copy', 'close', 'pal', 'theme', 'tm', 'p', 'tid', 'tier', 'ptier', 'pbasis', 'tlg', 'role'];
   const MORE = { more: () => { state.shown += 100; }, 'scout-more': () => { state.sc.shown += 60; }, 'crack-more': () => { state.sc.cr.shown += 60; }, 'p-more': () => { state.pw.shown += 100; } };
   function onClick(e) {
     const a = e.target.closest('.toc a'); if (a) { e.preventDefault(); const x = $(a.getAttribute('href')); x.scrollIntoView({ behavior: smooth() }); x.focus({ preventScroll: true }); return; }
