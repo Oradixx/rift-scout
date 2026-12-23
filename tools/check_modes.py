@@ -9,11 +9,11 @@
    alors la note Rift Scout, comme pour la note de saison ; le contrôle refuse seulement un champ absent ou une couverture
    anormalement basse.
 2. Page (app/app.js) : aucun accès à une droite d'un seul calcul (D.next.lines.maj, D.proj.a...).
-3. Recalcul hors page du power ranking attendu dans chacun des trois calculs : à comparer à l'onglet Transferts de la page
+3. Recalcul hors page du power ranking attendu (et d'une chance de victoire) dans chacun des trois calculs : à comparer à l'onglet Transferts de la page
    dans chaque calcul (mêmes valeurs à 0,1 près).
 pipeline/check.py appelle les parties 1 et 2 avant chaque publication.
 """
-import json, os, re, sys
+import json, math, os, re, sys
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -35,6 +35,9 @@ def mode_errors(d, js=None):
         if obj is None: continue
         miss = [c for c in CALCS if c not in obj]
         if miss: err.append(f'{name} sans les calculs {miss}')
+    for c, w in (d.get('win') or {}).items():
+        if not all(w.get(k) for k in ('pts', 'maj', 'low')): err.append(f'D.win.{c} incomplet (pts, maj, low)')
+    if d.get('win') is None: err.append('D.win absent')
     for c, L in (nx.get('lines') or {}).items():
         if not all(k in L for k in ('maj', 'low', 'prev', 'win')): err.append(f'D.next.lines.{c} incomplet')
     for y, s in d['seasons'].items():
@@ -57,7 +60,7 @@ def mode_errors(d, js=None):
             if nu_ and u_ / nu_ < 0.9: err.append(f'{y} : {k}, note unifiée pour {u_ / nu_:.0%} des entrées seulement')
             if nm_ and m_ / nm_ < 0.9: err.append(f'{y} : {k}, note mixte pour {m_ / nm_:.0%} des entrées seulement')
     if js is not None:
-        for pat in (r'D\.next\.lines\s*\[\s*p\.tier', r'D\.next\.lines\.(maj|low)\b', r"D\.next\.lines\[\s*'(maj|low)'", r'D\.proj\.(a|b)\b'):
+        for pat in (r'D\.next\.lines\s*\[\s*p\.tier', r'D\.next\.lines\.(maj|low)\b', r"D\.next\.lines\[\s*'(maj|low)'", r'D\.proj\.(a|b)\b', r'\bWIN_B\b'):
             for m in re.finditer(pat, js): err.append(f'app.js : droite d\'un seul calcul ({m.group(0)}), à prendre dans le calcul choisi')
     return err
 
@@ -76,7 +79,12 @@ def expected(d, lg, calc):
     known = [tv(P1[t['cur'][r]]) for t in T for r in ROLES if t['cur'].get(r) in P1]   # équipe nouvelle : cur vide
     dflt = float(np.quantile(known, 0.25)) if known else 0.0
     slot = lambda x: tv(P1[x]) if isinstance(x, str) and x in P1 else dflt
-    return sorted(((round(float(np.mean([slot((t['nxt'] or t['cur'])[r]) for r in ROLES])), 1), t['name']) for t in T), reverse=True)
+    return sorted(((float(np.mean([slot((t['nxt'] or t['cur'])[r]) for r in ROLES])), t['name']) for t in T), reverse=True)
+
+
+def win_prob(d, calc, tier, a, b):
+    """Même règle que winProb() d'app.js : pente du calcul, ligues majeures (tier 0) ou inférieures."""
+    return 1 / (1 + math.exp(-d['win'][calc]['low' if tier > 0 else 'maj'] * (a - b)))
 
 
 def main():
@@ -86,7 +94,11 @@ def main():
     print('\n'.join('ERREUR ' + e for e in err) if err else 'trois calculs : données et page sans mélange')
     for lg in sys.argv[1:] or ['LEC']:
         for calc in CALCS:
-            print(f'{lg} {calc:4s} :', ', '.join(f'{n} {v:.1f}' for v, n in expected(d, lg, calc)))
+            X = expected(d, lg, calc)
+            print(f'{lg} {calc:4s} :', ', '.join(f'{n} {v:.1f}' for v, n in X))
+            tier = next(t['tier'] for t in d['next']['teams'] if t['league'] == lg)
+            if len(X) > 1 and d.get('win'):   # à comparer à la fiche d'équipe du premier : effectif annoncé contre le deuxième
+                print(f'{lg} {calc:4s} : {X[0][1]} bat {X[1][1]} (effectifs attendus) à {100 * win_prob(d, calc, tier, X[0][0], X[1][0]):.1f} %')
     sys.exit(1 if err else 0)
 
 

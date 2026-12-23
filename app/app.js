@@ -553,6 +553,8 @@
     const d = p.strong - p.weak, c = (t, v, pc, a) => `<div class="${a}"><small>${t}</small>${num(v)}<small>${topTxt(pc)}</small></div>`;
     return `<div class="sides">${c('Weakside', p.weak, p.weak_pc, 'l')}<div class="ax"><span><i style="left:${clamp(50 + d * 7, 6, 94)}%"></i></span><small>${Math.abs(d) < 1.2 ? 'Aussi bon avec ou sans son jungler' : d > 0 ? 'Meilleur quand son jungler joue pour lui' : 'Meilleur quand son jungler joue ailleurs'}</small></div>${c('Strongside', p.strong, p.strong_pc, 'r')}</div>`;
   }
+  /* part des parties sans statistiques de lane (p.nl) : la facette lane et le début de partie reposent alors sur le reste */
+  const laneTxt = (p) => (!p.nl ? '' : `<p class="nolane">${p.nl >= 0.99 ? 'Sans données de lane sur cette saison (facette lane et début de partie absentes des sources).' : `Données de lane absentes sur ${Math.max(1, Math.round(p.nl * 100))} % des parties.`}</p>`);
   let cur = null;   // fiche ouverte : { p, cmp, ctx, season } pour un joueur, { tm, season } pour une équipe
   function openSheet(id, cmpId, ctx) {
     const p = byId.get(id); if (!p) return false;
@@ -577,7 +579,7 @@
         ${p.tr && Object.keys(p.tr).length > 1 ? `<p class="legend">Par niveau de ligue : ${Object.keys(p.tr).sort().map((k) => `${TIER_IN[k]} <b class="${noteCls(p.tr[k][0])}">${nInt(p.tr[k][0])}</b> (${p.tr[k][1]} parties, ${h(tn(p.tr[k][2]))})`).join(' ; ')}</p>` : ''}</section>
       <section><div class="tags">${arch ? `<span class="tag strong">${arch}</span>` : ''}${styleTags(p).map((t) => `<span class="tag">${t}</span>`).join('')}</div>
         <div class="two"><div><h3>Forces</h3>${list(ins.plus, '', 'Rien qui ressorte nettement par rapport à son poste.')}</div><div><h3>Points faibles</h3>${list(ins.minus, 'minus', 'Aucun point faible marqué par rapport à son poste.')}</div></div></section>
-      <section class="r-${p.role}"><h3>Les huit facettes</h3><div class="rail rail-h"><span>Facette et poids au poste</span><span></span><span class="r">Note</span><span class="r">Écart</span><span class="r">Centile</span></div>${FAC.map((f, i) => (p.f[i] == null ? '' : `<div class="rail" data-rail="${i}"><span>${fLabel(f, p.role)} <small>${w[f] ? fmt(w[f] * 100) + ' %' : 'hors note'}</small></span>${railBar(p.f[i], m.f[i], cmp && cmp.f[i], p.f[i] >= p.note0)}<b class="num ${noteCls(p.f[i])}">${nInt(p.f[i])}</b><em class="${dCls(p.f[i] - p.note0)}">${sgn(p.f[i] - p.note0)}</em><small>${topTxt(p.fp[i])}</small></div>`)).join('')}
+      <section class="r-${p.role}"><h3>Les huit facettes</h3>${laneTxt(p)}<div class="rail rail-h"><span>Facette et poids au poste</span><span></span><span class="r">Note</span><span class="r">Écart</span><span class="r">Centile</span></div>${FAC.map((f, i) => (p.f[i] == null ? '' : `<div class="rail" data-rail="${i}"><span>${fLabel(f, p.role)} <small>${w[f] ? fmt(w[f] * 100) + ' %' : 'hors note'}</small></span>${railBar(p.f[i], m.f[i], cmp && cmp.f[i], p.f[i] >= p.note0)}<b class="num ${noteCls(p.f[i])}">${nInt(p.f[i])}</b><em class="${dCls(p.f[i] - p.note0)}">${sgn(p.f[i] - p.note0)}</em><small>${topTxt(p.fp[i])}</small></div>`)).join('')}
         <p class="legend">Trait vertical : médiane des ${grp}. ${cmp ? `Cadre : ${h(cmp.name)} (${nInt(cmp.note0)}). ` : ''}Écart : avec sa note Rift Scout (${nInt(p.note0)}), dont viennent les facettes dans les trois calculs.</p>${sides(p)}</section>`;
     const evRow = (a, b, n, g) => `<div class="ev"><span>${a}</span>${railBar(n, p.note, null, n >= p.note)}<b class="num ${noteCls(n)}">${nInt(n)}</b><small>${b}</small></div>`;
     if (p.tm) html += `<section><h3>Parcours cette saison</h3>${p.tm.map((t) => evRow(`${h(tn(t[0]))} <small>${t[1] ? h(t[1].split(', ').map(lgName).join(', et quelques parties de ')) : 'tournois seulement'}</small>`, `${t[2]} parties, ${frDate(t[4])} au ${frDate(t[5])}`, t[3])).join('')}<p class="legend">Note du joueur avec chaque équipe, toutes compétitions confondues. Trait vertical : sa note sur la saison.</p></section>`;
@@ -777,6 +779,11 @@
   /* effectif simulé : l'effectif réel, avec les joueurs essayés à la place des titulaires */
   function lineupOf(t, plan) { const o = {}; ROLES.forEach((r) => { const id = (plan && plan[r]) || t.roster[r]; if (id && byId.get(id)) o[r] = id; }); return o; }
   function toNote(pts) { let x = D.scale.a + D.scale.b * pts; if (x > 88) x = 88 + 11 * Math.tanh((x - 88) / 11); return Math.max(1, Math.min(99, x)); }
+  /* note sans le tassement au-dessus de 88 : la même sous 88, prolongée en ligne droite au-dessus (écarts entre facettes) */
+  const linNote = (n) => (n <= 88 ? n : D.scale.a + D.scale.b * invNote(n));
+  /* pentes de victoire du calcul choisi (D.win), en log-odds : pts par point d'échelle avant conversion, maj et low par point
+     d'écart entre les moyennes de note attendue de cinq joueurs (ligues majeures, ligues inférieures) */
+  const winK = () => (D.win && (D.win[state.calc] || D.win.rift)) || { pts: 1 / 200, maj: 0.15, low: 0.17 };
   const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
   function squad(ros) {
     const P = ROLES.map((r) => byId.get(ros[r])).filter(Boolean);
@@ -795,7 +802,7 @@
     const plan = state.sc.plan, changes = Object.keys(plan).filter((r) => plan[r] && plan[r] !== t.roster[r]);   // dans l'ordre des essais
     const A = squad(lineupOf(t)), B = changes.length ? squad(lineupOf(t, plan)) : null, ref = leagueRef(t.league);
     if (!A) return null;
-    const win = (q) => 1 / (1 + Math.exp(-(q.pts - ref.pts) / 200));
+    const k = winK().pts, win = (q) => 1 / (1 + Math.exp(-k * (q.pts - ref.pts)));
     const rank = (q) => ref.T.filter((x) => x.t.tid !== t.tid && x.q.pts > q.pts).length + 1;
     return { changes, A, B, ref, win, rank, nA: toNote(A.pts), nB: B ? toNote(B.pts) : null };
   }
@@ -832,8 +839,9 @@
     const others = ROLES.filter((r) => r !== role).map((r) => byId.get(ros[r])).filter(Boolean);
     if (!others.length) return null;
     const avgNote = others.reduce((a, p) => a + p.note0, 0) / others.length;   // facettes : notes Rift Scout, comparées à note0
-    const fac = FAC.map((f, i) => { const v = others.map((p) => p.f[i]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : avgNote; });
-    const gap = fac.map((v, i) => (FAC[i] === 'obj' ? 0 : Math.max(0, avgNote - v)));
+    const avgLin = mean(others.map((p) => linNote(p.note0)));   // écarts mesurés avant le tassement au-dessus de 88
+    const fac = FAC.map((f, i) => { const v = others.map((p) => p.f[i]).filter((x) => x != null); return v.length ? mean(v) : avgNote; });
+    const gap = FAC.map((f, i) => { const v = others.map((p) => p.f[i]).filter((x) => x != null); return f === 'obj' || !v.length ? 0 : Math.max(0, avgLin - mean(v.map(linNote))); });
     const gold = others.reduce((a, p) => a + (p.s ? p.s[0] : 0), 0);
     return { others, avgNote, fac, gap, gold };
   }
@@ -841,7 +849,7 @@
     if (!needs || !c.s) return null;
     const w = D.weights[role];
     let num = 0, den = 0;
-    FAC.forEach((f, i) => { if (c.f[i] == null) return; const k = needs.gap[i] + 0.5 * (w[f] > 0 ? 1 : 0); num += k * (c.f[i] - c.note0); den += k; });
+    FAC.forEach((f, i) => { if (c.f[i] == null) return; const k = needs.gap[i] + 0.5 * (w[f] > 0 ? 1 : 0); num += k * (linNote(c.f[i]) - linNote(c.note0)); den += k; });
     const gain = den ? num / den : 0;                       // forces relatives du candidat là où l'équipe est en retrait
     const res = Math.exp(-Math.pow(c.s[0] + needs.gold, 2) / (2 * 1.6 * 1.6)); // équilibre des ressources (or)
     return 100 * (0.5 * res + 0.5 / (1 + Math.exp(-gain / 1.8)));
@@ -992,19 +1000,23 @@
       // note de niveau, parties en ligue majeure et titulaires de comparaison dans ce même calcul ; pas de projection au troisième niveau
       const pj = D.proj && (D.proj[state.calc] || D.proj.rift);
       let est = cand[0] === '1' && pj ? pj.a + pj.b * v[0] : v[0];
+      // incertitude à 95 % de la droite, pour la part de l'estimation qui en vient
+      const lh = cand[0] === '1' ? lineHalf(pj, v[0]) : null, ci = lh == null ? null : maj ? lh * v[1] / (v[1] + maj[1]) : lh;
       // parties déjà jouées en ligue majeure cette saison : mélangées à l'estimation, partie pour partie (le meilleur poids sur la saison suivante)
       if (maj) est = (est * v[1] + maj[0] * maj[1]) / (v[1] + maj[1]);
       const cmp = (L) => { L = L.filter((x) => x.id !== p.id); const a = L.filter((x) => x.note < est).length; return { a, N: L.length, share: L.length ? a / L.length : 0, notes: L.map((x) => x.note) }; };
       const own = cmp(ref.own), all = cmp(ref.all);
       const verdict = own.share >= 0.5 ? 2 : own.share >= 0.25 || all.share >= 0.4 ? 1 : 0;
       if (!c.all && !verdict) continue;
-      out.push({ p, note: v[0], est, n: v[1], team: v[2], lg: v[3], tier: +cand[0], region, maj, lgRef: ref.lg, own, all, verdict });
+      out.push({ p, note: v[0], est, ci, n: v[1], team: v[2], lg: v[3], tier: +cand[0], region, maj, lgRef: ref.lg, own, all, verdict });
     }
     return out.sort((a, b) => b.est - a.est);
   }
   function renderCracks() {
     const c = state.sc.cr, rows = $('#crack-rows');
     press('#c-roles', (b) => b.dataset.role === c.role);
+    const pj80 = D.proj && (D.proj[state.calc] || D.proj.rift);
+    $('#c-ci').textContent = pj80 && pj80.ci80 ? `En calcul ${CALC_NAME[state.calc]}, pour un joueur noté 80 en deuxième niveau, la valeur moyenne attendue se situe entre ${fmt(pj80.ci80[0], 1)} et ${fmt(pj80.ci80[1], 1)} (intervalle à 95 %, droite réglée sur ${pj80.n} montées). C'est l'incertitude de la droite : un joueur donné s'en écarte bien davantage.` : '';
     $('#c-age').value = c.maxAge; if ($('#c-min') !== document.activeElement) $('#c-min').value = c.minG; $('#c-deep').checked = c.deep; $('#c-fresh').checked = c.fresh; $('#c-all').checked = c.all; $('#c-noage').checked = c.noAge;
     $('#c-contract').disabled = !hasCT(); $('#c-contract').value = hasCT() ? c.contract : '';
     const regions = [...new Set(S.players.filter((p) => p.tier > 0).map((p) => p.region))].sort();
@@ -1027,7 +1039,7 @@
       return `<button class="row r-${p.role}" data-p="${p.id}"><span class="rank">${i + 1}</span>${mini(p, x.note)}
         <span class="who"><b>${flag(p)}<span>${h(p.name)}</span></b><small class="m-meta">${roleIc(p.role)}${p.role}, ${x.n} parties</small><small>${h(tn(x.team))}, ${h(lgName(x.lg))}, ${p.age ? p.age + ' ans' : 'âge inconnu'} ${cShort(p)}</small>${x.maj ? `<small class="moved">Déjà ${x.maj[1]} parties en ${h(lgName(x.maj[3]))}, note ${nInt(x.maj[0])}</small>` : ''}<small class="m-prof">${[archetype(p), ...ins].filter(Boolean).join(', ')}</small></span>
         <span class="pos">${roleIc(p.role)}<span>${p.role}</span></span><span class="nd">${num(x.note)}<small>${TIERS[x.tier].replace('Deuxième', '2e').replace('Troisième', '3e')}</small></span>
-        <span class="face"><span class="est"><small>${x.tier === 1 ? 'Estimé en majeure' : 'Sans estimation'}</small><b class="num ${noteCls(x.est)}">${x.tier === 1 ? nInt(x.est) : '–'}</b></span><span class="piste" aria-hidden="true">${x.own.notes.map((v) => `<u style="left:${X(v)}%"></u>`).join('')}<i style="left:${X(x.est)}%"></i></span><small class="face-t">${face}</small></span>${tag}<span class="games">${x.n}</span></button>`;
+        <span class="face"><span class="est"><small>${x.tier === 1 ? 'Estimé en majeure' : 'Sans estimation'}</small><b class="num ${noteCls(x.est)}">${x.tier === 1 ? nInt(x.est) : '–'}</b>${x.ci == null ? '' : `<small class="ci" title="Incertitude à 95 % de la droite « montée »${x.maj ? ' (part de l\'estimation qui en vient)' : ''}. Un joueur donné s'en écarte bien davantage.">± ${fmt(x.ci, 1)}</small>`}</span><span class="piste" aria-hidden="true">${x.own.notes.map((v) => `<u style="left:${X(v)}%"></u>`).join('')}<i style="left:${X(x.est)}%"></i></span><small class="face-t">${face}</small></span>${tag}<span class="games">${x.n}</span></button>`;
     }).join('') + (L.length > c.shown ? '<button class="more" id="crack-more">Afficher 60 joueurs de plus</button>' : '');
   }
 
@@ -1066,14 +1078,10 @@
   }
 
   /* ============================================================ 9. transferts */
-  /* chances de victoire, par point de moyenne des notes de saison, pour chaque calcul (pente réglée sur les matchs de la saison
-     suivante, comme tools/bench_transfers.py, 2024 → 2025 et 2025 → 2026 : Rift Scout 0,102 et 0,111, mixte 0,099 et 0,112,
-     unifiée 0,102 et 0,115), ramenée au point de note attendue par la pente de la droite des joueurs de ligue majeure du même calcul */
-  const WIN_B = { rift: 0.106, mix: 0.106, uni: 0.108 };
   /* note attendue en ligue majeure la saison suivante (droites D.next.lines du calcul choisi par le bouton, réglées sur ses
      propres notes : déjà en ligue majeure, ou montée d'un niveau inférieur ; elles tiennent compte du retour vers la moyenne).
      Joueur déjà en ligue majeure dont la saison d'avant (15 parties ou plus) s'est aussi jouée en ligue majeure : la valeur
-     bouge de prev × l'écart entre les deux saisons, dans le même calcul (prev = 0 en unifiée). */
+     bouge de prev × l'écart entre les deux saisons, dans le même calcul (prev = 0,25, 0,23 et 0,24 en Rift Scout, Mixte et Unifiée). */
   const PREVS = D.seasons[String(+LAST - 1)] ? new Map(D.seasons[String(+LAST - 1)].players.map((p) => [p.id, p])) : new Map();
   const tlines = () => (D.next.lines ? D.next.lines[state.calc] || D.next.lines.rift : null);
   const tprev = (p) => { const L = tlines(), q = L && L.prev && p.tier === 0 ? PREVS.get(p.id) : null; return q && q.tier === 0 && q.n >= 15 ? q : null; };
@@ -1088,6 +1096,10 @@
   const TV_ERR = 5;
   function quantile(a, q) { a = a.slice().sort((x, y) => x - y); const i = (a.length - 1) * q, lo = Math.floor(i); return a[lo] + (a[Math.min(lo + 1, a.length - 1)] - a[lo]) * (i - lo); }
   const rankOf = (v, all) => all.filter((x) => x > v).length + 1;
+  /* demi-largeur de l'intervalle à 95 % de la droite L pour une note x : incertitude de la droite (la valeur moyenne attendue),
+     pas la dispersion d'un joueur autour d'elle (TV_ERR) */
+  const lineHalf = (L, x) => (L && L.se != null ? L.t * Math.hypot(L.se, L.sb * (x - L.x0)) : null);
+  const lowHalf = (p) => { const L = tlines(); return p.tier > 0 && L ? lineHalf(L.low, p.note) : null; };
   function nextLeagues() {
     const tier = {}, cnt = {};
     for (const t of D.next.teams) { tier[t.league] = t.tier; cnt[t.league] = (cnt[t.league] || 0) + 1; }
@@ -1123,7 +1135,7 @@
     warn.textContent = `Cette vue porte toujours sur la dernière saison (${LAST}), quelle que soit la saison choisie en haut de la page : ${LAST} pour l'effectif actuel, ${N.season} pour l'effectif annoncé.`;
     const { LP, X, def } = transferModel(lg), n = X.length;
     $('#t-sub').textContent = `${lgName(lg)}, de ${LAST} à ${N.season}`;
-    $('#t-how').innerHTML = `Le niveau d'un effectif est la moyenne des valeurs de ses cinq joueurs. La valeur d'un joueur est sa note attendue en ligue majeure la saison suivante : une estimation, juste à ± ${TV_ERR} points près deux fois sur trois. Un joueur qui monte d'un niveau inférieur ne garde qu'un peu plus de la moitié de l'écart à la moyenne. ${tlines() && tlines().prev ? `La saison d'avant compte pour un joueur déjà en ligue majeure qui y jouait aussi (15 parties ou plus) : sa valeur bouge de ${fmt(tlines().prev * 100, 0)} % de l'écart entre les deux saisons. ` : ''}Joueur sans note ou poste pas encore annoncé : ${fmt(def, 1)}, le 25<sup>e</sup> centile des titulaires actuels de ${h(lgName(lg))}. Effectifs annoncés : ${h(N.source)}. Effectif actuel : 12 dernières parties de chaque équipe.`;
+    $('#t-how').innerHTML = `Le niveau d'un effectif est la moyenne des valeurs de ses cinq joueurs. La valeur d'un joueur est sa note attendue en ligue majeure la saison suivante : une estimation, juste à ± ${TV_ERR} points près deux fois sur trois. Un joueur qui monte d'un niveau inférieur ne garde qu'un peu plus de la moitié de l'écart à la moyenne${tlines() && lineHalf(tlines().low, 80) != null ? ` ; la droite elle-même est incertaine (pour une note de 80, entre ${fmt(tlines().low.ci80[0], 1)} et ${fmt(tlines().low.ci80[1], 1)} à 95 %)` : ''}. ${tlines() && tlines().prev ? `La saison d'avant compte pour un joueur déjà en ligue majeure qui y jouait aussi (15 parties ou plus) : sa valeur bouge de ${fmt(tlines().prev * 100, 0)} % de l'écart entre les deux saisons. ` : ''}Joueur sans note ou poste pas encore annoncé : ${fmt(def, 1)}, le 25<sup>e</sup> centile des titulaires actuels de ${h(lgName(lg))}. Effectifs annoncés : ${h(N.source)}. Effectif actuel : 12 dernières parties de chaque équipe.`;
     const mv = X.filter((x) => x.d != null && x.t.nxt).sort((a, b) => b.d - a.d), up = mv[0], dn = mv[mv.length - 1];
     $('#t-say').innerHTML = !mv.length ? 'Aucun effectif annoncé dans cette ligue pour l\'instant : l\'ordre reprend les effectifs actuels.' : [up.d > 0.05 ? `<b>${h(tn(up.t.name))}</b> progresse le plus (<span class="up">${sgn(up.d)}</span>)` : '', dn !== up && dn.d < -0.05 ? `<b>${h(tn(dn.t.name))}</b> recule le plus (<span class="down">${sgn(dn.d)}</span>)` : ''].filter(Boolean).join(', ') + '.';
     $('#t-count').innerHTML = `<b>${n} équipes</b><span>${h(lgName(lg))}</span><span>Niveau attendu en ${N.season}</span><span class="calc-tag">Calcul ${CALC_NAME[state.calc]}</span>`;
@@ -1144,8 +1156,8 @@
     const who = (x, same) => {
       const p = typeof x === 'string' ? LP.get(x) : null, strong = !same && x ? ' in' : '';
       if (p) {
-        const v = tvalue(p), q = PP && PP.get(p.id);
-        return `<span class="tp"><button class="pl2${strong}" data-p="${p.id}">${h(p.name)}</button> <b class="pn ${noteCls(v)}" title="Valeur comptée dans le niveau de l'effectif, à ± ${TV_ERR} points près deux fois sur trois">${fmt(v, 1)}</b><small>note ${nInt(p.note)}${p.tier > 0 ? ', ' + TIER_IN[p.tier] : ''}${q ? ` ; ${PY} : ${nInt(q.note)}` : ''}</small></span>`;
+        const v = tvalue(p), q = PP && PP.get(p.id), mh = lowHalf(p);
+        return `<span class="tp"><button class="pl2${strong}" data-p="${p.id}">${h(p.name)}</button> <b class="pn ${noteCls(v)}" title="Valeur comptée dans le niveau de l'effectif, à ± ${TV_ERR} points près deux fois sur trois${mh != null ? `. Montée : la droite elle-même est à ± ${fmt(mh, 1)} près (95 %)` : ''}">${fmt(v, 1)}</b><small>note ${nInt(p.note)}${p.tier > 0 ? ', ' + TIER_IN[p.tier] : ''}${mh != null ? ` <span title="Incertitude à 95 % de la droite « montée »">(droite ± ${fmt(mh, 1)})</span>` : ''}${q ? ` ; ${PY} : ${nInt(q.note)}` : ''}</small></span>`;
       }
       if (x && x.name) return `<span class="tp"><span class="${strong.trim()}">${h(x.name)}</span><small>sans note</small></span>`;
       return `<span class="tp tbd">${typeof x === 'string' ? 'joueur introuvable' : 'pas encore annoncé'}</span>`;
@@ -1157,7 +1169,7 @@
     }).join('');
   }
   /* ------------------------------------------------------------ fiche d'équipe (onglet Transferts) */
-  const winProb = (a, b) => { const L = tlines(), k = (WIN_B[state.calc] || WIN_B.rift) / (L ? L.maj.b : 0.722); return 1 / (1 + Math.exp(-k * (a - b))); };
+  const winProb = (a, b, tier) => { const k = tier > 0 ? winK().low : winK().maj; return 1 / (1 + Math.exp(-k * (a - b))); };
   const de = (n) => (/^[AEIOUYÉ]/.test(n) ? "d'" : 'de ') + n;
   const places = (from, to) => {   // from : rang actuel, to : rang attendu
     const n = from - to;
@@ -1173,7 +1185,8 @@
     // fiche d'un poste : valeur, et rang parmi les titulaires actuels du poste
     const info = (r, v, rank) => {
       const p = typeof v === 'string' ? m.LP.get(v) : null, val = m.slot(v);
-      if (p) return { id: p.id, p, val, nm: p.name, html: `<button class="pl2" data-p="${p.id}">${h(p.name)}</button>`, sub: rank != null ? `${ord(rank)} des ${ROLE_PL[r]} ${de(h(LG))}` : '', subTxt: rank != null ? `${ordTxt(rank)} des ${ROLE_PL[r]} ${de(LG)}` : '' };
+      const mh = p ? lowHalf(p) : null, up = mh == null ? '' : `montée, droite ± ${fmt(mh, 1)} (95 %)`;
+      if (p) return { id: p.id, p, val, nm: p.name, html: `<button class="pl2" data-p="${p.id}">${h(p.name)}</button>`, sub: [rank != null ? `${ord(rank)} des ${ROLE_PL[r]} ${de(h(LG))}` : '', up].filter(Boolean).join(' ; '), subTxt: rank != null ? `${ordTxt(rank)} des ${ROLE_PL[r]} ${de(LG)}` : '' };
       if (v && v.name) return { val, nm: v.name, html: h(v.name), sub: 'sans note', subTxt: 'sans note' };
       if (typeof v === 'string') return { val, nm: 'joueur introuvable', gone: true, html: '<span class="tbd">joueur introuvable</span>', sub: '', subTxt: '' };
       return null;
@@ -1202,7 +1215,7 @@
     const mv = (from, to) => { if (from == null) return '<p class="tk-d flat">nouvelle dans la ligue</p>'; const [txt, cls] = places(from, to); return `<p class="tk-d ${cls}">${txt}</p>`; };
     // adversaires : les trois meilleures autres équipes de la ligue en niveau attendu (les trois suivantes si elle est dans le top 3)
     const opp = m.X.filter((y) => y !== x).slice(0, 3);
-    const wins = opp.map((o) => ({ o, p26: x.cur != null ? winProb(x.cur, o.exp) : null, p27: winProb(x.exp, o.exp) }));
+    const wins = opp.map((o) => ({ o, p26: x.cur != null ? winProb(x.cur, o.exp, t.tier) : null, p27: winProb(x.exp, o.exp, t.tier) }));
     const chances = wins.map(({ o, p26, p27 }) => {
       return `<div class="win"><span class="pc"><b>${h(tn(o.t.name))}</b><small>niveau attendu ${fmt(o.exp, 1)}</small></span><span class="wv">${p26 != null ? pctPt(p26) : '–'}</span><span class="wv"><b>${pctPt(p27)}</b></span><span class="wv ${p26 != null ? dCls((p27 - p26) * 100) : 'flat'}">${p26 != null ? pts(p27 - p26) : '–'}</span></div>`;
     }).join('');
@@ -1477,6 +1490,8 @@
     const L = Object.entries(S.leagues).filter(([l]) => S.players.some((p) => p.league === l)).sort((a, b) => b[1] - a[1]);
     $('#lgs').innerHTML = L.map(([l, v]) => `<div class="lg"><span title="${h(D.desc[l] || lgName(l))}">${h(lgName(l))}</span>${railBar(v)}<b>${nInt(v)}</b></div>`).join('');
     $('#m-season').textContent = state.season;
+    const pj = D.proj && (D.proj[state.calc] || D.proj.rift);
+    $('#m-up').textContent = pj && pj.ci80 ? `En calcul ${CALC_NAME[state.calc]}, un joueur de deuxième niveau noté 80 est estimé à ${fmt(pj.a + pj.b * 80, 1)}, et la droite elle-même est incertaine : entre ${fmt(pj.ci80[0], 1)} et ${fmt(pj.ci80[1], 1)} à 95 %, pour ${pj.n} montées de réglage.` : '';
     $('#m-meta').textContent = D.meta ? `${D.meta.matched} joueurs de la saison ${D.meta.season} y sont reliés.` : '';
     $('#m-contracts').textContent = CT ? `${CT.matched} joueurs de la saison ${CT.season} y sont reliés (relevé du ${cDate(CT.fetched, true)}). Un contrat qui se termine avant le ${cDate(CT.free_until, true)} est compté comme une fin de contrat.` : '';
   }
