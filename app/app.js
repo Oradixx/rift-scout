@@ -359,12 +359,12 @@
   /* « Période récente » pour la saison en cours, « Fin de saison » pour une saison terminée (même calcul) */
   const recentLbl = () => (state.season === Object.keys(D.seasons).sort().pop() ? 'Période récente' : 'Fin de saison');
   /* Tri par note prudente : la note moins sa marge due au nombre de parties (ne, ou nue en mode unifié). Seulement pour la note de
-     saison ; une ligne notée sur les seules parties d'un niveau de ligue (note Rift Scout) a la marge de la saison, élargie en
-     proportion de 1/racine(parties). Le meilleur cinq ne change pas. */
+     saison ; une ligne notée sur les seules parties d'un niveau de ligue a la marge de saison du même calcul, élargie en proportion
+     de 1/racine(parties). Le meilleur cinq ne change pas. */
   const prudentOn = () => state.sortBy === 'prudent' && state.basis === 'season';
   function margeOf(p) {
-    if (p._e && p._e.tierOnly) return p.ne == null ? null : p.ne * Math.sqrt(p.n / p._e.n);
-    return state.calc === 'uni' && p.nue != null ? p.nue : p.ne;
+    const m = state.calc === 'uni' && p.nue != null ? p.nue : p.ne;
+    return m != null && p._e && p._e.tierOnly ? m * Math.sqrt(p.n / p._e.n) : m;
   }
   const prudentVal = (p) => { const m = margeOf(p); return (p._e ? p._e.note : p.note) - (m == null ? 0 : m); };
   /* bouton « Filtres (N) » : N critères du panneau qui s'écartent du réglage de départ */
@@ -545,7 +545,7 @@
     return `<p class="eq"><span><small>Niveau de son équipe</small>${fmt(p.team_lvl, 1)}${se ? ` <em>± ${fmt(se, 1)}</em>` : ''}</span><i aria-hidden="true">${g >= 0 ? '+' : '−'}</i><span class="${gapInd(p) >= 0 ? 'up' : 'down'}"><small>Écart individuel</small>${fmt(Math.abs(g), 1)}</span><i aria-hidden="true">=</i><span><small>Note ${CALC_NAME[state.calc]}</small><b class="${noteCls(p.note)}">${fmt(p.note, 1)}</b></span></p>
       <div class="ori" aria-hidden="true"><span class="ori-t"><i class="se" style="left:${x(p.team_lvl - se)}%;width:${x(p.team_lvl + se) - x(p.team_lvl - se)}%"></i><i class="gap ${g >= 0 ? 'g' : 'l'}" style="left:${x(Math.min(p.note, p.team_lvl))}%;width:${Math.abs(x(p.note) - x(p.team_lvl))}%"></i><u style="left:${x(m.note)}%"></u><i class="tm" style="left:${x(p.team_lvl)}%"></i><i class="me" style="left:${x(p.note)}%"></i></span>
       <span class="ori-l"><small>${lo}</small><small>${hi}</small></span></div>
-      <p class="legend">Trait clair : son équipe et sa marge. Losange : sa note. Trait fin : la médiane des ${ROLE_PL[p.role]} ${TIER_OF[p.tier]} (${nInt(m.note)}).</p>`;
+      <p class="legend">Trait clair : son équipe${se ? ' et sa marge' : ''}. Losange : sa note. Trait fin : la médiane des ${ROLE_PL[p.role]} ${TIER_OF[p.tier]} (${nInt(m.note)}).</p>`;
   }
   /* weakside et strongside : notes Rift Scout, comparées entre elles */
   function sides(p) {
@@ -939,7 +939,7 @@
     if (!hasCT() && sc.sort === 'end') sc.sort = 'score';
     badge('s-adv', [hasCT() && sc.contract, sc.tier !== '', sc.region, sc.league, sc.maxAge, hasMeta() && sc.res, sc.minNote, sc.minG !== 20]);
     // candidats. Niveau de ligue choisi : un joueur qui y a joué sans que ce soit son niveau principal est proposé avec sa note sur ces seules parties
-    const stint = (p) => { if (sc.tier === '' || sc.league || p.tier === +sc.tier) return p; const v = p.tr && p.tr[sc.tier]; return v ? Object.assign({}, p, { note: v[0], note0: v._rs ?? v[0], n: v[1], team: v[2], league: v[3], region: D.region[v[3]] || p.region, tier: +sc.tier, _tr: true }) : p; };   // note0 : la même note de niveau en Rift Scout, pour le profil par facette
+    const stint = (p) => { if (sc.tier === '' || sc.league || p.tier === +sc.tier) return p; const v = p.tr && p.tr[sc.tier]; return v ? Object.assign({}, p, { note: v[0], n: v[1], team: v[2], league: v[3], region: D.region[v[3]] || p.region, tier: +sc.tier, _tr: true }) : p; };   // note0 reste la note Rift Scout de SAISON : les facettes sont celles de la saison, l'apport les compare à elle
     const q = plain(sc.q.trim());
     let C = S.players.map(stint).filter((p) => p.role === sc.role && p.n >= sc.minG && p.note >= sc.minNote && (!t || p.tid !== t.tid) && (!inc || p.id !== inc.id) && (!t || !sc.reach || p.team_lvl <= t.lvl + 1) && cMatch(p, sc.contract) &&
       (!sc.maxAge || !hasAge() || (p.age && p.age <= sc.maxAge)) && (!hasMeta() || !sc.res || p.res === sc.res) &&
@@ -979,11 +979,13 @@
 
   /* ============================================================ 7. cracks : jeunes joueurs des ligues inférieures, notés sur leurs
      seules parties de ce niveau, comparés aux titulaires de la ligue majeure de leur région */
+  /* titulaires : effectifs des équipes présentes au dernier segment de leur ligue (comme l'onglet Équipes), chaque joueur une fois,
+     même s'il est titulaire dans deux équipes de la saison (transfert, équipe qui change de structure) */
   function majorRef(region, role) {
-    const cnt = {}; for (const t of S.teams) if (t.tier === 0 && D.region[t.league] === region) cnt[t.league] = (cnt[t.league] || 0) + 1;
+    const cnt = {}, now = S.teams.filter((t) => t.tier === 0 && t.end !== false); for (const t of now) if (D.region[t.league] === region) cnt[t.league] = (cnt[t.league] || 0) + 1;
     const lg = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
-    const of = (T) => T.map((t) => byId.get(t.roster[role])).filter(Boolean);
-    return { lg, own: lg ? of(S.teams.filter((t) => t.league === lg)) : [], all: of(S.teams.filter((t) => t.tier === 0)) };
+    const of = (T) => [...new Set(T.map((t) => t.roster[role]))].map((id) => byId.get(id)).filter(Boolean);
+    return { lg, own: lg ? of(now.filter((t) => t.league === lg)) : [], all: of(now) };
   }
   function cracks(over) {
     const c = Object.assign({}, state.sc.cr, over), refs = {};
@@ -1491,7 +1493,8 @@
     $('#lgs').innerHTML = L.map(([l, v]) => `<div class="lg"><span title="${h(D.desc[l] || lgName(l))}">${h(lgName(l))}</span>${railBar(v)}<b>${nInt(v)}</b></div>`).join('');
     $('#m-season').textContent = state.season;
     const pj = D.proj && (D.proj[state.calc] || D.proj.rift);
-    $('#m-up').textContent = pj && pj.ci80 ? `En calcul ${CALC_NAME[state.calc]}, un joueur de deuxième niveau noté 80 est estimé à ${fmt(pj.a + pj.b * 80, 1)}, et la droite elle-même est incertaine : entre ${fmt(pj.ci80[0], 1)} et ${fmt(pj.ci80[1], 1)} à 95 %, pour ${pj.n} montées de réglage.` : '';
+    $('#m-up').textContent = pj && pj.ci80 ? `En calcul ${CALC_NAME[state.calc]}, un joueur de deuxième niveau noté 80 est estimé à ${fmt(pj.a + pj.b * 80, 1)}, et la droite elle-même est incertaine : entre ${fmt(pj.ci80[0], 1)} et ${fmt(pj.ci80[1], 1)} à 95 %.` : '';
+    $('#m-up-n').textContent = pj && pj.n ? `repose sur ${pj.n} montées` : 'repose sur les montées de cette paire de saisons';
     $('#m-meta').textContent = D.meta ? `${D.meta.matched} joueurs de la saison ${D.meta.season} y sont reliés.` : '';
     $('#m-contracts').textContent = CT ? `${CT.matched} joueurs de la saison ${CT.season} y sont reliés (relevé du ${cDate(CT.fetched, true)}). Un contrat qui se termine avant le ${cDate(CT.free_until, true)} est compté comme une fin de contrat.` : '';
   }

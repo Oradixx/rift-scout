@@ -48,17 +48,17 @@ MAX_ITER, STEP_MAX = 100, 1e-3   # plafond d'itérations ; au-delà de STEP_MAX 
 # Étalement des niveaux autour de leur moyenne, figé. Il était réglé à chaque calcul sur des parties cachées une par une : les
 # autres parties du même Bo3 ou Bo5 aidaient à les prédire, et il sortait trop grand (1,05 à 1,09 en fin de saison, contre 1,00 à
 # 1,04 en cachant des matchs entiers ; jusqu'à 1,49 en février 2026, médiane des ligues majeures vers 99). Figé à 1, il prédit
-# mieux les 45 jours suivants aux 12 dates essayées (2024 à 2026). Un étalement réglé sur la suite de 2024 et 2025 (0,85, ou 0,78 à
-# 0,94 selon la date) donne sur 2026 -0,0016 [-0,0035 ; +0,0002] et -0,0011 [-0,0032 ; +0,0008], moins bien en mars : pas retenu
+# mieux les 45 jours suivants aux 12 dates essayées (2024 à 2026). Un étalement réglé sur la suite de 2024 et 2025 (0,83, ou 0,75 à
+# 0,90 selon la date) donne sur 2026 -0,0017 [-0,0039 ; +0,0004] et -0,0011 [-0,0034 ; +0,0011], moins bien en mars : pas retenu
 # (python tools/bench_team_levels.py etalement).
 SPREAD_K = 1.0
 K_SHRINK = 12            # parties « fictives » au niveau moyen ajoutées à chaque joueur
 SIGMA_IND = 85.0         # points : un écart-type d'écart individuel (remesuré avec l'écart d'or : 80 à 85, contre 100 avant)
 SIGMA_FACET = 157.0      # points : un écart-type sur une facette (même rapport qu'avant avec SIGMA_IND)
 MIN_GAMES = 10
-# Période récente, version prudente : le niveau de l'équipe s'écarte moins de sa saison (SD_RECENT) et l'écart individuel
-# est complété par plus de parties de saison (K_RECENT_IND) que pour une note d'événement.
-# L'écart d'or y compte aussi, comme pour un événement : -0,0016, -0,0024 et -0,0027 de log-loss par rapport à 125 sans or
+# Période récente, version prudente : l'écart individuel est complété par 15 parties de saison (K_RECENT_IND), contre 5 pour une note
+# d'événement (K_EVENT_IND). C'est toute la différence : le niveau de l'équipe y est aussi libre (SD_RECENT = SD_EVENT = 125).
+# L'écart d'or y compte aussi, comme pour un événement : -0,0045, -0,0025 et -0,0035 de log-loss par rapport à 125 sans or
 # (tools/check_event_levels.py, 2024 à 2026).
 SD_RECENT, K_RECENT_IND = 125.0, 15
 Z_OPP = 1.0              # note unifiée : part de la correction des statistiques de départ selon la force de l'adversaire (0 = aucune)
@@ -72,7 +72,7 @@ SCALE_A, SCALE_B = 63.573108970895674, 0.03504312067197828   # note = A + B × p
 QUALIF_GAP_DAYS = 21     # jours sans match au-delà desquels un tournoi est coupé en « qualifications » puis tournoi
 # Niveau d'équipe sur un événement ou une période : victoire et écart d'or à demi-poids (GOLD_WEIGHT), ramené vers la saison.
 # tools/check_event_levels.py (niveaux estimés sur la moitié des matchs, l'autre moitié prédite), écart à l'ancien réglage (250, sans
-# or), 2024, 2025 puis 2026 : 125 et or -0,0201, -0,0286 et -0,0334 ; 75 et or -0,0227, -0,0330 et -0,0372. 75 prédit un peu mieux,
+# or), 2024, 2025 puis 2026 : 125 et or -0,0279, -0,0245 et -0,0296 ; 75 et or -0,0306, -0,0276 et -0,0331. 75 prédit un peu mieux,
 # mais une note d'événement raconte aussi ce tournoi-là : 125 garde l'essentiel du gain et plus de réaction.
 SD_EVENT = 125.0         # points : à quel point le niveau d'une équipe peut s'écarter de sa saison sur un événement
 K_EVENT_IND = 5          # parties de saison ajoutées à l'écart individuel d'un événement
@@ -299,10 +299,10 @@ def load(year):
 
 def team_levels(t, cups, prior):
     """Niveau des équipes : _levels_core, avec un étalement fixe SPREAD_K autour de la moyenne (voir en tête de fichier)."""
-    R, home, lvl, side, se = _levels_core(t, cups, prior)
-    if SPREAD_K == 1.0: return R, home, lvl, side, se
+    R, home, lvl, side, cov = _levels_core(t, cups, prior)
+    if SPREAD_K == 1.0: return R, home, lvl, side, cov
     m0 = R.mean()
-    return m0 + SPREAD_K * (R - m0), home, {l: m0 + SPREAD_K * (v - m0) for l, v in lvl.items()}, side, se * SPREAD_K
+    return m0 + SPREAD_K * (R - m0), home, {l: m0 + SPREAD_K * (v - m0) for l, v in lvl.items()}, side, cov * SPREAD_K ** 2
 
 
 def detect_cups(t, min_teams=3, share=0.5):
@@ -317,9 +317,9 @@ def detect_cups(t, min_teams=3, share=0.5):
 
 # ----------------------------------------------------------------------------- niveau des équipes
 def gold_link(eta, gd):
-    """Écart d'or attendu par unité d'écart de niveau (logit), et sa dispersion autour de cette attente."""
-    cg = max(CG_MIN, float(np.dot(eta, gd) / np.dot(eta, eta)))
-    return cg, float(np.std(gd - cg * eta))
+    """Écart d'or attendu par unité d'écart de niveau (logit), et sa dispersion autour de cette attente. None quand le lien n'est pas
+    mesurable (unified.gold_link) : le calcul se fait alors sur les seules victoires."""
+    return unified.gold_link(eta, gd, CG_MIN)
 
 
 def _levels_core(t, cups, prior):
@@ -356,29 +356,33 @@ def _levels_core(t, cups, prior):
     # Il entre comme une seconde observation de chaque partie, à côté du résultat, avec le poids GOLD_WEIGHT.
     gd = ((b.totalgold.values - r.totalgold.values) / 1000.0).clip(-25, 25) if GOLD_WEIGHT else None
     okg = ~np.isnan(gd) if gd is not None else None
-    beta = np.zeros(X.shape[1]); cg, sg = 1.0, 1.0
+    if gd is not None and okg.sum() < unified.GOLD_MIN_N: gd = None   # trop peu de parties avec l'or
+    beta = np.zeros(X.shape[1])
     for it in range(MAX_ITER):
         gold = gd is not None and it >= WARMUP
         eta = off + X @ beta; mu = 1 / (1 + np.exp(-eta)); w = gw * mu * (1 - mu)
         H = X.T @ (X * w[:, None]) + np.diag(pen); gr = X.T @ (gw * (y - mu)) - pen * beta
         if gold:        # lien entre écart de niveau et écart d'or, réestimé à chaque tour
-            cg, sg = gold_link(eta[okg], gd[okg])
-            lam = GOLD_WEIGHT * cg ** 2 / sg ** 2
-            Xg = X[okg]; H += lam * Xg.T @ Xg; gr += lam * Xg.T @ (gd[okg] / cg - (off[okg] + Xg @ beta))
+            link = gold_link(eta[okg], gd[okg])
+            if link:
+                cg, sg = link; lam = GOLD_WEIGHT * cg ** 2 / sg ** 2
+                Xg = X[okg]; H += lam * Xg.T @ Xg; gr += lam * Xg.T @ (gd[okg] / cg - (off[okg] + Xg @ beta))
         step = np.linalg.solve(H, gr); beta += step
         if np.abs(step).max() < 1e-6 and (gold or gd is None): break
     if not np.abs(step).max() <= STEP_MAX:
         raise RuntimeError(f"niveau des équipes : pas de convergence après {it + 1} tours (dernier pas {np.abs(step).max():.3g} points)")
-    # marge d'incertitude sur le niveau de chaque équipe (écart-type, en points) : plus large pour une équipe qui a peu
-    # joué, ou jamais contre une autre ligue (son niveau dépend alors entièrement de celui, incertain, de sa ligue)
-    cov = np.linalg.inv(H)
-    se = np.sqrt(np.clip(np.array([cov[i, i] + (cov[nT + li[home[x]], nT + li[home[x]]] + 2 * cov[i, nT + li[home[x]]] if isinstance(home[x], str) else 0)
-                                   for x, i in ti.items()]), 0, None))
+    # incertitude sur le niveau des équipes : covariances entre équipes (points²), écart propre + niveau de la ligue. La marge d'une
+    # équipe est la racine de sa variance : plus large pour une équipe qui a peu joué, ou jamais contre une autre ligue (son niveau
+    # dépend alors entièrement de celui, incertain, de sa ligue). Les covariances servent au niveau moyen d'un joueur transféré.
+    G = np.zeros((nT, nT + nL + 1)); G[np.arange(nT), np.arange(nT)] = 1.0
+    for x, i in ti.items():
+        if isinstance(home[x], str): G[i, nT + li[home[x]]] = 1.0
+    cov = pd.DataFrame(G @ np.linalg.inv(H) @ G.T, index=teams, columns=teams)
     R = pri + beta[:nT]
     for x, i in ti.items():
         if isinstance(home[x], str): R[i] += beta[nT + li[home[x]]]
     lvl = {l: float(prior.get(l, fallback) + beta[nT + i]) for l, i in li.items()}
-    return pd.Series(R, index=teams), home, lvl, float(beta[-1]), pd.Series(se, index=teams)
+    return pd.Series(R, index=teams), home, lvl, float(beta[-1]), cov
 
 
 # ----------------------------------------------------------------------------- stats par partie
@@ -499,7 +503,8 @@ def season(year, prior):
     t.loc[tm_, 'tid'] = t.loc[tm_, 'tid'] + REMANIEE
     p = p.drop(columns='_st')
     if rem_keys: print(f'{year} : {len(rem_keys)} matchs d\'équipes remaniées traités à part')
-    R, team_home, lg_lvl, side_adv, R_se = team_levels(t, cups, prior)
+    R, team_home, lg_lvl, side_adv, R_cov = team_levels(t, cups, prior)
+    R_se = pd.Series(np.sqrt(np.clip(np.diag(R_cov), 0, None)), index=R_cov.index)
     p = features(p, t)
     opp = t[['gameid', 'tid']].rename(columns={'tid': 'opp'})
     p = p.merge(opp, on='gameid'); p = p[p.tid != p.opp].reset_index(drop=True)
@@ -683,8 +688,9 @@ def season(year, prior):
     g = p.groupby('pid')
     n = g.size()
     A = pd.DataFrame({'n': n, 'T': g.R_own.mean(), 'Ropp': g.R_opp.mean(), 'c': g.c.mean(), 'c_raw': g.c_raw.mean()})
+    A['T_se'] = level_margin(p, R_cov).reindex(A.index)
     shr = A.n / (A.n + K_SHRINK)
-    A['nl'] = (p.z_lane.isna() | p.z_early.isna()).groupby(p.pid).mean()   # part des parties sans stats de lane (LPL 2025, Demacia Cup 2026)
+    A['nl'] = (p.z_lane.isna() | p.z_early.isna()).groupby(p.pid).mean()   # part des parties sans stats de lane (LPL 2025 entière ; en 2026, 133 des 675 parties de LPL, 32 des 71 du Demacia Cup Global Invitational, 3 des 9 de la Demacia Cup)
     A['c_s'] = A.c * shr
     for f in facets: A['r_' + f] = g['r_' + f].mean() * (g['r_' + f].count() / (g['r_' + f].count() + K_SHRINK))
     A['role'] = last.role; A = A.dropna(subset=['role'])
@@ -754,6 +760,17 @@ def season(year, prior):
     A['tier'] = A.league.map(tier_of)
     return dict(p=p, A=A, R=R, lvl=lg_lvl, cups=cups, Sz=Sz, team_home=team_home, team_recent=team_recent, R_se=R_se, sd_c=sd_c, t=t, slopes=slopes, side=side_adv,
                 gold=season_gold(p, R, side_adv))
+
+
+def level_margin(p, R_cov):
+    """Marge (points) du niveau d'équipe d'un joueur, moyenne des niveaux de ses équipes au prorata des parties : w' C w, avec les
+    covariances entre équipes. Une seule équipe : la marge de cette équipe. Pour un joueur transféré, surtout pas la marge de sa
+    dernière équipe, qui n'est pas celle du niveau moyen affiché (Gakgos 2025)."""
+    ix = {x: i for i, x in enumerate(R_cov.index)}; C = R_cov.values; out = {}
+    for pid, w in p.groupby(['pid', 'tid']).size().groupby(level=0):
+        i = [ix[x] for x in w.index.get_level_values(1)]; v = w.values / w.values.sum()
+        out[pid] = math.sqrt(max(0.0, float(v @ C[np.ix_(i, i)] @ v)))
+    return pd.Series(out, dtype=float)
 
 
 def season_gold(p, R, side_adv):
@@ -961,14 +978,17 @@ LP_REGION = {'Korea': 'Corée', 'China': 'Chine', 'EMEA': 'EMEA', 'North America
 
 def match_leaguepedia(A, today):
     """âge, pays, résidence et fin de contrat depuis Leaguepedia (pipeline/lp_players.json).
-    Même pseudo et même équipe ; à défaut, même pseudo et même poste (unique globalement, en ligue majeure ou dans la même région)."""
+    Même pseudo et même équipe ; à défaut, même pseudo et même poste (unique globalement, en ligue majeure ou dans la même région).
+    Une même fiche choisie pour plusieurs joueurs de la saison : chacun ne la garde que si son équipe la confirme, ou sa région quand
+    c'est la seule fiche de ce pseudo (le plus souvent la même personne sous deux identifiants, en ligue nationale et en Prime League 2).
+    Sinon c'est un homonyme possible, laissé sans fiche : « FisheR » en Prime League 2 2025 n'est pas Fisher de LCK Challengers."""
     path = os.path.join(HERE, 'lp_players.json')
     if not os.path.exists(path): return {}, None
     L = json.load(open(path, encoding='utf-8'))
     by = {}
     for c in L['players']:
         if LP_ROLE.get(c['role']): by.setdefault(norm(c['name']), []).append(c)
-    out = {}
+    out, picks = {}, {}
     for pid, r in A.iterrows():
         cand = by.get(norm(r['name']), [])
         if not cand: continue
@@ -979,7 +999,12 @@ def match_leaguepedia(A, today):
         pick = (([c for c in same_team if LP_ROLE[c['role']] == r.role] or same_team)[0] if same_team
                 else same_role[0] if len(same_role) == 1 and (len(cand) == 1 or same_reg or r.tier == 0)
                 else same_reg[0] if len(same_reg) == 1 else None)
-        if not pick: continue
+        if pick: picks[pid] = (pick, bool(same_team) or (len(cand) == 1 and bool(same_reg)))
+    used = pd.Series([id(c) for c, _ in picks.values()], dtype=object).value_counts()
+    refused = [pid for pid, (c, sure) in picks.items() if used[id(c)] > 1 and not sure]
+    if refused: print('fiches Leaguepedia refusées (même fiche pour plusieurs joueurs, ni équipe ni région pour confirmer) :', sorted(f"{A.at[x, 'name']} ({A.at[x, 'league']})" for x in refused))
+    for pid, (pick, _) in picks.items():
+        if pid in refused: continue
         age = None
         if pick['birth']:
             b = pd.Timestamp(pick['birth']); age = int(today.year - b.year - ((today.month, today.day) < (b.month, b.day)))
@@ -1057,15 +1082,19 @@ def mode_subnotes(S, kind, rs_note, theta, side, to_uni, lr_note, lr_ev, d_all=N
     return out
 
 
-def next_rosters(S, A, teams):
+def next_rosters(S, A, teams, last):
     """Effectifs de la saison suivante (onglet Transferts). Équipes de la saison en cours : celles qui ont joué le dernier
     segment de leur ligue (une équipe invitée sur un seul segment, comme Los Ratones et Karmine Corp Blue en LEC Winter
     2026, n'en fait pas partie). Effectif annoncé : pipeline/rosters_next.json (Sheep Esports, relevé à la main), pseudo
     relié au joueur noté de même pseudo (au même poste s'il y en a plusieurs, sinon le plus joué). Pseudo inconnu : gardé
-    tel quel, sans note. Poste à null : pas encore annoncé. Équipe absente du fichier : effectif actuel, non annoncé."""
-    path = os.path.join(HERE, 'rosters_next.json')
-    if not os.path.exists(path): return None
-    F = json.load(open(path, encoding='utf-8'))
+    tel quel, sans note. Poste à null : pas encore annoncé. Équipe absente du fichier : effectif actuel, non annoncé.
+    La saison suivante est toujours last + 1 : quand la saison du fichier commence (last = 2027 avec un fichier resté sur 2027), le
+    relevé est périmé et ignoré, toutes les équipes sont « non annoncées » jusqu'au relevé suivant."""
+    path = os.path.join(HERE, 'rosters_next.json'); nxt = str(last + 1)
+    F = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    if str(F.get('season')) != nxt:
+        print(f"effectifs {nxt} : pas de relevé (rosters_next.json : saison {F.get('season')}), toutes les équipes comptées comme non annoncées")
+        F = {'source': f'aucun relevé pour {nxt} pour l\'instant'}
     p = S['p']
     by_name = {}
     for pid, r in A.iterrows(): by_name.setdefault(norm(r['name']), []).append((pid, r.role, r.n))
@@ -1091,7 +1120,7 @@ def next_rosters(S, A, teams):
             out.append({'tid': None, 'name': name, 'league': lg, 'tier': tier_of(lg), 'region': META['region'].get(lg, 'Autre'), 'cur': {},
                         'nxt': {ro: (link(nm, ro) if nm else None) for ro, nm in ros.items()}})
     print('effectifs de la saison suivante :', sum(r['nxt'] is not None for r in out), 'équipes annoncées sur', len(out))
-    return {'season': F.get('season'), 'source': F.get('source'), 'teams': out}
+    return {'season': nxt, 'source': F.get('source'), 'teams': out}
 
 
 def r1(x, k=1):
@@ -1328,7 +1357,7 @@ def main():
                 'tm': [[t_.team, t_.lg if isinstance(t_.lg, str) else None, int(t_.n), r1(to_note(t_.pts, a, b)), str(t_.start.date()), str(t_.end.date()), r1(t_.win, 3), *M('stint', t_.tid, pid)]
                        for t_ in st_by[pid].itertuples()] if pid in st_by else None,
                 'tr': {str(int(x.tier)): [r1(to_note(x.pts, a, b)), int(x.n), x.team, x.league, *M('tier', x.tier, pid)] for x in tr_by[pid].itertuples()} if pid in tr_by else {},
-                'tse': r1(half_margin(S['R'].get(r.tid, np.nan), S['R_se'].get(r.tid, np.nan), a, b)),
+                'tse': r1(half_margin(r['T'], r.T_se, a, b)),
                 'lg': {l.league: [r1(to_note(l.pts, a, b)), int(l.n), l.team, r1(l.win, 3), *M('league', l.league, pid)] for l in lg_by[pid].itertuples()} if pid in lg_by else {},
                 'c': contracts.get(pid), 'age': ages.get(pid), 'cty': meta.get(pid, {}).get('cty'), 'res': meta.get(pid, {}).get('res'), 'ev': evs,
                 'ch': [[c.champion, int(c.n), r1(c.w, 2)] for _, c in ch_by.get(pid, pd.DataFrame()).iterrows()],
@@ -1384,8 +1413,7 @@ def main():
         }
         print(y, 'joueurs', len(players), 'équipes', len(teams), 'parties', p.gameid.nunique(), 'avantage côté bleu', round(S['side'], 3))
         if y == LAST:
-            nx = next_rosters(S, A, teams)
-            if nx: out['next'] = nx
+            out['next'] = next_rosters(S, A, teams, y)
     lines = projection_lines(runs, finals)
     if lines:
         for calc, L in lines.items():
@@ -1394,7 +1422,7 @@ def main():
             print(f'note attendue la saison suivante ({calc}) : majeure', L['maj'], '| montée', L['low'], '| saison d\'avant', L['prev'], '| victoire', L['win'])
         out['proj'] = {calc: L['low'] for calc, L in lines.items()}   # onglet Cracks : droite « montée » de chaque calcul
         out['win'] = {calc: L['win'] for calc, L in lines.items()}    # pentes de victoire, aussi pour le Scouting (sans effectifs annoncés)
-        if 'next' in out: out['next']['lines'] = lines
+        out['next']['lines'] = lines
     out.setdefault('meta', {}).update(provenance(ys))
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)   # un NaN arrête le calcul ici
     with open(OUT, 'w', encoding='utf-8') as f: f.write(txt)

@@ -37,6 +37,20 @@ LANES = {'Top': ['Top'], 'Jungle': ['Jungle'], 'Mid': ['Mid'], 'Bot': ['ADC', 'S
 JUNGLE_IN_LANE = 0.5     # duels de lane : part du jungler dans l'or à 15 minutes d'une lane (choix, pas une mesure)
 
 
+GOLD_MIN_N, GOLD_SD_MIN = 5, 0.01   # lien niveau -> or : parties avec l'or au minimum, dispersion minimale (milliers d'or, 3 à 5 en pratique)
+
+
+def gold_link(eta, gd, cg_min):
+    """Écart d'or (milliers) par unité d'écart de niveau (logit), et dispersion autour de ce lien. None quand il n'est pas mesurable :
+    moins de GOLD_MIN_N parties avec l'or, écarts de niveau tous nuls, dispersion nulle ou non finie. Sans cette garde, une seule
+    partie avec l'or donne une dispersion nulle, donc un poids infini."""
+    if len(eta) < GOLD_MIN_N: return None
+    ee = float(np.dot(eta, eta))
+    if not np.isfinite(ee) or ee < 1e-9: return None
+    cg = max(cg_min, float(np.dot(eta, gd) / ee)); sg = float(np.std(gd - cg * eta))
+    return (cg, sg) if np.isfinite(cg) and np.isfinite(sg) and sg >= GOLD_SD_MIN else None
+
+
 def event_deltas(S, theta, side, tau, games=None, gold_weight=0.5, iters=25):
     """Note unifiée par événement : écart de chaque joueur à son niveau de saison (theta), estimé sur les seules parties de
     l'événement (victoire et écart d'or), ramené vers 0 avec l'écart-type TAU_EVENT. games : sous-ensemble de parties
@@ -58,15 +72,15 @@ def event_deltas(S, theta, side, tau, games=None, gold_weight=0.5, iters=25):
         off = X @ theta.reindex(pl).fillna(theta.median()).values + side
         y = b.loc[g_ok].result.values.astype(float)
         gd = ((b.loc[g_ok].totalgold.values - r.loc[g_ok].totalgold.values) / 1000.0).clip(-25, 25); okg = ~np.isnan(gd)
-        d = np.zeros(len(pl)); pen = 1 / tau ** 2; cg, s_ = 1.0, 1.0
+        d = np.zeros(len(pl)); pen = 1 / tau ** 2
         for it in range(iters):
             eta = off + X @ d; m = 1 / (1 + np.exp(-eta))
             H = (X.T @ X.multiply((m * (1 - m))[:, None])).toarray() + pen * np.eye(len(pl)); gr = X.T @ (y - m) - pen * d
             if gold_weight and okg.sum() > 5:
-                e2 = eta[okg]
-                if it: cg = max(DEFAULT['cg_min'], float(np.dot(e2, gd[okg]) / np.dot(e2, e2))); s_ = float(np.std(gd[okg] - cg * e2)) or 1.0
-                lam = gold_weight * cg ** 2 / s_ ** 2; Xg = X[okg]
-                H += lam * (Xg.T @ Xg).toarray(); gr += lam * (Xg.T @ (gd[okg] / cg - e2))
+                e2 = eta[okg]; link = gold_link(e2, gd[okg], DEFAULT['cg_min']) if it else (1.0, 1.0)
+                if link:
+                    cg, s_ = link; lam = gold_weight * cg ** 2 / s_ ** 2; Xg = X[okg]
+                    H += lam * (Xg.T @ Xg).toarray(); gr += lam * (Xg.T @ (gd[okg] / cg - e2))
             st = np.linalg.lstsq(H, gr, rcond=None)[0]; d += st
             if np.abs(st).max() < 1e-6: break
         for x, i in pi.items(): out[(ev, x)] = float(d[i])
@@ -89,8 +103,8 @@ def subset_deltas(S, theta, side, tau, rows, gold_weight=0.5, iters=25):
     off = pd.Series(sg * theta.reindex(q.pid).fillna(theta.median()).values, index=q.gameid.values).groupby(level=0).sum().reindex(ok) + side
     y = b.loc[ok].result.astype(float); gd = ((b.loc[ok].totalgold - r.loc[ok].totalgold) / 1000.0).clip(-25, 25)
     okg = gd.notna().values; e0 = off.values[okg]
-    cg = float(np.dot(e0, gd.values[okg]) / np.dot(e0, e0)); s_ = float(np.std(gd.values[okg] - cg * e0)) or 1.0
-    lam = gold_weight * cg ** 2 / s_ ** 2 if gold_weight else 0.0
+    link = gold_link(e0, gd.values[okg], DEFAULT['cg_min']) if gold_weight else None
+    cg, lam = (link[0], gold_weight * link[0] ** 2 / link[1] ** 2) if link else (1.0, 0.0)
     R = rows[['gameid', 'pid', 'key']].drop_duplicates(['gameid', 'pid', 'key']); R = R[R.gameid.isin(ok)]
     sd = q.set_index(['gameid', 'pid']).side.reindex(pd.MultiIndex.from_arrays([R.gameid, R.pid])).values
     s = np.where(sd == 'Blue', 1.0, -1.0) / (5 * PTS_PER_LOGIT)
@@ -160,7 +174,7 @@ def fit(S, prior, tier_of, cfg=None, ind=None, base=None):
                 np.full(nT, 1 / c['omega'] ** 2) if c['omega'] > 0 else np.full(nT, 1e12), 1e-8]
     y = b.result.values.astype(float)
     gd = ((b.totalgold.values - r.totalgold.values) / 1000.0).clip(-25, 25)
-    okg = ~np.isnan(gd); Xg = X[okg]; gwg = gw[okg]
+    okg = ~np.isnan(gd); Xg = X[okg]; gwg = gw[okg]; use_gold = bool(c['gold_weight']) and okg.sum() >= GOLD_MIN_N
 
     # Duels de lane : or à 15 minutes d'une lane contre la lane d'en face (le duo pour le bas), où le jungler compte pour
     # moitié. Une observation par lane et par partie, du point de vue du côté bleu.
@@ -182,16 +196,17 @@ def fit(S, prior, tier_of, cfg=None, ind=None, base=None):
             Xl = sparse.hstack([Xl_p, Xl_p @ Hm, sparse.csr_matrix((len(b), nT + 1))]).tocsr()[okl]
             lanes.append((Xl, (Xl_p @ mu + (Xl_p @ Hm) @ pri_L)[okl], yl[okl].clip(-6, 6), gw[okl]))
 
-    beta = np.zeros(X.shape[1]); cg, sg = 1.0, 1.0; cl = [(1.0, 1.0)] * len(lanes)
+    beta = np.zeros(X.shape[1]); cl = [(1.0, 1.0)] * len(lanes)
     for it in range(c['iters']):
-        gold = bool(c['gold_weight']) and it >= c['warmup']   # premiers tours sur les seules victoires (comme build.py)
+        gold = use_gold and it >= c['warmup']   # premiers tours sur les seules victoires (comme build.py)
         eta = off + X @ beta; m = 1 / (1 + np.exp(-eta)); wt = gw * m * (1 - m)
         Hs = (X.T @ X.multiply(wt[:, None])).toarray() + np.diag(pen)
         gr = X.T @ (gw * (y - m)) - pen * beta
         if gold:        # lien entre écart de niveau et écart d'or, réestimé à chaque tour (comme build.py)
-            e2 = eta[okg]; cg = max(c['cg_min'], float(np.dot(e2, gd[okg]) / np.dot(e2, e2))); sg = float(np.std(gd[okg] - cg * e2))
-            lam = c['gold_weight'] * cg ** 2 / sg ** 2
-            Hs += lam * (Xg.T @ Xg.multiply(gwg[:, None])).toarray(); gr += lam * (Xg.T @ (gwg * (gd[okg] / cg - (off[okg] + Xg @ beta))))
+            link = gold_link(eta[okg], gd[okg], c['cg_min'])
+            if link:
+                cg, sg = link; lam = c['gold_weight'] * cg ** 2 / sg ** 2
+                Hs += lam * (Xg.T @ Xg.multiply(gwg[:, None])).toarray(); gr += lam * (Xg.T @ (gwg * (gd[okg] / cg - (off[okg] + Xg @ beta))))
         for k_, (Xl, ofl, yl, wl) in enumerate(lanes):
             z = ofl + Xl @ beta
             if it: cl[k_] = (float(np.dot(z, yl) / np.dot(z, z)), float(np.std(yl - np.dot(z, yl) / np.dot(z, z) * z)))
@@ -199,7 +214,7 @@ def fit(S, prior, tier_of, cfg=None, ind=None, base=None):
             Hs += lam * (Xl.T @ Xl.multiply(wl[:, None])).toarray(); gr += lam * (Xl.T @ (wl * (yl / a_ - z)))
         cho = sl.cho_factor(Hs)
         step = sl.cho_solve(cho, gr); beta += step
-        if np.abs(step).max() < 1e-6 and (gold or not c['gold_weight']): break
+        if np.abs(step).max() < 1e-6 and (gold or not use_gold): break
     if not np.abs(step).max() <= c['step_max']:
         raise RuntimeError(f"note unifiée : pas de convergence après {it + 1} tours (dernier pas {np.abs(step).max():.3g} points)")
     v, dL, ct, side = beta[:nP], beta[nP:nP + nL], beta[nP + nL:nP + nL + nT], beta[-1]

@@ -11,6 +11,7 @@
 2. Page (app/app.js) : aucun accès à une droite d'un seul calcul (D.next.lines.maj, D.proj.a...).
 3. Recalcul hors page du power ranking attendu (et d'une chance de victoire) dans chacun des trois calculs : à comparer à l'onglet Transferts de la page
    dans chaque calcul (mêmes valeurs à 0,1 près).
+L'onglet Transferts (D.next) est obligatoire : saison qui suit la dernière saison de la page, équipes, droites complètes dans les trois calculs.
 pipeline/check.py appelle les parties 1 et 2 avant chaque publication.
 """
 import json, math, os, re, sys
@@ -28,18 +29,49 @@ def count(c, p, mix, uni):
     if p.get('nu') is not None: c[2] += 1; c[3] += uni is not None
 
 
+LINE = ('a', 'b', 'n', 'x0', 'se', 'sb', 't', 'sd', 'ci80')      # une droite « saison suivante » (fit_line de build.py)
+WIN = ('note', 'pts', 'maj', 'low')
+
+
+def number(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def next_errors(d):
+    """Onglet Transferts, Cracks et chances de victoire : tout ce que la page lit doit être là. Un champ absent ne rend pas la page
+    muette partout : elle affiche alors une note brute, ou plus d'intervalle, sans le dire."""
+    nx, err = d.get('next'), []
+    if not isinstance(nx, dict): return ['D.next absent (onglet Transferts)']
+    want = max(int(y) for y in d['seasons']) + 1
+    if str(nx.get('season')) != str(want): err.append(f"D.next.season = {nx.get('season')}, attendu {want} (la saison qui suit la dernière saison de la page)")
+    T = nx.get('teams')
+    if not T: err.append('D.next.teams vide')
+    elif not any(t.get('tier') == 0 for t in T): err.append('D.next.teams sans aucune équipe de ligue majeure')
+    L, proj, win = nx.get('lines') or {}, d.get('proj') or {}, d.get('win') or {}
+    for c in CALCS:
+        X = L.get(c)
+        if not X: err.append(f'D.next.lines.{c} absent'); continue
+        for k in ('maj', 'low'):
+            x = X.get(k) or {}; bad = [f for f in LINE if f != 'ci80' and not number(x.get(f))]
+            ci = x.get('ci80')
+            if not (isinstance(ci, list) and len(ci) == 2 and all(map(number, ci))): bad.append('ci80')
+            if bad: err.append(f'D.next.lines.{c}.{k} incomplet : {", ".join(bad)}')
+        if not number(X.get('prev')): err.append(f'D.next.lines.{c}.prev absent')
+        bad = [k for k in WIN if not number((X.get('win') or {}).get(k)) or X['win'][k] <= 0]
+        if bad: err.append(f'D.next.lines.{c}.win incomplet : {", ".join(bad)}')
+        if proj.get(c) != X.get('low'): err.append(f'droite « montée » {c} : différente entre Cracks (D.proj) et Transferts (D.next.lines)')
+        if win.get(c) != X.get('win'): err.append(f'pentes de victoire {c} : différentes entre D.win et D.next.lines')
+    return err
+
+
 def mode_errors(d, js=None):
-    err = []
-    nx = d.get('next') or {}
-    for name, obj in (('D.next.lines', nx.get('lines')), ('D.proj', d.get('proj')), ('D.win', d.get('win'))):
+    err = next_errors(d)
+    for name, obj in (('D.proj', d.get('proj')), ('D.win', d.get('win'))):
         if obj is None: continue
         miss = [c for c in CALCS if c not in obj]
         if miss: err.append(f'{name} sans les calculs {miss}')
     for c, w in (d.get('win') or {}).items():
         if not all(w.get(k) for k in ('pts', 'maj', 'low')): err.append(f'D.win.{c} incomplet (pts, maj, low)')
     if d.get('win') is None: err.append('D.win absent')
-    for c, L in (nx.get('lines') or {}).items():
-        if not all(k in L for k in ('maj', 'low', 'prev', 'win')): err.append(f'D.next.lines.{c} incomplet')
     for y, s in d['seasons'].items():
         P = s['players']; cnt = {k: [0, 0, 0, 0] for k in list(SUB) + ['fm', 'ev']}
         # entrées des joueurs qui ont une note mixte (unifiée) de saison, et parmi elles celles qui ont leur note mixte (unifiée) :
@@ -92,6 +124,7 @@ def main():
     js = open(os.path.join(ROOT, 'app', 'app.js'), encoding='utf-8').read()
     err = mode_errors(d, js)
     print('\n'.join('ERREUR ' + e for e in err) if err else 'trois calculs : données et page sans mélange')
+    if next_errors(d): sys.exit(1)      # pas de droites complètes : rien à recalculer
     for lg in sys.argv[1:] or ['LEC']:
         for calc in CALCS:
             X = expected(d, lg, calc)

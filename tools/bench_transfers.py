@@ -17,15 +17,16 @@ Protocole (celui de PRODUCT.md, fixé avant les essais) :
   - P(bleu gagne) = sigmoïde(a + b x (somme bleue - somme rouge)) ; a et b sont réglés sur l'autre paire de saisons (une
     méthode ne choisit pas son échelle sur les parties qui la jugent ; avec une seule paire, validation croisée en deux
     moitiés de matchs) ;
-  - log-loss, et écart à la note Rift Scout avec un intervalle à 95 % (bootstrap par match : mêmes équipes, même jour).
+  - log-loss, et écart à la note Rift Scout avec un intervalle à 95 % (bootstrap par match, tools/series.py).
 Une méthode = une fonction (saison N calculée, année) -> note par joueur ; en ajouter une dans METHODS ou via run().
 """
 import os, sys
 import numpy as np, pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
+sys.path.insert(0, os.path.join(ROOT, 'pipeline')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
+from series import series_key
 B.RAW = os.path.join(ROOT, 'data', 'raw')      # build.py lit sinon son chemin dans les arguments de la ligne de commande
 
 LR_DIR = os.environ.get('LOL_RATINGS', os.path.join(ROOT, '..', 'LoL-ratings'))
@@ -56,6 +57,19 @@ def prior_for(year):
     return r.groupby('league').points.mean().round(0).to_dict()
 
 
+def prior_before(year):
+    """Niveaux de ligue de départ connus AVANT la saison : ceux de la saison précédente, terminée. Ceux de prior_for(year) sont la
+    moyenne des points LoL Ratings de cette même saison, matchs cachés compris : ils ne peuvent pas servir de départ à un banc qui
+    cache des matchs de la saison. Une ligue absente la saison d'avant (LCP en 2025) prend la moyenne des ligues de son niveau."""
+    try: p0 = prior_for(year - 1)
+    except FileNotFoundError: raise SystemExit(f'{year} : pas de niveaux de ligue pour {year - 1}, saison non jugeable sans fuite')
+    setup_year(year - 1); by = {}
+    for lg, v in p0.items(): by.setdefault(B.tier_of(lg), []).append(v)
+    setup_year(year)
+    try: return {**p0, **{lg: float(np.mean(by[B.tier_of(lg)])) for lg in prior_for(year) if lg not in p0}}
+    finally: setup_year(None)
+
+
 def lr_points(year):
     f = os.path.join(ROOT, 'pipeline', f'lr_ratings_{year}.csv')
     if not os.path.exists(f): f = os.path.join(LR_DIR, 'results', f'ratings_{year}.csv')
@@ -72,7 +86,7 @@ def season(year):
 
 
 def games(year):
-    """Une ligne par partie : joueurs bleus, joueurs rouges, victoire du bleu, match (mêmes équipes, même jour)."""
+    """Une ligne par partie : joueurs bleus, joueurs rouges, victoire du bleu, match (tools/series.py : entier même s'il passe minuit)."""
     if year not in _GAMES:
         setup_year(year); p, t = B.load(year); setup_year(None)
         q = p[['gameid', 'side', 'pid', 'tid', 'date', 'result']].drop_duplicates(['gameid', 'pid'])
@@ -81,7 +95,7 @@ def games(year):
         out = pd.DataFrame({'blue': g[('pids', 'Blue')], 'red': g[('pids', 'Red')], 'y': g[('res', 'Blue')].astype(float),
                             'date': g[('date', 'Blue')], 'tb': g[('tid', 'Blue')], 'tr': g[('tid', 'Red')]})
         out = out[(out.blue.map(len) == 5) & (out.red.map(len) == 5)]
-        out['match'] = [f'{d.date()}|{min(a, b)}|{max(a, b)}' for d, a, b in zip(out.date, out.tb, out.tr)]
+        out['match'] = series_key(t).reindex(out.index)
         _GAMES[year] = out
     return _GAMES[year]
 

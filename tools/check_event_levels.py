@@ -2,10 +2,11 @@
 
     python tools/check_event_levels.py       # depuis la racine du dépôt, avec data/raw/ et LoL-ratings ; environ 3 minutes
 
-Même protocole que tools/check_event_unified.py : dans chaque événement, les matchs (mêmes équipes, même jour) sont partagés
+Même protocole que tools/check_event_unified.py : dans chaque événement, les matchs (tools/series.py) sont partagés
 au hasard en deux moitiés A et B ; niveaux de saison, lien niveau -> or et niveaux d'événement sont estimés sur A seulement,
 puis on prédit les parties de B (log-loss, plus bas = meilleur). Écart à l'ancien réglage (SD_EVENT 250, sans or) avec un
-intervalle à 95 % (bootstrap par match). Trois lectures :
+intervalle à 95 % (bootstrap par match). Niveaux de ligue de départ de la saison
+précédente (bench_transfers.prior_before) : ceux de la page contiennent les parties B. Trois lectures :
   - événement : event_levels, le niveau de l'équipe dans l'événement de la partie (notes d'événement) ;
   - période récente et forme : window_deltas, moyenne des écarts des joueurs alignés dont la partie est dans leur période
     (période récente : dernier split de ligue et la suite ; forme : 15 dernières parties), jugée sur ces seules parties.
@@ -16,15 +17,9 @@ import numpy as np, pandas as pd
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bench_transfers as T, build as B
+from series import series_key
 
 GRID = ((250, 0), (125, 0), (75, 0), (250, .5), (160, .5), (125, .5), (100, .5), (75, .5), (125, 1))
-
-
-def match_key(p):
-    """Match = événement, jour et équipes : les parties d'un Bo3 ou Bo5 restent ensemble."""
-    g = p.drop_duplicates('gameid').set_index('gameid')
-    lo, hi = np.minimum(g.tid.astype(str), g.opp.astype(str)), np.maximum(g.tid.astype(str), g.opp.astype(str))
-    return g.event + '|' + g.date.dt.date.astype(str) + '|' + lo + '|' + hi
 
 
 def prob(x): return 1 / (1 + np.exp(-x))
@@ -42,10 +37,10 @@ def report(name, y, base, options, yv, match, ref):
 def main():
     for y in (2024, 2025, 2026):
         S = T.season(y); p, t = S['p'], S['t']
-        mk = match_key(p); pick = pd.Series(np.random.default_rng(1).integers(0, 2, mk.nunique()), index=mk.unique()); half = mk.map(pick)
+        mk = series_key(t).reindex(pd.unique(p.gameid)); pick = pd.Series(np.random.default_rng(1).integers(0, 2, mk.nunique()), index=mk.unique()); half = mk.map(pick)
         A_ids, B_ids = set(half.index[half == 0]), set(half.index[half == 1])
-        T.setup_year(y)
-        try: RA, _, _, side, _ = B.team_levels(t[t.gameid.isin(A_ids)], S['cups'], T.prior_for(y))
+        prior = T.prior_before(y); T.setup_year(y)
+        try: RA, _, _, side, _ = B.team_levels(t[t.gameid.isin(A_ids)], S['cups'], prior)
         finally: T.setup_year(None)
         q = p.assign(R_own=p.tid.map(RA), R_opp=p.opp.map(RA)); q = q[q.R_own.notna() & q.R_opp.notna()]
         pA, pB = q[q.gameid.isin(A_ids)], q[q.gameid.isin(B_ids)]

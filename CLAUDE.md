@@ -57,7 +57,7 @@ Avec le fichier 2026 à jour (données au 20 décembre 2026), `build.py` affiche
 
 Les chronologies d'une saison complète se téléchargent avec le workflow « Chronologies Leaguepedia » (année, durée maximale ; environ 2 h 20 pour une saison, reprise automatique). La mise à jour hebdomadaire ne télécharge que celles des nouvelles parties.
 
-À chaque nouvelle saison, il faut recaler l'échelle (`SCALE_A`, `SCALE_B` dans `pipeline/build.py`, d'après la ligne « échelle fixe » affichée par le calcul) et ajouter à la main : l'identifiant du fichier dans `pipeline/fetch_data.py`, l'année dans `SEASONS` (`pipeline/build.py`) et les niveaux de ligue de départ dans `pipeline/leagues.json`.
+À chaque nouvelle saison, l'échelle (`SCALE_A`, `SCALE_B` dans `pipeline/build.py`) reste fixe (elle ne se recale qu'après un changement voulu du calcul). Il faut ajouter ou mettre à jour à la main : l'identifiant du fichier dans `pipeline/fetch_data.py`, l'année dans `SEASONS` (`pipeline/build.py`), les niveaux de ligue de départ dans `pipeline/leagues.json` si une ligue change ou apparaît, et les effectifs annoncés dans `pipeline/rosters_next.json` (sans relevé pour la saison suivante, l'onglet Transferts garde les effectifs actuels comme non annoncés). Une fois la saison terminée, relancer `build.py` met à jour les droites figées dans `pipeline/proj_lines.json`.
 
 ## Règles
 

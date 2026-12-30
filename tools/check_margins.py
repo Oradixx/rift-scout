@@ -16,8 +16,9 @@ import os, sys
 import numpy as np, pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
+sys.path.insert(0, os.path.join(ROOT, 'pipeline')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B, unified as U
+from series import series_key
 B.RAW = os.path.join(ROOT, 'data', 'raw')
 
 
@@ -25,8 +26,7 @@ def halves(year, seed=0):
     """Niveau unifié de chaque joueur sur chacune des deux moitiés de matchs de la saison (statistiques comprises)."""
     _load = B.load
     p, t = _load(year)
-    match = t.date.dt.date.astype(str) + '|' + t.groupby('gameid').tid.transform(lambda x: '|'.join(sorted(x)))
-    m = pd.Series(match.values, index=t.gameid.values).groupby(level=0).first()
+    m = series_key(t).sort_index()
     pick = pd.Series(np.random.default_rng(seed).integers(0, 2, m.nunique()), index=m.unique())
     side = m.map(pick)
     out = []
