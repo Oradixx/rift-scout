@@ -25,14 +25,16 @@ PTS_PER_LOGIT = 200.0
 DEFAULT = dict(tau=75.0, kappa=2.5, omega=0.0, lane_weight=0.0, half_life=None, sigma_ind=85.0, sd_league=90.0,
                gold_weight=0.5, warmup=5, cg_min=0.5, iters=100, step_max=1e-3, with_se=True)
 # Bruit de mesure du niveau : NOISE_C / racine(parties), un écart-type, en points. Mesuré par tools/check_margins.py
-# (deux moitiés de saison, C = 588 en 2025 et 602 en 2026, décembre 2026 ; le C d'une saison laisse 70 % et 69 % des joueurs de
-# l'autre dans la marge, pour 68 % attendus). C'est la marge affichée. L'écart-type a posteriori (`se`) ne l'est pas : il ignore
-# le bruit des statistiques de départ et repose surtout sur TAU, ce que deux moitiés de saison ne peuvent pas juger.
-NOISE_C = 595.0
-# Écart propre à un événement (points) : tools/check_event_unified.py, parties de chaque événement partagées en deux moitiés,
-# saison refaite sur la moitié A seule, prédiction de la moitié B. Log-loss 2025 puis 2026 : sans écart 0,6221 et 0,6124 ;
-# 35 : 0,6215 et 0,6118 ; 100 : 0,6195 et 0,6095 ; 150 : 0,6194 et 0,6085 ; 250 : 0,6229 et 0,6098. On garde 150.
-TAU_EVENT = 150.0
+# (deux moitiés de saison, niveaux de départ de la saison précédente, C = 599 en 2025 et 584 en 2026, décembre 2026 ; le C d'une
+# saison laisse 68 % et 69 % des joueurs de l'autre dans la marge, pour 68 % attendus, 94 % et 95 % dans 1,96). C'est la marge
+# affichée. L'écart-type a posteriori (`se`) ne l'est pas : il ignore le bruit des statistiques de départ et repose surtout sur
+# TAU, ce que deux moitiés de saison ne peuvent pas juger.
+NOISE_C = 591.0
+# Écart propre à un événement (points) : tools/check_event_unified.py, matchs de chaque événement partagés en deux moitiés
+# (tools/series.py, niveaux de départ de la saison précédente), saison refaite sur la moitié A seule, prédiction de la moitié B.
+# Log-loss 2025 puis 2026 (décembre 2026) : sans écart 0,6178 et 0,6066 ; 35 : 0,6173 et 0,6064 ; 75 : 0,6160 et 0,6061 ;
+# 100 : 0,6152 et 0,6061 ; 150 : 0,6145 et 0,6072 ; 250 : 0,6177 et 0,6125. On garde 100, meilleur que sans écart sur les deux saisons.
+TAU_EVENT = 100.0
 LANES = {'Top': ['Top'], 'Jungle': ['Jungle'], 'Mid': ['Mid'], 'Bot': ['ADC', 'Support']}
 JUNGLE_IN_LANE = 0.5     # duels de lane : part du jungler dans l'or à 15 minutes d'une lane (choix, pas une mesure)
 

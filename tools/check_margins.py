@@ -17,14 +17,16 @@ import numpy as np, pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'pipeline')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build as B, unified as U
+import bench_transfers as T, build as B, unified as U
 from series import series_key
 B.RAW = os.path.join(ROOT, 'data', 'raw')
 
 
 def halves(year, seed=0):
-    """Niveau unifié de chaque joueur sur chacune des deux moitiés de matchs de la saison (statistiques comprises)."""
+    """Niveau unifié de chaque joueur sur chacune des deux moitiés de matchs de la saison (statistiques comprises ; niveaux de
+    ligue de départ : ceux de la saison précédente, sans fuite de la saison évaluée)."""
     _load = B.load
+    prior = T.prior_before(year)
     p, t = _load(year)
     m = series_key(t).sort_index()
     pick = pd.Series(np.random.default_rng(seed).integers(0, 2, m.nunique()), index=m.unique())
@@ -33,9 +35,9 @@ def halves(year, seed=0):
     for h in (0, 1):
         keep = set(side.index[side == h])
         B.load = lambda y, keep=keep: (p[p.gameid.isin(keep)].copy(), t[t.gameid.isin(keep)].copy())
-        try: S = B.season(year, B.META['prior'][str(year)])
+        try: S = B.season(year, prior)
         finally: B.load = _load
-        o = U.fit(S, B.META['prior'][str(year)], B.tier_of, {'with_se': False}, S['A'].Z)
+        o = U.fit(S, prior, B.tier_of, {'with_se': False}, S['A'].Z)
         out.append(pd.DataFrame({'theta': o['theta'], 'n': S['A'].n.reindex(o['theta'].index)}).join(S['A'].pts.rename('pts')))
     j = out[0].join(out[1], lsuffix='_a', rsuffix='_b', how='inner')
     j = j[(j.n_a >= 10) & (j.n_b >= 10)]

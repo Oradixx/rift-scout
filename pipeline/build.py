@@ -49,7 +49,7 @@ MAX_ITER, STEP_MAX = 100, 1e-3   # plafond d'itérations ; au-delà de STEP_MAX 
 # autres parties du même Bo3 ou Bo5 aidaient à les prédire, et il sortait trop grand (1,05 à 1,09 en fin de saison, contre 1,00 à
 # 1,04 en cachant des matchs entiers ; jusqu'à 1,49 en février 2026, médiane des ligues majeures vers 99). Figé à 1, il prédit
 # mieux les 45 jours suivants aux 12 dates essayées (2024 à 2026). Un étalement réglé sur la suite de 2024 et 2025 (0,83, ou 0,75 à
-# 0,90 selon la date) donne sur 2026 -0,0017 [-0,0039 ; +0,0004] et -0,0011 [-0,0034 ; +0,0011], moins bien en mars : pas retenu
+# 0,90 selon la date) donne sur 2026 -0,0018 [-0,0040 ; +0,0003] et -0,0012 [-0,0034 ; +0,0010], moins bien en mars : pas retenu
 # (python tools/bench_team_levels.py etalement).
 SPREAD_K = 1.0
 K_SHRINK = 12            # parties « fictives » au niveau moyen ajoutées à chaque joueur
@@ -127,9 +127,9 @@ WEIGHTS = {r: {f: round(v / sum(w.values()), 4) for f, v in w.items()} for r, w 
 # -0,00021 [-0,00056 ; +0,00012] : rien de mesurable, laissé à 0.
 FREE_KILL_W = 0.0
 # Bruit de mesure de la note Rift Scout : NOISE_C_RS / racine(parties), en points (tools/check_margins.py : saison refaite
-# sur deux moitiés de matchs, C = 400 en 2025 et 446 en 2026, décembre 2026 ; le C d'une saison laisse 74 % et 66 % des joueurs de
-# l'autre à moins d'une marge, pour 68 % attendus). Sert au tri prudent du classement (note moins une marge).
-NOISE_C_RS = 423.0
+# sur deux moitiés de matchs, niveaux de départ de la saison précédente, C = 433 en 2025 et 429 en 2026, décembre 2026 ; le C
+# d'une saison laisse 69 % des joueurs de l'autre à moins d'une marge, pour 68 % attendus, 94 % et 95 % dans 1,96). Sert au tri prudent du classement (note moins une marge).
+NOISE_C_RS = 431.0
 # Décalage de la droite « montée » (note attendue en ligue majeure d'un joueur qui monte, onglets Transferts et Cracks), en
 # points. Les équipes avec des joueurs montés finissent un peu sous leur niveau attendu (−0,4 point, −1,9 en LEC avec deux
 # montés) ; à −1 le power ranking attendu reste aussi bien rangé (tools/bench_rosters.py, corrélation de rang 0,746 contre

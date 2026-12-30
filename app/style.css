@@ -272,7 +272,7 @@ kbd{font:500 var(--fs-xs) var(--mono);padding:2px 6px;border:1px solid var(--lin
 .rail{grid-template-columns:172px 1fr 34px 46px 92px}
 .rail>span:first-child small,.ev span small{color:var(--ink-3);font-size:var(--fs-xs);margin-left:4px}
 .rail .num,.ev .num{font-size:var(--fs-d2);text-align:right}
-.rail em{font:500 var(--fs-sm) var(--mono);text-align:right} .rail>small,.ev>small{font-size:var(--fs-xs);color:var(--ink-3);text-align:right;white-space:nowrap}
+.rail em{font:500 var(--fs-sm) var(--mono);text-align:right} .rail>small,.ev>small{font-size:var(--fs-xs);color:var(--ink-3);text-align:right} .rail>small{white-space:nowrap}
 .rail-h{font-size:var(--fs-xs);color:var(--ink-3);padding-top:0} .rail-h .r{text-align:right}
 .rail.lit{background:var(--s2)}
 .bar{height:10px}

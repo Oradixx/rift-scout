@@ -101,9 +101,13 @@ def spread(fit_years=(2024, 2025), judge=2026):
     for y in (*fit_years, judge):
         t, cups, home, b, r, match = prepare(y); prior = T.prior_before(y); T.setup_year(y)
         try:
+            s_start = b.date.groupby(match).transform('min')
+            s_end = b.date.groupby(match).transform('max')
+            t_end = t.gameid.map(s_end)
             for dt in DATES:
-                d0 = pd.Timestamp(f'{y}-{dt} 23:59'); m = ((b.date > d0) & (b.date <= d0 + pd.Timedelta(days=45))).values
-                x, side = logits(t[t.date <= d0], cups, prior, b[m], r[m]); ok = ~np.isnan(x)
+                d0 = pd.Timestamp(f'{y}-{dt} 23:59')
+                m = ((s_start > d0) & (s_start <= d0 + pd.Timedelta(days=45))).values
+                x, side = logits(t[t_end <= d0], cups, prior, b[m], r[m]); ok = ~np.isnan(x)
                 X[(y, dt)] = (x[ok], side, b.result.values[m][ok].astype(float), match.values[m][ok])
         finally: T.setup_year(None)
 
