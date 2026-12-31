@@ -88,9 +88,12 @@ def mode_errors(d, js=None):
             for e in p['ev']:
                 count(cnt['ev'], p, e.get('nm'), e.get('nu'))
         if len(err) > 20: break
+        # au plus 10 % d'oublis, et jamais moins de 10 entrées : en début de saison, une équipe opposée à des joueurs inconnus d'Oracle's
+        # Elixir suffirait (quatre passages sur trente au 1er avril)
+        few = lambda n, k: n - k > 0.1 * max(n, 100)
         for k, (nm_, m_, nu_, u_) in cnt.items():
-            if nu_ and u_ / nu_ < 0.9: err.append(f'{y} : {k}, note unifiée pour {u_ / nu_:.0%} des entrées seulement')
-            if nm_ and m_ / nm_ < 0.9: err.append(f'{y} : {k}, note mixte pour {m_ / nm_:.0%} des entrées seulement')
+            if few(nu_, u_): err.append(f'{y} : {k}, note unifiée pour {u_ / nu_:.0%} des entrées seulement')
+            if few(nm_, m_): err.append(f'{y} : {k}, note mixte pour {m_ / nm_:.0%} des entrées seulement')
     if js is not None:
         for pat in (r'D\.next\.lines\s*\[\s*p\.tier', r'D\.next\.lines\.(maj|low)\b', r"D\.next\.lines\[\s*'(maj|low)'", r'D\.proj\.(a|b)\b', r'\bWIN_B\b'):
             for m in re.finditer(pat, js): err.append(f'app.js : droite d\'un seul calcul ({m.group(0)}), à prendre dans le calcul choisi')

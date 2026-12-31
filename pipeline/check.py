@@ -7,10 +7,11 @@
 1. Règles propres à app/data.json, dans les trois calculs de la note (Rift Scout, Mixte, Unifiée) : aucun NaN ni infini, notes
    de 1 à 99 (saison et toutes les notes partielles), joueurs et équipes aux trois niveaux de ligue, ligues majeures centrées entre
    77 et 83, niveaux inférieurs et niveaux d'équipe à leur place, onglet Transferts complet et tourné vers la bonne saison, droites
-   « saison suivante » et pentes de victoire plausibles. Début de saison (ligues majeures pas encore toutes à 20 parties) : la
+   « saison suivante » et pentes de victoire plausibles. Début de saison (avant juillet, ou ligues majeures pas encore toutes à 20 parties) : la
    couverture se mesure à 10 parties, comme l'entrée d'une saison dans la page (season_ready de build.py), et les niveaux à joueurs égaux.
 2. Comparaison avec docs/index.html : une mise à jour ne doit ni perdre des parties, des joueurs, des équipes ou des notes, ni déplacer
-   en bloc les notes (trois calculs, trois niveaux de ligue), les niveaux d'équipe ou les droites.
+   en bloc les notes (trois calculs, trois niveaux de ligue), les niveaux d'équipe ou les droites. Seuils plus larges en début de
+   saison, où un seul tournoi international déplace des ligues entières ; droites non comparées quand leur paire de saisons change.
 """
 import json, math, os, sys
 from statistics import median
@@ -28,6 +29,9 @@ MAX_SHIFT_EARLY = 4.0                          # début de saison : décalage m�
 MIN_TIER = {0: 100, 1: 100, 2: 50}                       # saison mûre : joueurs au moins à chaque niveau (437 à 1 077 en 2025 et 2026)
 MIN_KEEP = 0.9                                 # par rapport à la page : part minimale des joueurs, des équipes et des notes
 MAX_MEDIAN, MAX_BIG = 2.0, {0: 0.10, 1: 0.15, 2: 0.15}   # par rapport à la page : écart médian, part des joueurs à plus de 5 points
+# Même chose en début de saison : sur le calendrier de 2026, la semaine du First Stand déplace la médiane de 1,9 point au plus et 18 %
+# des joueurs de ligue majeure de plus de 5 points (2,8 et 17 % quand deux semaines arrivent d'un coup), sans que rien ne soit faux.
+EARLY_MEDIAN, EARLY_BIG = 4.0, 0.30
 
 
 def bad_numbers(x, path=''):
@@ -63,11 +67,12 @@ def notes(P, col, tier, n):
     return [p[col] for p in P if p['tier'] == tier and p['n'] >= n and p.get(col) is not None]
 
 
-def mature(P, major):
-    """Toutes les ligues majeures ont-elles assez joué (20 joueurs à 20 parties chacune) ? En début de saison, seules la LCK et la
+def mature(s, major):
+    """Saison entamée depuis juillet, et toutes les ligues majeures ont assez joué (20 joueurs à 20 parties chacune) ? En début de saison, seules la LCK et la
     LPL ont des joueurs à 20 parties : la médiane des ligues majeures y est haute (89,5 au 10 février 2026) sans que rien
-    ne soit faux, et c'est à joueurs égaux qu'il faut juger."""
-    return all(sum(p['league'] == lg and p['n'] >= 20 for p in P) >= 20 for lg in major)
+    ne soit faux, et c'est à joueurs égaux qu'il faut juger. À la mi-avril, elle est encore à 83,7 et le troisième niveau n'a que 43 joueurs."""
+    P = s['players']
+    return s['to'][5:] >= '07' and all(sum(p['league'] == lg and p['n'] >= 20 for p in P) >= 20 for lg in major)
 
 
 def line_errors(name, L):
@@ -84,7 +89,7 @@ def intrinsic(d, major):
     if err: return err                          # le reste n'a pas de sens
     ys = sorted(d['seasons']); last = ys[-1]
     for y, s in d['seasons'].items():
-        P = s['players']; ripe = mature(P, major)
+        P = s['players']; ripe = mature(s, major)
         print(y, len(P), 'joueurs,', s['games'], 'parties, jusqu\'au', s['to'], '' if ripe else '(début de saison)')
         if y != last and len(P) < 1000: err.append(f'{y} : seulement {len(P)} joueurs')
         if y != last and not ripe: err.append(f'{y} : ligues majeures incomplètes')
@@ -132,15 +137,15 @@ def intrinsic(d, major):
     return err
 
 
-def moved(name, pairs, big_max):
+def moved(name, pairs, big_max, med_max):
     """pairs : (avant, après)."""
     if len(pairs) < 20: return []
     g = [abs(b - a) for a, b in pairs]; med, big = median(g), sum(x > 5 for x in g) / len(g)
     print(f'{name} : écart médian {med:.1f}, {big:.0%} à plus de 5 points ({len(g)})')
-    return [f'{name} : déplacement en bloc par rapport à la page publiée (écart médian {med:.1f}, {big:.0%} à plus de 5 points)'] if med > MAX_MEDIAN or big > big_max else []
+    return [f'{name} : déplacement en bloc par rapport à la page publiée (écart médian {med:.1f}, {big:.0%} à plus de 5 points)'] if med > med_max or big > big_max else []
 
 
-def compare(d, old):
+def compare(d, old, major):
     err = []
     for y in old['seasons']:
         if y not in d['seasons'] and y >= min(d['seasons']): err.append(f'{y} : saison de la page publiée absente')
@@ -149,6 +154,7 @@ def compare(d, old):
         if not o: print(f'{y} : saison absente de la page publiée, jugée sur les règles propres au fichier'); continue
         if s['games'] < 0.98 * o['games']: err.append(f"{y} : {s['games']} parties contre {o['games']} dans la page publiée")
         prev = {p['id']: p for p in o['players']}
+        ripe = mature(o, major); med_max, big_max = (MAX_MEDIAN, MAX_BIG) if ripe else (EARLY_MEDIAN, dict.fromkeys(MAX_BIG, EARLY_BIG))
         # effectifs par niveau et identifiants : un niveau ou des équipes qui disparaissent ne déplacent aucune médiane
         ids, tids = {p['id'] for p in s['players']}, {t['tid'] for t in s['teams']}
         for t in (0, 1, 2):
@@ -164,19 +170,21 @@ def compare(d, old):
             for t in (0, 1, 2):
                 pr = [(prev[p['id']][col], p[col]) for p in s['players'] if p['tier'] == t and p.get(col) is not None and p['id'] in prev
                       and prev[p['id']]['tier'] == t and prev[p['id']]['n'] >= (30 if t == 0 else 20) and prev[p['id']].get(col) is not None]
-                err += moved(f'{y}, {NAMES[calc]}, niveau {t + 1}', pr, MAX_BIG[t])
+                err += moved(f'{y}, {NAMES[calc]}, niveau {t + 1}', pr, big_max[t], med_max)
         pt = {t['tid']: t for t in o['teams']}
-        for t in (0, 1, 2): err += moved(f"{y}, niveaux d'équipe, niveau {t + 1}", [(pt[x['tid']]['lvl'], x['lvl']) for x in s['teams'] if x['tier'] == t and x['tid'] in pt and pt[x['tid']]['n'] >= 20], MAX_BIG[t])
+        for t in (0, 1, 2): err += moved(f"{y}, niveaux d'équipe, niveau {t + 1}", [(pt[x['tid']]['lvl'], x['lvl']) for x in s['teams'] if x['tier'] == t and x['tid'] in pt and pt[x['tid']]['n'] >= 20], big_max[t], med_max)
     ol, nl = (old.get('next') or {}).get('lines') or {}, (d.get('next') or {}).get('lines') or {}
     pairs = [(f'droite « {"majeure" if k == "maj" else "montée"} », {NAMES[c]}', ol[c][k], nl[c][k]) for c in CALCS for k in ('maj', 'low') if c in ol and c in nl]
     pairs += [(f'droite des Cracks, {NAMES[c]}', old['proj'][c], d['proj'][c]) for c in CALCS if c in (old.get('proj') or {}) and c in (d.get('proj') or {})]
-    for nm, a, b in pairs:
+    same = (old.get('next') or {}).get('pair', [2025, 2026]) == (d.get('next') or {}).get('pair')     # page d'avant 2027 : paire non écrite
+    if not same: print(f"droites réglées sur une nouvelle paire de saisons ({d['next'].get('pair')}) : non comparées à la page publiée")
+    for nm, a, b in pairs if same else []:
         for x in (65, 85):
             u, v = a['a'] + a['b'] * x, b['a'] + b['b'] * x
             if abs(v - u) > MAX_MEDIAN: err.append(f'{nm} : une note de {x} passe de {u:.1f} à {v:.1f}')
     for c in CALCS:
         a, b = (old.get('win') or {}).get(c), (d.get('win') or {}).get(c)
-        if a and b: err += [f'pente de victoire ({k}), {NAMES[c]} : {a[k]} -> {b[k]}' for k in a if k in b and not 0.8 <= b[k] / a[k] <= 1.25]
+        if a and b and same: err += [f'pente de victoire ({k}), {NAMES[c]} : {a[k]} -> {b[k]}' for k in a if k in b and not 0.8 <= b[k] / a[k] <= 1.25]
     return err
 
 
@@ -196,7 +204,7 @@ def main():
                 old = json.loads(page[i:j].replace('<\\/', '</'))
             except FileNotFoundError: print('pas de page publiée, comparaison non faite')
             except ValueError as e: err.append(f'page publiée illisible, comparaison impossible ({e})')
-            if old: err += compare(d, old)
+            if old: err += compare(d, old, major)
     if err:
         print('\n'.join('ERREUR ' + e for e in err)); sys.exit(1)
     print('vérification passée')

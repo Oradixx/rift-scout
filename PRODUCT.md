@@ -124,7 +124,6 @@ Ces pistes ont été vérifiées sur les données et n'ont pas conduit à une co
 
 ## Suite envisagée
 
-- Faire tourner une fois la mise à jour automatique de bout en bout (jamais réussi : quota Google Drive au seul essai ; le téléchargement par identifiant marche avec gdown 6, essayé le 14 novembre 2026). Le 17 novembre, le téléchargement a encore été refusé ; quand il passera, le calcul demande pandas < 3 (pandas 3 casse `build.py`, `requirements.txt` le borne désormais).
 - Choisir les calculs à garder sur le bouton (Rift Scout, Mixte, Unifiée) : le test des transferts versionné ne donne l'avantage ni au mode Mixte ni à la note unifiée sur les deux paires.
 - Page transferts : juger les effectifs annoncés pour la saison suivante (Sheep Esports par exemple) avec les notes de la saison, et comparer les deux années. Mêler la saison précédente dégrade la prédiction (voir « Un seul modèle joueur par joueur ») : partir de la note de la dernière saison.
 - Outil de draft : méta pro, forces des joueurs, matchups et duos de champions (Nocturne et Orianna par exemple).
@@ -132,4 +131,4 @@ Ces pistes ont été vérifiées sur les données et n'ont pas conduit à une co
 - Comprendre le partage équipe / individuel (G2 et Karmine Corp négatifs, bas de tableau positifs) sans casser ce que montrent les tests de transfert.
 - La LEC 2025 montre le même écart haut / bas sous-estimé que la LCK et la LPL (6 points), pas la LEC 2026 : à surveiller avant de l'étendre.
 - Capter la forme au fil de la saison (une équipe qui monte en puissance n'est pas distinguée d'une équipe qui décline à bilan égal).
-- Nouvelle saison : voir la liste des ajouts manuels dans `CLAUDE.md`.
+- Saison 2027 : elle entre d'elle-même dans la page (voir `CLAUDE.md`) avec les niveaux de ligue de départ de 2026. À décider : garder ces niveaux, ou les recalculer depuis LoL Ratings 2027 comme ceux de 2025 et 2026 (moyenne des points par ligue).

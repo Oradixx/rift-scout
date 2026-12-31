@@ -52,13 +52,13 @@ python build_page.py
 
 ## Mise à jour automatique
 
-Un workflow GitHub Actions (`.github/workflows/update.yml`) retélécharge les matchs et les contrats chaque mardi, recalcule les notes et republie la page. Il peut aussi être lancé à la main depuis l'onglet Actions.
+Un workflow GitHub Actions (`.github/workflows/update.yml`) reprend chaque mardi les matchs et les contrats, recalcule les notes et republie la page. Il peut aussi être lancé à la main depuis l'onglet Actions. Les matchs sont relevés à part (`.github/workflows/donnees.yml`) : un essai toutes les trois heures sur le Google Drive d'Oracle's Elixir, qui refuse souvent, et la dernière copie valide gardée dans la version « matchs-oe ».
 
 ## Limites connues
 
 - Une **fin de contrat** proche ne dit pas si le joueur a prolongé ou déjà signé ailleurs. Les joueurs absents de la base de Riot (surtout les ligues de deuxième et troisième niveau) apparaissent comme « non renseigné ».
 - Dans un effectif qui ne change jamais, le niveau de l'équipe est partagé entre les cinq joueurs ; seules les stats individuelles les départagent.
 - Weakside et strongside reposent sur la position du jungler relevée une fois par minute (chronologies Leaguepedia) : une bonne mesure, pas un suivi continu. La LPL n'a pas de chronologie ; ses joueurs sont notés sans morts inutiles, sans présence sur les objectifs, et leur weakside est approché par les kills avant 15 minutes.
-- Les niveaux de ligue de départ (`pipeline/leagues.json`) viennent de LoL Ratings 3.0 ; pour une nouvelle saison il faut les reconduire ou les recalculer.
+- Les niveaux de ligue de départ (`pipeline/leagues.json`) viennent de LoL Ratings 3.0 ; une nouvelle saison reprend ceux de la précédente tant qu'ils n'ont pas été recalculés.
 
 Données : [Oracle's Elixir](https://oracleselixir.com/tools/downloads).

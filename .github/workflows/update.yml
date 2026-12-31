@@ -1,5 +1,5 @@
 name: Mise à jour hebdomadaire
-# Retélécharge les matchs (Oracle's Elixir) et les contrats (base publique de Riot),
+# Reprend la dernière copie valide des matchs (Oracle's Elixir, relevée par donnees.yml) et les contrats (base publique de Riot),
 # recalcule les notes et republie la page (docs/index.html).
 on:
   schedule:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,40 +21,33 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Télécharger les matchs
+      - name: Installer les matchs (dernière copie valide, voir donnees.yml)
         id: data
-        run: |
-          set +e
-          python pipeline/fetch_data.py
-          code=$?
-          if [ $code -eq 3 ]; then
-            echo "::warning::Téléchargement des matchs refusé (quota Google Drive ?). Mise à jour reportée."
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          exit $code
+        run: python pipeline/fetch_data.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Télécharger les contrats
-        if: steps.data.outputs.skip != 'true'
         run: python pipeline/fetch_contracts.py || echo "::warning::Contrats non mis à jour, on garde le dernier relevé."
       - name: Télécharger les fiches joueurs (Leaguepedia)
-        if: steps.data.outputs.skip != 'true'
         run: python pipeline/fetch_leaguepedia.py || echo "::warning::Leaguepedia non mis à jour, on garde le dernier relevé."
         env:
           LEAGUEPEDIA_USER: ${{ secrets.LEAGUEPEDIA_USER }}
           LEAGUEPEDIA_PASSWORD: ${{ secrets.LEAGUEPEDIA_PASSWORD }}
       - name: Télécharger les chronologies des nouvelles parties (Leaguepedia)
-        if: steps.data.outputs.skip != 'true'
-        run: python pipeline/fetch_timelines.py "$(date -u +%Y)" 40 || echo "::warning::Chronologies non mises à jour, les nouvelles parties sont notées sans elles."
+        run: |   # en janvier et février, aussi les dernières parties de l'année précédente
+          y=$(date -u +%Y); if [ "$(date -u +%-m)" -le 2 ]; then python pipeline/fetch_timelines.py $((y - 1)) 10 || echo "::warning::Chronologies $((y - 1)) non mises à jour."; fi
+          python pipeline/fetch_timelines.py "$y" 40 || echo "::warning::Chronologies non mises à jour, les nouvelles parties sont notées sans elles."
         env:
           LEAGUEPEDIA_USER: ${{ secrets.LEAGUEPEDIA_USER }}
           LEAGUEPEDIA_PASSWORD: ${{ secrets.LEAGUEPEDIA_PASSWORD }}
       - name: Parties absentes d'Oracle's Elixir (Leaguepedia)
-        if: steps.data.outputs.skip != 'true'
-        run: python pipeline/fetch_lp_games.py "$(date -u +%Y)" 30 || echo "::warning::Parties Leaguepedia non mises à jour, on garde le dernier relevé."
+        run: |
+          y=$(date -u +%Y); if [ "$(date -u +%-m)" -le 2 ]; then python pipeline/fetch_lp_games.py $((y - 1)) 5 || echo "::warning::Parties Leaguepedia $((y - 1)) non mises à jour."; fi
+          python pipeline/fetch_lp_games.py "$y" 30 || echo "::warning::Parties Leaguepedia non mises à jour, on garde le dernier relevé."
         env:
           LEAGUEPEDIA_USER: ${{ secrets.LEAGUEPEDIA_USER }}
           LEAGUEPEDIA_PASSWORD: ${{ secrets.LEAGUEPEDIA_PASSWORD }}
       - name: Notes LoL Ratings pour la note mixte (saison et compétitions, colonnes utiles seulement)
-        if: steps.data.outputs.skip != 'true'
         run: |
           for y in $(date -u +%Y) $(($(date -u +%Y) - 1)); do
             curl -sfL "https://raw.githubusercontent.com/Oradixx/LoL-ratings/main/results/ratings_$y.csv" -o /tmp/lr.csv \
@@ -65,16 +58,12 @@ jobs:
               || echo "::warning::Notes LoL Ratings par compétition $y non mises à jour, on garde les dernières."
           done
       - name: Calculer les notes
-        if: steps.data.outputs.skip != 'true'
         run: python -W ignore pipeline/build.py data/raw
       - name: Vérifier le résultat
-        if: steps.data.outputs.skip != 'true'
         run: python pipeline/check.py
       - name: Assembler la page
-        if: steps.data.outputs.skip != 'true'
         run: python build_page.py
       - name: Publier
-        if: steps.data.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,3 +71,8 @@ jobs:
           if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
           git commit -m "Mise à jour hebdomadaire : données au $(date -u +%F)"
           git push
+      - name: Signaler des matchs trop anciens (page publiée, mais Google Drive refuse depuis plus de 8 jours)
+        if: steps.data.outputs.perime != ''
+        run: echo "::error::$PERIME"; exit 1
+        env:
+          PERIME: ${{ steps.data.outputs.perime }}

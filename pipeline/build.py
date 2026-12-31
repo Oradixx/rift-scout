@@ -12,7 +12,7 @@ La note d'un joueur (1-100) = niveau de son équipe + écart individuel.
      fait en plus ou en moins de ce qu'on attend à son poste dans ce contexte.
   4. Note = niveau d'équipe + écart individuel, convertie sur une échelle 1-100 commune à toutes les ligues.
 """
-import hashlib, json, os, subprocess, sys, math
+import glob, hashlib, json, os, re, subprocess, sys, math
 import numpy as np, pandas as pd
 import unified
 
@@ -20,7 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = sys.argv[1] if len(sys.argv) > 1 else 'data/raw'
 OUT = os.path.join(HERE, '..', 'app', 'data.json')
 META = json.load(open(os.path.join(HERE, 'leagues.json'), encoding='utf-8'))
-SEASONS = [2025, 2026]
+# Saisons de la page : 2025, 2026, puis toute année dont le fichier de matchs est dans RAW (la dernière sous réserve de season_ready).
+SEASONS = [2025, 2026] + sorted(y for y in (int(m[1]) for m in (re.match(r'(\d{4})_LoL_esports_match_data_from_OraclesElixir\.csv$', os.path.basename(f))
+                                                               for f in glob.glob(os.path.join(RAW, '*.csv'))) if m) if y > 2026)
 # Une saison qui commence n'entre dans la page qu'avec assez de joueurs notés (MIN_GAMES parties ou plus), au total et en ligue
 # majeure : avant, le calcul n'a presque rien à comparer (au 20 janvier 2026 : 260 parties, aucun joueur à 10 parties).
 MIN_SEASON_PLAYERS, MIN_SEASON_MAJORS = 300, 100
@@ -1130,6 +1132,15 @@ def r1(x, k=1):
 CALCS = {'rift': 'note', 'mix': 'nm', 'uni': 'nu'}
 
 
+def start_levels(y):
+    """Niveaux de ligue de départ d'une saison (leagues.json). Saison sans niveaux à elle : ceux de la dernière saison connue, reconduits
+    tels quels (les parties les corrigent ; ligue inconnue : moyenne du deuxième niveau, voir _levels_core)."""
+    P = META['prior']
+    if str(y) in P: return P[str(y)]
+    k = max(x for x in P if int(x) < y); print(f'{y} : pas de niveaux de ligue de départ dans leagues.json, ceux de {k} reconduits')
+    return P[k]
+
+
 def season_ready(y):
     """La saison a-t-elle assez de joueurs notés pour entrer dans la page ? (MIN_SEASON_PLAYERS, MIN_SEASON_MAJORS)"""
     if not os.path.exists(os.path.join(RAW, f'{y}_LoL_esports_match_data_from_OraclesElixir.csv')):
@@ -1216,7 +1227,7 @@ def main():
     out = {'seasons': {}, 'facets': list(FACETS), 'style': STYLE, 'weights': WEIGHTS, 'tiers': TIER_NAMES,
            'region': META['region'], 'desc': META['desc'], 'pretty': PRETTY, 'source_note': META['source']}
     ys = [y for y in SEASONS if y != SEASONS[-1] or season_ready(y)]; LAST = ys[-1]
-    runs = {y: season(y, META['prior'][str(y)]) for y in ys}
+    runs = {y: season(y, start_levels(y)) for y in ys}
     # Échelle fixe : la conversion des points en note ne bouge pas d'une mise à jour à l'autre, sinon toutes les notes
     # glisseraient dès qu'un joueur change de ligue ou qu'un tournoi s'ajoute. On affiche ce que donne chaque saison : médiane
     # des ligues majeures (cible 80) et sommet (99,9e centile, cible 97,5 ; avant tassement). À recaler à la main (SCALE_A, SCALE_B) sur
@@ -1263,8 +1274,9 @@ def main():
         # en note comme eux. Marge (`nue`) : bruit de mesure, de combien la note bougerait avec un autre tirage des parties de
         # la saison (un écart-type, unified.NOISE_C / racine(parties), vérifié par tools/check_margins.py), convertie en
         # points de note au niveau du joueur (la conversion tasse le haut de l'échelle). Elle ne couvre pas l'erreur du modèle.
-        U_ = unified.fit(S, META['prior'][str(y)], tier_of, {'with_se': False}, S['A'].Z)
+        U_ = unified.fit(S, start_levels(y), tier_of, {'with_se': False}, S['A'].Z)
         th = U_['theta'].reindex(A.index); ref_ = th.notna() & (A.n >= 15)
+        if ref_.sum() < 20: ref_ = th.notna()      # tout début de saison : presque personne n'a encore 15 parties
         k_ = A.pts[ref_].std() / th[ref_].std(); m_ = A.pts[ref_].mean() - k_ * th[ref_].mean()
         A['nu'] = [to_note(m_ + k_ * v, a, b) if not pd.isna(v) else np.nan for v in th]
         sig_ = unified.NOISE_C / np.sqrt(A.n)
@@ -1423,6 +1435,7 @@ def main():
         out['proj'] = {calc: L['low'] for calc, L in lines.items()}   # onglet Cracks : droite « montée » de chaque calcul
         out['win'] = {calc: L['win'] for calc, L in lines.items()}    # pentes de victoire, aussi pour le Scouting (sans effectifs annoncés)
         out['next']['lines'] = lines
+        with open(LINES, encoding='utf-8') as f: out['next']['pair'] = json.load(f)['pair']   # saisons de réglage des droites (check.py)
     out.setdefault('meta', {}).update(provenance(ys))
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)   # un NaN arrête le calcul ici
     with open(OUT, 'w', encoding='utf-8') as f: f.write(txt)
