@@ -58,8 +58,9 @@ def read_games(path, year):
     n, date = {}, {}
     with open(path, encoding='utf-8', newline='') as f:
         rd = csv.DictReader(f, strict=True)
+        if not rd.fieldnames and not open(path, 'rb').read(1000).strip(): return {}      # fichier créé d'avance, encore vide
         miss = NEEDED - set(rd.fieldnames or [])
-        if miss: raise ValueError(f'colonnes absentes : {", ".join(sorted(miss))}')
+        if miss: raise ValueError(f'colonnes absentes : {", ".join(sorted(miss))} ({os.path.getsize(path)} octets, début : {open(path, "rb").read(200)!r})')
         try:
             for r in rd:
                 if None in r or None in r.values(): raise ValueError(f'ligne {rd.line_num} incomplète')
