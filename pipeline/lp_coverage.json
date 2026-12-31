@@ -1,10 +1,10 @@
 {
-"fetched": "2026-12-16",
+"fetched": "2026-12-31",
 "year": 2026,
 "total": {
-"games": 12787,
-"stats": 11722,
-"timeline": 11722
+"games": 12816,
+"stats": 11748,
+"timeline": 11748
 },
 "tournaments": {
 "Demacia Cup 2025": {
@@ -822,8 +822,8 @@
 "stats": 42,
 "timeline": 42
 },
-"2026 City Heroes Championship: Regional": {
-"games": 9,
+"2026 City Hero Championship: Eastern Final": {
+"games": 3,
 "stats": 0,
 "timeline": 0
 },
@@ -871,6 +871,11 @@
 "games": 45,
 "stats": 45,
 "timeline": 45
+},
+"2026 City Hero Championship: Western Final": {
+"games": 3,
+"stats": 0,
+"timeline": 0
 },
 "KeSPA Cup 2026": {
 "games": 61,
@@ -976,6 +981,11 @@
 "games": 65,
 "stats": 65,
 "timeline": 65
+},
+"Hero of City 2026: Northern Final": {
+"games": 3,
+"stats": 0,
+"timeline": 0
 },
 "PCS 2026 Summer": {
 "games": 38,
@@ -1348,9 +1358,9 @@
 "timeline": 35
 },
 "HLL 2026 Super Cup": {
-"games": 33,
-"stats": 33,
-"timeline": 33
+"games": 40,
+"stats": 40,
+"timeline": 40
 },
 "Arabian League 2nd Division 2026 Summer Playoffs": {
 "games": 18,
@@ -1403,12 +1413,12 @@
 "timeline": 38
 },
 "ElmiilloR Invitational Cup 2026": {
-"games": 80,
-"stats": 80,
-"timeline": 80
+"games": 86,
+"stats": 86,
+"timeline": 86
 },
 "LoL Caster & Host Championship 2026": {
-"games": 32,
+"games": 35,
 "stats": 0,
 "timeline": 0
 },
@@ -1421,6 +1431,21 @@
 "games": 9,
 "stats": 9,
 "timeline": 9
+},
+"Esports Series Madrid 2026 Split 2": {
+"games": 2,
+"stats": 2,
+"timeline": 2
+},
+"Circuito Tormenta 2026": {
+"games": 3,
+"stats": 3,
+"timeline": 3
+},
+"RTV 2027 Spring Season": {
+"games": 8,
+"stats": 8,
+"timeline": 8
 }
 }
 }

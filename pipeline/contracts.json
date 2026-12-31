@@ -1,12 +1,12 @@
 {
 "source": "https://docs.google.com/spreadsheets/d/1Y7k5kQ2AegbuyiGwEPsa62e883FYVtHqr6UVut9RC4o/pubhtml",
-"fetched": "2026-12-16",
+"fetched": "2026-12-31",
 "updated": {
-"AME": "Dec 14, 2026 16:30:24 PT",
+"AME": "Dec 17, 2026 15:55:59 PT",
 "CN": "2026/11/12 23:19",
 "EMEA": "12/15/2026 5:15:42",
 "KR": "Dec 7, 2026 21:02:17 PT",
-"LCP": "12/2/2026"
+"LCP": "12/20/2026"
 },
 "contracts": [
 {
@@ -102,15 +102,6 @@
 {
 "tab": "AME",
 "league": "LCS",
-"team": "Disguised",
-"name": "Razvan",
-"role": "LCS Head Coach",
-"end": "2027-11-15",
-"status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
 "team": "FlyQuest",
 "name": "Zamudo",
 "role": "Top",
@@ -125,6 +116,15 @@
 "role": "Jungle",
 "end": "2028-11-20",
 "status": "Active"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "FlyQuest",
+"name": "Hwichan",
+"role": "Mid",
+"end": "2029-11-19",
+"status": ""
 },
 {
 "tab": "AME",
@@ -166,6 +166,15 @@
 "tab": "AME",
 "league": "LCS",
 "team": "LYON",
+"name": "Saint",
+"role": "Mid",
+"end": "2027-11-15",
+"status": "Inactive"
+},
+{
+"tab": "AME",
+"league": "LCS",
+"team": "LYON",
 "name": "Berserker",
 "role": "Bot",
 "end": "2027-11-15",
@@ -179,15 +188,6 @@
 "role": "Support",
 "end": "2027-11-15",
 "status": "Active"
-},
-{
-"tab": "AME",
-"league": "LCS",
-"team": "LYON",
-"name": "Saint",
-"role": "Mid",
-"end": "2027-11-15",
-"status": "Inactive"
 },
 {
 "tab": "AME",
@@ -2036,15 +2036,6 @@
 },
 {
 "tab": "EMEA",
-"league": "LEC",
-"team": "Team Vitality",
-"name": "Naak Nako",
-"role": "TOP",
-"end": "2027-11-15",
-"status": ""
-},
-{
-"tab": "EMEA",
 "league": "LFL",
 "team": "Solary",
 "name": "Gine",
@@ -3030,519 +3021,6 @@
 "team": "Movistar KOI Fénix",
 "name": "Nae",
 "role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "Twenty7",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "Sangrod",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "NightyNN",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "Hades",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "Stansfield",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Shark Attack",
-"name": "Revanche",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "Chonocleas",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "Zeus",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "Bayonetta",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "stalken",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "FireAscept",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "Scorth",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "PCIFIC Esports",
-"name": "monkaS",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Shiguro",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Çayır",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Ersin",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Ruinez",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Creal",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Raen1",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "Varin",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "f0rzent",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Team Phoenix",
-"name": "f0rzent",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "RAMES",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "IlllIma",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Vetheo",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Kakarot",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Patch",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Basei",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Nako",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "SU Esports",
-"name": "Kaboom",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "DooMBuLL",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "Madly",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "Kireas",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "Kachanava",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "Neramin",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Boostgate Esports",
-"name": "Berebo",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "Real Homie",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "fabFabulous",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "Typhoon",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "LynxCerezz",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "GRRave",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "BEPLUSH",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Dark Passage",
-"name": "Crystal",
-"role": "Sub",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Warner",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Ruep",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Astro",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Camana",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Aytekn",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Carry",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Osman123",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "Bushido Wildcats",
-"name": "Pades",
-"role": "Coach",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Jeyrus",
-"role": "Bot",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Carve",
-"role": "Support",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Hamsi",
-"role": "Top",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Aspect",
-"role": "Jungle",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Yuros",
-"role": "Mid",
-"end": "2026-11-16",
-"status": ""
-},
-{
-"tab": "EMEA",
-"league": "TCL",
-"team": "DIA Ozarox Esports",
-"name": "Wuju",
-"role": "Coach",
 "end": "2026-11-16",
 "status": ""
 },
@@ -4621,6 +4099,24 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "GAM Esports",
+"name": "Sylvie",
+"role": "Jungle",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "GAM Esports",
+"name": "Callme",
+"role": "Mid",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "GAM Esports",
 "name": "Artemis",
 "role": "Bot",
 "end": "2027-11-16",
@@ -4639,8 +4135,8 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "GAM Esports",
-"name": "Gloryy",
-"role": "Sub/Mid",
+"name": "Cookie",
+"role": "Head Coach",
 "end": "2027-11-16",
 "status": ""
 },
@@ -4648,8 +4144,8 @@
 "tab": "LCP",
 "league": "LCP",
 "team": "GAM Esports",
-"name": "Naul",
-"role": "Head Coach",
+"name": "Jerry",
+"role": "Assistant Coach",
 "end": "2027-11-16",
 "status": ""
 },
@@ -4759,6 +4255,78 @@
 "name": "Ciel",
 "role": "Assistant Coach",
 "end": "2027-11-15",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "1Jiang",
+"role": "Top",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "JunJia",
+"role": "Jungle",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "HongSuo",
+"role": "Mid",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "Shunn",
+"role": "Bot",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "Kino",
+"role": "Support",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "2274",
+"role": "Support",
+"end": "2028-11-21",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "Chawy",
+"role": "Head Coach",
+"end": "2027-11-16",
+"status": ""
+},
+{
+"tab": "LCP",
+"league": "LCP",
+"team": "CTBC Flying Oyster",
+"name": "Leaky",
+"role": "Assistant Coach",
+"end": "2027-11-16",
 "status": ""
 },
 {
