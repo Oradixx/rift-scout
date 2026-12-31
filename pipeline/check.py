@@ -105,9 +105,9 @@ def intrinsic(d, major):
         for calc, col in CALCS.items():
             nm = f'{y}, {NAMES[calc]}'; has = [p for p in P if p.get(col) is not None]
             if col == 'note' and len(has) < len(P): err.append(f'{nm} : joueurs sans note')
-            nmin = 20 if ripe else 10      # couverture : à 10 parties en début de saison, où personne n'en a encore 20
+            nmin = 20 if ripe or calc == 'mix' else 10      # couverture : à 10 parties en début de saison (LoL Ratings ne note qu'à partir de 20)
             mj = notes(P, col, 0, nmin); cov = len(mj) / max(1, sum(p['tier'] == 0 and p['n'] >= nmin for p in P))
-            if cov < 0.9:
+            if cov < (0.6 if calc == 'mix' and not ripe else 0.9):      # une semaine de retard de LoL Ratings compte beaucoup en début de saison
                 if calc == 'mix' and not ripe and not mj: print(f'{nm} : pas encore de notes LoL Ratings pour cette saison')
                 else: err.append(f'{nm} : note pour {cov:.0%} des joueurs de ligue majeure seulement')
             if not mj: continue
